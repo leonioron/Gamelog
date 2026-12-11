@@ -10,6 +10,9 @@ import {
   ImportMode,
   BackupPayload,
   ToastNotification,
+  GameStory,
+  AppTheme,
+  GamesFilterState,
 } from '../types';
 import {
   INITIAL_GAMES,
@@ -17,20 +20,81 @@ import {
   INITIAL_USER_STATUSES,
   INITIAL_USER_PROFILE,
 } from '../data/initialData';
+import { INITIAL_GAME_STORIES, FFXV_GAME_ID, FFXV_STORY } from '../data/initialStories';
 import { storageService, STORAGE_KEYS } from '../services/storage';
 import { exportTextFile, copyTextToClipboard } from '../services/fileExport';
 import { getLocalDateString, getLocalTimestampFilename, getLocalTimestampISO } from '../utils/date';
 import { generateGamesCsv, parseAndValidateBackupJson } from '../utils/format';
+
+const FFXV_DEFAULT_GAME = INITIAL_GAMES.find((g) => g.id === FFXV_GAME_ID);
+
+function ensureFfxvSeededInGames(list: Game[]): Game[] {
+  if (!FFXV_DEFAULT_GAME) return list;
+  const exists = list.some(
+    (g) => g.id === FFXV_GAME_ID || g.title.trim().toLowerCase() === 'final fantasy xv'
+  );
+  return exists ? list : [FFXV_DEFAULT_GAME, ...list];
+}
+
+function ensureFfxvSeededInStories(
+  stories: Record<string, GameStory>,
+  gamesList: Game[]
+): Record<string, GameStory> {
+  const ffxvGame = gamesList.find(
+    (g) => g.id === FFXV_GAME_ID || g.title.trim().toLowerCase() === 'final fantasy xv'
+  );
+  const targetId = ffxvGame ? ffxvGame.id : FFXV_GAME_ID;
+  if (stories[targetId]) return stories;
+  return {
+    ...stories,
+    [targetId]: { ...FFXV_STORY, gameId: targetId },
+  };
+}
+
+export const DEFAULT_GAMES_FILTER: GamesFilterState = {
+  status: 'all',
+  genre: 'all',
+  platform: 'all',
+  sortBy: 'rating_desc',
+};
+
+const THEME_META_COLOR: Record<AppTheme, string> = {
+  cream: '#EFE7A3',
+  blue: '#D5E9FF',
+  colorful: '#F5E8FF',
+};
+
+const THEME_LABELS: Record<AppTheme, string> = {
+  cream: 'Creme Retrô',
+  blue: 'Azul Celeste',
+  colorful: 'Arco-Íris Pop',
+};
+
+function sanitizeTheme(value: unknown): AppTheme {
+  return value === 'blue' || value === 'colorful' || value === 'cream' ? value : 'cream';
+}
+
+function applyThemeToDocument(theme: AppTheme) {
+  if (typeof document === 'undefined') return;
+  document.documentElement.dataset.theme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute('content', THEME_META_COLOR[theme]);
+  }
+}
 
 interface StoreContextType {
   games: Game[];
   lists: GameList[];
   userStatuses: Record<string, UserGameStatus>;
   userProfile: UserProfile;
+  gameStories: Record<string, GameStory>;
+  theme: AppTheme;
   activeView: ActiveView;
   selectedListId: string | null;
   searchTerm: string;
   statusFilter: GameStatus | 'all';
+  gamesFilter: GamesFilterState;
 
   // Toast feedback
   toasts: ToastNotification[];
@@ -39,6 +103,7 @@ interface StoreContextType {
 
   // Modals
   activeGameModalId: string | null;
+  activeStoryGameId: string | null;
   addGameToListModalListId: string | null;
   listModalData: { isOpen: boolean; list?: GameList };
   isCustomGameModalOpen: boolean;
@@ -46,15 +111,21 @@ interface StoreContextType {
   isEditProfileModalOpen: boolean;
   isImportBackloggdModalOpen: boolean;
 
-  // View state setters
+  // View & Theme state setters
+  setTheme: (theme: AppTheme) => void;
   setActiveView: (view: ActiveView) => void;
   setSelectedListId: (id: string | null) => void;
   setSearchTerm: (term: string) => void;
   setStatusFilter: (filter: GameStatus | 'all') => void;
+  setGamesFilter: (filter: GamesFilterState) => void;
+  resetGamesFilter: () => void;
+  openGamesWithFilter: (partial: Partial<GamesFilterState>) => void;
 
   // Modal open/close actions
   openGameModal: (gameId: string) => void;
   closeGameModal: () => void;
+  openGameStory: (gameId: string) => void;
+  closeGameStory: () => void;
   openAddGameToListModal: (listId: string) => void;
   closeAddGameToListModal: () => void;
   openListModal: (list?: GameList) => void;
@@ -64,6 +135,11 @@ interface StoreContextType {
   setIsEditProfileModalOpen: (isOpen: boolean) => void;
   setIsImportBackloggdModalOpen: (isOpen: boolean) => void;
   importParsedBackloggdData: (data: any) => { listsCreated: number; gamesAdded: number };
+
+  // Story CRUD
+  saveGameStory: (story: Omit<GameStory, 'updatedAt'>) => void;
+  deleteGameStory: (gameId: string) => void;
+  resetGameStoryToDefault: (gameId: string) => void;
 
   // List CRUD
   createList: (title: string, description?: string, isRanked?: boolean) => GameList;
@@ -112,13 +188,16 @@ interface StoreContextType {
   getGameById: (id: string) => Game | undefined;
   getGameStatus: (gameId: string) => UserGameStatus | undefined;
   getListById: (id: string) => GameList | undefined;
+  getGameStory: (gameId: string) => GameStory | undefined;
 }
 
 const StoreContext = createContext<StoreContextType | null>(null);
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Fast synchronous hydration from localStorage fallback
-  const [games, setGames] = useState<Game[]>(() => storageService.getSync(STORAGE_KEYS.GAMES, INITIAL_GAMES));
+  const [games, setGames] = useState<Game[]>(() =>
+    ensureFfxvSeededInGames(storageService.getSync(STORAGE_KEYS.GAMES, INITIAL_GAMES))
+  );
   const [lists, setLists] = useState<GameList[]>(() => storageService.getSync(STORAGE_KEYS.LISTS, INITIAL_LISTS));
   const [userStatuses, setUserStatuses] = useState<Record<string, UserGameStatus>>(() =>
     storageService.getSync(STORAGE_KEYS.STATUSES, INITIAL_USER_STATUSES)
@@ -126,6 +205,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [userProfile, setUserProfile] = useState<UserProfile>(() =>
     storageService.getSync(STORAGE_KEYS.PROFILE, INITIAL_USER_PROFILE)
   );
+  const [gameStories, setGameStories] = useState<Record<string, GameStory>>(() => {
+    const syncGames = ensureFfxvSeededInGames(storageService.getSync(STORAGE_KEYS.GAMES, INITIAL_GAMES));
+    return ensureFfxvSeededInStories(
+      storageService.getSync(STORAGE_KEYS.STORIES, INITIAL_GAME_STORIES),
+      syncGames
+    );
+  });
+  const [theme, setThemeState] = useState<AppTheme>(() => {
+    const initial = sanitizeTheme(storageService.getSync<AppTheme>(STORAGE_KEYS.THEME, 'cream'));
+    applyThemeToDocument(initial);
+    return initial;
+  });
   const [isHydrated, setIsHydrated] = useState(false);
 
   // UI state
@@ -133,12 +224,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [selectedListId, setSelectedListId] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<GameStatus | 'all'>('all');
+  const [gamesFilter, setGamesFilter] = useState<GamesFilterState>(DEFAULT_GAMES_FILTER);
 
   // Toast state
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
 
   // Modals state
   const [activeGameModalId, setActiveGameModalId] = useState<string | null>(null);
+  const [activeStoryGameId, setActiveStoryGameId] = useState<string | null>(null);
   const [addGameToListModalListId, setAddGameToListModalListId] = useState<string | null>(null);
   const [listModalData, setListModalData] = useState<{ isOpen: boolean; list?: GameList }>({ isOpen: false });
   const [isCustomGameModalOpen, setIsCustomGameModalOpen] = useState(false);
@@ -170,18 +263,27 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     async function hydrateOfflineAndServer() {
       try {
-        const [idbGames, idbLists, idbStatuses, idbProfile] = await Promise.all([
+        const [idbGames, idbLists, idbStatuses, idbProfile, idbStories, idbTheme] = await Promise.all([
           storageService.load(STORAGE_KEYS.GAMES, INITIAL_GAMES),
           storageService.load(STORAGE_KEYS.LISTS, INITIAL_LISTS),
           storageService.load(STORAGE_KEYS.STATUSES, INITIAL_USER_STATUSES),
           storageService.load(STORAGE_KEYS.PROFILE, INITIAL_USER_PROFILE),
+          storageService.load(STORAGE_KEYS.STORIES, INITIAL_GAME_STORIES),
+          storageService.load<AppTheme>(STORAGE_KEYS.THEME, 'cream'),
         ]);
 
+        const seededGames = ensureFfxvSeededInGames(idbGames);
+        const seededStories = ensureFfxvSeededInStories(idbStories, seededGames);
+        const validTheme = sanitizeTheme(idbTheme);
+
         if (isMounted) {
-          setGames(idbGames);
+          setGames(seededGames);
           setLists(idbLists);
           setUserStatuses(idbStatuses);
           setUserProfile(idbProfile);
+          setGameStories(seededStories);
+          setThemeState(validTheme);
+          applyThemeToDocument(validTheme);
         }
 
         // Only query /api/backups/latest when running on Web (not inside offline Android APK)
@@ -195,10 +297,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 setServerBackupAvailable(true);
                 setLastLoadedBackupName(filename);
 
-                if (Array.isArray(data.games)) setGames(data.games);
+                const nextGames = Array.isArray(data.games)
+                  ? ensureFfxvSeededInGames(data.games)
+                  : seededGames;
+                if (Array.isArray(data.games)) setGames(nextGames);
                 if (Array.isArray(data.lists)) setLists(data.lists);
                 if (data.userStatuses && typeof data.userStatuses === 'object') setUserStatuses(data.userStatuses);
                 if (data.userProfile && typeof data.userProfile === 'object') setUserProfile(data.userProfile);
+                if (data.gameStories && typeof data.gameStories === 'object') {
+                  setGameStories(ensureFfxvSeededInStories(data.gameStories, nextGames));
+                } else {
+                  setGameStories((prev) => ensureFfxvSeededInStories(prev, nextGames));
+                }
               }
             }
           } catch {
@@ -238,15 +348,84 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     storageService.save(STORAGE_KEYS.PROFILE, userProfile);
   }, [userProfile, isHydrated]);
 
+  useEffect(() => {
+    if (!isHydrated) return;
+    storageService.save(STORAGE_KEYS.STORIES, gameStories);
+  }, [gameStories, isHydrated]);
+
+  useEffect(() => {
+    applyThemeToDocument(theme);
+    if (!isHydrated) return;
+    storageService.save(STORAGE_KEYS.THEME, theme);
+  }, [theme, isHydrated]);
+
+  const setTheme = (nextTheme: AppTheme) => {
+    const valid = sanitizeTheme(nextTheme);
+    setThemeState(valid);
+    applyThemeToDocument(valid);
+    storageService.save(STORAGE_KEYS.THEME, valid);
+    showToast(`Tema "${THEME_LABELS[valid]}" aplicado!`, 'info');
+  };
+
+  const resetGamesFilter = () => setGamesFilter(DEFAULT_GAMES_FILTER);
+
+  const openGamesWithFilter = (partial: Partial<GamesFilterState>) => {
+    setGamesFilter({
+      ...DEFAULT_GAMES_FILTER,
+      ...partial,
+    });
+    setSelectedListId(null);
+    setActiveView('games');
+  };
+
   // Modal handlers
   const openGameModal = (gameId: string) => setActiveGameModalId(gameId);
   const closeGameModal = () => setActiveGameModalId(null);
+
+  const openGameStory = (gameId: string) => setActiveStoryGameId(gameId);
+  const closeGameStory = () => setActiveStoryGameId(null);
 
   const openAddGameToListModal = (listId: string) => setAddGameToListModalListId(listId);
   const closeAddGameToListModal = () => setAddGameToListModalListId(null);
 
   const openListModal = (list?: GameList) => setListModalData({ isOpen: true, list });
   const closeListModal = () => setListModalData({ isOpen: false });
+
+  // Story CRUD
+  const saveGameStory = (storyData: Omit<GameStory, 'updatedAt'>) => {
+    const today = getLocalDateString();
+    const nextStory: GameStory = {
+      ...storyData,
+      updatedAt: today,
+    };
+    setGameStories((prev) => ({
+      ...prev,
+      [storyData.gameId]: nextStory,
+    }));
+    showToast('Estória do jogo salva!');
+  };
+
+  const deleteGameStory = (gameId: string) => {
+    setGameStories((prev) => {
+      const next = { ...prev };
+      delete next[gameId];
+      return next;
+    });
+    showToast('Estória removida.');
+  };
+
+  const resetGameStoryToDefault = (gameId: string) => {
+    const game = games.find((g) => g.id === gameId);
+    const isFfxv =
+      gameId === FFXV_GAME_ID ||
+      game?.title.trim().toLowerCase() === 'final fantasy xv';
+    if (!isFfxv) return;
+    setGameStories((prev) => ({
+      ...prev,
+      [gameId]: { ...FFXV_STORY, gameId },
+    }));
+    showToast('Guia original de Final Fantasy XV restaurado.');
+  };
 
   // List operations
   const createList = (
@@ -446,9 +625,17 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       gameIds.forEach((id) => delete next[id]);
       return next;
     });
+    setGameStories((prev) => {
+      const next = { ...prev };
+      gameIds.forEach((id) => delete next[id]);
+      return next;
+    });
 
     if (activeGameModalId && gameIdSet.has(activeGameModalId)) {
       setActiveGameModalId(null);
+    }
+    if (activeStoryGameId && gameIdSet.has(activeStoryGameId)) {
+      setActiveStoryGameId(null);
     }
     showToast(gameIds.length === 1 ? 'Jogo excluído.' : `${gameIds.length} jogos excluídos.`);
   };
@@ -491,13 +678,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // Backup & Portability
   const buildBackupPayload = (): BackupPayload => ({
-    version: 2,
+    version: 3,
     app: 'Gamelog',
     exportedAt: getLocalTimestampISO(),
     games,
     lists,
     userStatuses,
     userProfile,
+    gameStories,
   });
 
   const buildBackupJson = (): string => JSON.stringify(buildBackupPayload(), null, 2);
@@ -591,6 +779,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (Array.isArray(data.lists)) setLists(data.lists);
       if (data.userStatuses && typeof data.userStatuses === 'object') setUserStatuses(data.userStatuses);
       if (data.userProfile && typeof data.userProfile === 'object') setUserProfile(data.userProfile);
+      if (data.gameStories && typeof data.gameStories === 'object') setGameStories(data.gameStories);
 
       showToast('Dados substituídos pelo backup com sucesso!');
       return { success: true, message: 'Todos os dados foram substituídos pelo backup!' };
@@ -625,6 +814,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setUserStatuses((prev) => ({
         ...data.userStatuses,
         ...prev, // Mantém status já editados localmente em caso de conflito
+      }));
+    }
+
+    if (data.gameStories && typeof data.gameStories === 'object') {
+      setGameStories((prev) => ({
+        ...data.gameStories,
+        ...prev, // Mantém estórias já editadas localmente
       }));
     }
 
@@ -713,7 +909,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setLists(INITIAL_LISTS);
     setUserStatuses(INITIAL_USER_STATUSES);
     setUserProfile(INITIAL_USER_PROFILE);
+    setGameStories(INITIAL_GAME_STORIES);
     setSelectedListId(null);
+    setActiveStoryGameId(null);
     showToast('Dados padrão restaurados.');
   };
 
@@ -721,6 +919,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const getGameById = (id: string) => games.find((g) => g.id === id);
   const getGameStatus = (gameId: string) => userStatuses[gameId];
   const getListById = (id: string) => lists.find((l) => l.id === id);
+  const getGameStory = (gameId: string) => gameStories[gameId];
 
   return (
     <StoreContext.Provider
@@ -729,14 +928,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         lists,
         userStatuses,
         userProfile,
+        gameStories,
+        theme,
         activeView,
         selectedListId,
         searchTerm,
         statusFilter,
+        gamesFilter,
         toasts,
         showToast,
         dismissToast,
         activeGameModalId,
+        activeStoryGameId,
         addGameToListModalListId,
         listModalData,
         isCustomGameModalOpen,
@@ -744,13 +947,19 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         isEditProfileModalOpen,
         isImportBackloggdModalOpen,
 
+        setTheme,
         setActiveView,
         setSelectedListId,
         setSearchTerm,
         setStatusFilter,
+        setGamesFilter,
+        resetGamesFilter,
+        openGamesWithFilter,
 
         openGameModal,
         closeGameModal,
+        openGameStory,
+        closeGameStory,
         openAddGameToListModal,
         closeAddGameToListModal,
         openListModal,
@@ -760,6 +969,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setIsEditProfileModalOpen,
         setIsImportBackloggdModalOpen,
         importParsedBackloggdData,
+
+        saveGameStory,
+        deleteGameStory,
+        resetGameStoryToDefault,
 
         createList,
         updateList,
@@ -794,6 +1007,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         getGameById,
         getGameStatus,
         getListById,
+        getGameStory,
       }}
     >
       {children}

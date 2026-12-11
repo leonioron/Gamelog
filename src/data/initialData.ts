@@ -212,6 +212,16 @@ export const INITIAL_GAMES: Game[] = [
     summary: 'Zidane and the Tantalus Theater Troupe have kidnapped Princess Garnet, the heir of Alexandria. To their surprise, however, the princess herself yearned to escape the castle.'
   },
   {
+    id: 'final-fantasy-xv',
+    title: 'Final Fantasy XV',
+    coverUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/637650/library_600x900_2x.jpg',
+    releaseYear: 2016,
+    genres: ['Action RPG', 'Open World', 'Fantasy'],
+    platforms: ['PC', 'PlayStation 4', 'Xbox One', 'PS5', 'Xbox Series X/S'],
+    developer: 'Square Enix',
+    summary: 'Uma fantasia sobre amizade, amadurecimento e sacrifício acompanhando o príncipe Noctis e seus três amigos em uma jornada pelo mundo de Eos.'
+  },
+  {
     id: 'zelda-totk',
     title: 'The Legend of Zelda: Tears of the Kingdom',
     coverUrl: 'https://images.igdb.com/igdb/image/upload/t_cover_big/co5vmg.webp',
@@ -519,7 +529,8 @@ export const INITIAL_LISTS: GameList[] = [
       { gameId: 'ffvii-rebirth', order: 1, notes: 'Mundo aberto primoroso e sistema de batalha impecável.', addedAt: '2026-02-28' },
       { gameId: 'ffvii-remake', order: 2, notes: 'Midgar expandida com muita personalidade e carinho.', addedAt: '2026-01-18' },
       { gameId: 'ff-x', order: 3, notes: 'Trilha sonora lendária de Zanarkand e história emocionante.', addedAt: '2026-01-18' },
-      { gameId: 'ff-ix', order: 4, notes: 'O charme medieval clássico de Zidane e Vivi.', addedAt: '2026-01-20' }
+      { gameId: 'ff-ix', order: 4, notes: 'O charme medieval clássico de Zidane e Vivi.', addedAt: '2026-01-20' },
+      { gameId: 'final-fantasy-xv', order: 5, notes: 'Viagem inesquecível de Noctis, Gladiolus, Ignis e Prompto por Eos.', addedAt: '2026-03-05' }
     ]
   },
   {

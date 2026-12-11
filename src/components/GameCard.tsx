@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Game } from '../types';
 import { useStore } from '../context/StoreContext';
 import { STATUS_CONFIG } from './StatusBadge';
-import { Gamepad2, Heart, Check } from 'lucide-react';
+import { Gamepad2, Heart, Check, BookOpen } from 'lucide-react';
 
 interface GameCardProps {
   game: Game;
@@ -22,9 +22,10 @@ export const GameCard: React.FC<GameCardProps> = ({
   isSelected = false,
   onToggleSelect,
 }) => {
-  const { openGameModal, getGameStatus } = useStore();
+  const { openGameModal, getGameStatus, getGameStory } = useStore();
   const [imgError, setImgError] = useState(false);
   const status = getGameStatus(game.id);
+  const story = getGameStory(game.id);
 
   const statusConfig = status?.status ? STATUS_CONFIG[status.status] : null;
 
@@ -38,15 +39,15 @@ export const GameCard: React.FC<GameCardProps> = ({
 
   return (
     <div
-      className={`group relative flex flex-col min-w-0 bg-[#121824] rounded-xl border transition-all duration-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-0.5 cursor-pointer ${
+      className={`group relative flex flex-col min-w-0 overflow-hidden cursor-pointer ${
         isSelected
-          ? 'ring-2 ring-indigo-500 border-indigo-500 shadow-indigo-500/20'
-          : 'border-white/5 hover:border-indigo-500/40'
+          ? 'ds-chip-active rounded-[18px] ring-2 ring-[var(--ds-accent)]'
+          : 'ds-card-interactive'
       }`}
       onClick={handleClick}
     >
       {/* Poster Image Container (3:4 ratio) */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#090D14]">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[var(--ds-surface-soft)]">
         {!imgError ? (
           <img
             src={game.coverUrl}
@@ -57,14 +58,14 @@ export const GameCard: React.FC<GameCardProps> = ({
             loading="lazy"
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#090D14] text-slate-400">
-            <Gamepad2 className="w-9 h-9 text-indigo-400/60 mb-2" />
-            <span className="text-xs font-semibold text-slate-200 line-clamp-3">{game.title}</span>
-            <span className="text-[10px] text-slate-500 mt-1 font-mono tabular-nums">{game.releaseYear}</span>
+          <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[var(--ds-surface-soft)] text-[var(--ds-text-muted)]">
+            <Gamepad2 className="w-9 h-9 text-[#D96500]/70 mb-2" />
+            <span className="text-xs font-bold text-[var(--ds-text)] line-clamp-3">{game.title}</span>
+            <span className="text-[10px] text-[var(--ds-text-muted)] mt-1 font-mono tabular-nums">{game.releaseYear}</span>
           </div>
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090D14] via-transparent to-black/35 opacity-80 group-hover:opacity-60 transition-opacity" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20 opacity-75 group-hover:opacity-55 transition-opacity" />
 
         {/* Multi-select checkbox */}
         {isSelectionMode && (
@@ -78,10 +79,10 @@ export const GameCard: React.FC<GameCardProps> = ({
             aria-label={isSelected ? `Desmarcar ${game.title}` : `Selecionar ${game.title}`}
           >
             <div
-              className={`w-6 h-6 rounded-md flex items-center justify-center border shadow-xl transition-all ${
+              className={`w-6 h-6 rounded-[8px] flex items-center justify-center border-2 shadow-md transition-all ${
                 isSelected
-                  ? 'bg-indigo-600 border-indigo-400 text-white scale-105'
-                  : 'bg-black/80 border-white/40 text-transparent'
+                  ? 'bg-[var(--ds-accent)] border-[#FFC988] text-white scale-105'
+                  : 'bg-[var(--ds-input-bg)]/90 border-[var(--ds-card-border)] text-transparent'
               }`}
             >
               <Check className="w-3.5 h-3.5 stroke-[3]" />
@@ -91,37 +92,48 @@ export const GameCard: React.FC<GameCardProps> = ({
 
         {/* Rank Badge */}
         {rankIndex !== undefined && !isSelectionMode && (
-          <div className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md border border-white/10 text-amber-400 font-mono tabular-nums text-xs font-bold shadow-md">
+          <div className="absolute top-2 left-2 z-10 px-2 py-0.5 ds-icon-box bg-[var(--ds-input-bg)]/95 border border-[var(--ds-card-border)] text-[#D96500] font-mono tabular-nums text-xs font-extrabold shadow-sm">
             #{rankIndex}
           </div>
         )}
 
         {/* Favorite Heart */}
         {status?.isFavorite && (
-          <div className="absolute top-2 right-2 z-10 p-1.5 rounded-full bg-black/70 backdrop-blur-md text-pink-400 shadow-md">
-            <Heart className="w-3.5 h-3.5 fill-pink-500 text-pink-500" />
+          <div className="absolute top-2 right-2 z-10 p-1.5 ds-icon-box bg-[var(--ds-input-bg)]/95 border border-[#C93B62]/40 text-[#C93B62] shadow-sm">
+            <Heart className="w-3.5 h-3.5 fill-[#C93B62] text-[#C93B62]" />
           </div>
         )}
 
         {/* Current Status */}
         {statusConfig && (
-          <div className="absolute bottom-2 left-2 z-10 flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/85 backdrop-blur-md border border-white/10 text-[11px] font-medium shadow-md">
+          <div className="absolute bottom-2 left-2 z-10 flex items-center gap-1.5 px-2 py-0.5 ds-icon-box bg-[var(--ds-input-bg)]/95 border border-[var(--ds-card-border)] text-[11px] font-bold shadow-sm">
             <statusConfig.icon className={`w-3 h-3 shrink-0 ${statusConfig.color}`} />
-            <span className={statusConfig.color}>{statusConfig.label}</span>
+            <span className="text-[var(--ds-text)]">{statusConfig.label}</span>
           </div>
         )}
       </div>
 
       {/* Card Info Section: Title and Year */}
-      <div className="p-2.5 flex flex-col justify-center bg-[#121824] min-w-0">
+      <div className="p-2.5 flex flex-col justify-center min-w-0">
         <h3
-          className="text-xs sm:text-sm font-semibold text-slate-100 group-hover:text-indigo-300 transition-colors line-clamp-1"
+          className="text-xs sm:text-sm font-extrabold text-[var(--ds-text)] group-hover:text-[var(--ds-accent)] transition-colors line-clamp-1"
           title={game.title}
         >
           {game.title}
         </h3>
-        <div className="text-[11px] text-slate-500 font-mono tabular-nums mt-0.5">
-          {game.releaseYear}
+        <div className="flex items-center justify-between gap-1.5 mt-0.5">
+          <span className="text-[11px] text-[var(--ds-text-muted)] font-mono tabular-nums">
+            {game.releaseYear}
+          </span>
+          {story && (
+            <span
+              className="inline-flex items-center gap-1 text-[10px] font-bold text-[#7C44B8]"
+              title="Possui estória completa cadastrada"
+            >
+              <BookOpen className="w-3 h-3 shrink-0" />
+              <span>Estória</span>
+            </span>
+          )}
         </div>
       </div>
     </div>

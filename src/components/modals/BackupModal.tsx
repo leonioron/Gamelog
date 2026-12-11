@@ -106,24 +106,26 @@ export const BackupModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 pt-safe-top bg-black/80 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 pt-safe-top ds-modal-backdrop overflow-y-auto"
       onClick={() => setIsBackupModalOpen(false)}
     >
       <div
-        className="relative w-full max-w-lg min-w-0 bg-[#121824] border border-white/10 rounded-2xl shadow-2xl overflow-hidden my-2 sm:my-6 max-h-[88vh] flex flex-col"
+        className="relative w-full max-w-lg min-w-0 ds-card overflow-hidden my-2 sm:my-6 max-h-[88vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/5 bg-[#090D14] shrink-0">
-          <div className="flex items-center gap-2 min-w-0">
-            <Database className="w-4 h-4 text-indigo-400 shrink-0" />
-            <h2 className="text-sm font-semibold text-white truncate">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 ds-bar border-b-2 border-[var(--ds-bar-border)] shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="ds-icon-box w-8 h-8 bg-[#E3F1FC] text-[#1D78B8] border border-[#9CC5E6]">
+              <Database className="w-4 h-4 shrink-0" />
+            </span>
+            <h2 className="text-sm font-extrabold text-[var(--ds-text)] truncate">
               Backup e Portabilidade (Offline)
             </h2>
           </div>
           <button
             type="button"
             onClick={() => setIsBackupModalOpen(false)}
-            className="min-h-[44px] min-w-[44px] -mr-2 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+            className="min-h-[44px] min-w-[44px] -mr-2 flex items-center justify-center rounded-[12px] text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] hover:bg-[var(--ds-hover-tint)] transition-colors cursor-pointer shrink-0"
             aria-label="Fechar modal de backup"
           >
             <X className="w-5 h-5" />
@@ -133,10 +135,10 @@ export const BackupModal: React.FC = () => {
         <div className="p-4 sm:p-6 space-y-5 overflow-y-auto min-w-0">
           {msg && (
             <div
-              className={`p-3 rounded-xl text-xs font-medium flex items-center gap-2 ${
+              className={`p-3 rounded-[12px] text-xs font-bold flex items-center gap-2 border-2 ${
                 msg.type === 'success'
-                  ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300'
-                  : 'bg-rose-500/15 border border-rose-500/30 text-rose-300'
+                  ? 'bg-[#E3F7EF] border-[#78C7A6] text-[#16805A]'
+                  : 'bg-[#FDEBF0] border-[#E79AAF] text-[#C93B62]'
               }`}
             >
               {msg.type === 'success' ? (
@@ -149,25 +151,29 @@ export const BackupModal: React.FC = () => {
           )}
 
           {/* Export section */}
-          <div className="p-4 rounded-xl bg-[#090D14] border border-white/5 space-y-3 min-w-0">
+          <div className="p-4 ds-inset space-y-3 min-w-0">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <h3 className="text-xs font-semibold text-slate-200 flex items-center gap-2">
-                <Download className="w-4 h-4 text-indigo-400 shrink-0" />
+              <h3 className="text-xs font-extrabold text-[var(--ds-text)] flex items-center gap-2">
+                <Download className="w-4 h-4 text-[#D96500] shrink-0" />
                 <span>Exportar Dados</span>
               </h3>
-              <span className="text-[11px] font-mono text-indigo-300">
+              <span className="text-[11px] font-mono font-bold text-[var(--ds-accent-dark)] bg-[var(--ds-accent-soft)] border border-[#E5B880] px-2 py-0.5 rounded-[10px]">
                 {isNative ? 'Compartilhamento Nativo Android' : 'Download + pasta /backup'}
               </span>
             </div>
 
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Exporte sua biblioteca completa em <code className="text-indigo-300 font-mono">.json</code> ou gere uma planilha <code className="text-emerald-300 font-mono">.csv</code> com todos os status e notas.
+            <p className="text-xs text-[var(--ds-text-muted)] leading-relaxed font-medium">
+              Exporte sua biblioteca completa (incluindo listas e estórias) em{' '}
+              <code className="text-[var(--ds-accent-dark)] bg-[var(--ds-accent-soft)] px-1.5 py-0.5 rounded-[6px] font-mono font-bold">.json</code>{' '}
+              ou gere uma planilha{' '}
+              <code className="text-[#16805A] bg-[#E3F7EF] px-1.5 py-0.5 rounded-[6px] font-mono font-bold">.csv</code>{' '}
+              com todos os status e notas.
             </p>
 
             {lastLoadedBackupName && (
-              <div className="text-[11px] font-mono text-slate-400 bg-[#121824] px-3 py-2 rounded-lg border border-white/5 flex items-center justify-between gap-2 min-w-0">
+              <div className="text-[11px] font-mono text-[var(--ds-text-muted)] bg-[var(--ds-surface-soft)] px-3 py-2 rounded-[10px] border border-[var(--ds-inset-border)] flex items-center justify-between gap-2 min-w-0">
                 <span className="shrink-0">Backup inicial:</span>
-                <span className="text-indigo-400 font-semibold truncate" title={lastLoadedBackupName}>
+                <span className="text-[#1D78B8] font-bold truncate" title={lastLoadedBackupName}>
                   {lastLoadedBackupName}
                 </span>
               </div>
@@ -178,7 +184,7 @@ export const BackupModal: React.FC = () => {
                 type="button"
                 onClick={handleExportJson}
                 disabled={isExportingJson}
-                className="min-h-[44px] py-2.5 px-3.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-2"
+                className="ds-btn-primary min-h-[44px] py-2.5 px-3.5 text-xs disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4 shrink-0" />
                 <span>{isExportingJson ? 'Exportando...' : 'Exportar JSON'}</span>
@@ -188,9 +194,9 @@ export const BackupModal: React.FC = () => {
                 type="button"
                 onClick={handleExportCsv}
                 disabled={isExportingCsv}
-                className="min-h-[44px] py-2.5 px-3.5 text-xs font-semibold text-emerald-200 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 disabled:opacity-50 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-2"
+                className="ds-btn-secondary min-h-[44px] py-2.5 px-3.5 text-xs text-[#16805A] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
               >
-                <FileSpreadsheet className="w-4 h-4 text-emerald-400 shrink-0" />
+                <FileSpreadsheet className="w-4 h-4 text-[#16805A] shrink-0" />
                 <span>{isExportingCsv ? 'Gerando CSV...' : 'Relatório CSV'}</span>
               </button>
             </div>
@@ -198,17 +204,17 @@ export const BackupModal: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyJson}
-              className="min-h-[44px] w-full py-2 px-3 text-xs font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-2"
+              className="ds-btn-secondary min-h-[44px] w-full py-2 px-3 text-xs cursor-pointer flex items-center justify-center gap-2"
             >
-              <Copy className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+              <Copy className="w-3.5 h-3.5 text-[#1D78B8] shrink-0" />
               <span>Copiar JSON para Área de Transferência</span>
             </button>
           </div>
 
           {/* Import section */}
-          <div className="p-4 rounded-xl bg-[#090D14] border border-white/5 space-y-3 min-w-0">
-            <h3 className="text-xs font-semibold text-slate-200 flex items-center gap-2">
-              <Upload className="w-4 h-4 text-violet-400 shrink-0" />
+          <div className="p-4 ds-inset space-y-3 min-w-0">
+            <h3 className="text-xs font-extrabold text-[var(--ds-text)] flex items-center gap-2">
+              <Upload className="w-4 h-4 text-[#7C44B8] shrink-0" />
               <span>Importar Backup JSON</span>
             </h3>
 
@@ -217,10 +223,8 @@ export const BackupModal: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setImportMode('merge')}
-                className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                  importMode === 'merge'
-                    ? 'bg-indigo-600/25 border-indigo-500 text-indigo-200'
-                    : 'bg-[#121824] border-white/10 text-slate-400 hover:text-slate-200'
+                className={`min-h-[44px] px-3 py-2 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                  importMode === 'merge' ? 'ds-chip-active' : 'ds-chip'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5 shrink-0" />
@@ -230,10 +234,8 @@ export const BackupModal: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setImportMode('replace')}
-                className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                  importMode === 'replace'
-                    ? 'bg-amber-600/25 border-amber-500 text-amber-200'
-                    : 'bg-[#121824] border-white/10 text-slate-400 hover:text-slate-200'
+                className={`min-h-[44px] px-3 py-2 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                  importMode === 'replace' ? 'ds-chip-active' : 'ds-chip'
                 }`}
               >
                 <RefreshCw className="w-3.5 h-3.5 shrink-0" />
@@ -241,9 +243,9 @@ export const BackupModal: React.FC = () => {
               </button>
             </div>
 
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="text-[11px] text-[var(--ds-text-muted)] leading-relaxed font-medium">
               {importMode === 'merge'
-                ? 'Mesclar adiciona jogos e listas novas sem apagar o que você já salvou.'
+                ? 'Mesclar adiciona jogos, listas e estórias novas sem apagar o que você já salvou.'
                 : 'Substituir Tudo apaga os dados atuais e restaura exatamente o conteúdo do arquivo.'}
             </p>
 
@@ -254,15 +256,15 @@ export const BackupModal: React.FC = () => {
                 onChange={handleFileUpload}
                 className="hidden"
               />
-              <div className="min-h-[44px] w-full py-2.5 px-4 text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors text-center flex items-center justify-center gap-2">
-                <Upload className="w-4 h-4 shrink-0" />
+              <div className="ds-btn-secondary min-h-[44px] w-full py-2.5 px-4 text-xs text-center flex items-center justify-center gap-2">
+                <Upload className="w-4 h-4 text-[#7C44B8] shrink-0" />
                 <span>Escolher arquivo .json</span>
               </div>
             </label>
 
             {/* Manual JSON Paste fallback for restricted WebViews */}
-            <details className="text-xs text-slate-400">
-              <summary className="min-h-[44px] flex items-center cursor-pointer hover:text-slate-200 font-medium">
+            <details className="text-xs text-[var(--ds-text-muted)]">
+              <summary className="min-h-[44px] flex items-center cursor-pointer hover:text-[var(--ds-text)] font-bold">
                 Ou colar texto JSON manualmente (fallback WebView)
               </summary>
               <div className="mt-2 space-y-2.5">
@@ -271,13 +273,13 @@ export const BackupModal: React.FC = () => {
                   placeholder="Cole aqui o texto do seu backup JSON..."
                   value={jsonInput}
                   onChange={(e) => setJsonInput(e.target.value)}
-                  className="w-full bg-[#121824] border border-white/10 rounded-xl p-3 text-xs text-white font-mono focus:outline-none focus:border-indigo-500"
+                  className="ds-input w-full p-3 text-xs font-mono"
                 />
                 <button
                   type="button"
                   onClick={handleManualImport}
                   disabled={!jsonInput.trim()}
-                  className="min-h-[44px] w-full px-4 py-2 text-xs font-semibold text-white bg-violet-600 hover:bg-violet-500 disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
+                  className="ds-btn-primary min-h-[44px] w-full px-4 py-2 text-xs disabled:opacity-50 cursor-pointer"
                 >
                   {importMode === 'merge' ? 'Mesclar a partir do Texto' : 'Substituir a partir do Texto'}
                 </button>
@@ -286,17 +288,19 @@ export const BackupModal: React.FC = () => {
           </div>
 
           {/* Reset section */}
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/5">
+          <div className="ds-divider-top pt-4 flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
-              <span className="block text-xs font-medium text-slate-300">Dados de Exemplo</span>
-              <span className="block text-[11px] text-slate-500">Recarrega a base inicial local</span>
+              <span className="block text-xs font-extrabold text-[var(--ds-text)]">Dados de Exemplo</span>
+              <span className="block text-[11px] text-[var(--ds-text-muted)] font-medium">
+                Recarrega a base inicial local (incluindo FFXV)
+              </span>
             </div>
             <button
               type="button"
               onClick={() => setIsConfirmResetOpen(true)}
-              className="min-h-[44px] px-3.5 py-2 text-xs font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 shrink-0"
+              className="ds-btn-secondary min-h-[44px] px-3.5 py-2 text-xs cursor-pointer flex items-center gap-1.5 shrink-0"
             >
-              <RotateCcw className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <RotateCcw className="w-3.5 h-3.5 text-[#D96500] shrink-0" />
               <span>Restaurar Padrão</span>
             </button>
           </div>

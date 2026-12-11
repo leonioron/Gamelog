@@ -13,6 +13,8 @@ export const STORAGE_KEYS = {
   LISTS: 'backloggd_lists_v1',
   STATUSES: 'backloggd_statuses_v1',
   PROFILE: 'backloggd_profile_v1',
+  STORIES: 'backloggd_stories_v1',
+  THEME: 'gamelog_theme_v1',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

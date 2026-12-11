@@ -1,49 +1,46 @@
-# Gamelog (v1.0.0) — Mobile-First Backlog & Listas de Jogos
+# Gamelog (v1.0.0) — Mobile-First Backlog, Listas & Estórias de Jogos
 
 **Gamelog** é uma aplicação **mobile-first**, **100% offline/local-first**, com suporte completo à Web e empacotamento em **APK Android** instalável via **Capacitor**, organizada de forma direta:
 
-$$\text{Lista de Jogos} \longrightarrow \text{Jogos}$$
+$$\text{Lista de Jogos} \longrightarrow \text{Jogos} \longrightarrow \text{Estória do Jogo}$$
 
 ---
 
 ## 🚀 Funcionalidades & Estrutura Atual
 
-1. **Cabeçalho Minimalista & Proteção de Safe-Area**:
-   - Cabeçalho superior limpo exibindo apenas a marca **Gamelog** e a versão sincronizada do `package.json` (`v1.0.0`) no mobile (com links de navegação no desktop).
-   - Padding superior integrado diretamente no cabeçalho fixo (`sticky top-0 pt-safe-top` com `--app-safe-top: max(32px, env(safe-area-inset-top, 0px))`), garantindo que o conteúdo das seções nunca fique escondido sob a barra de status do Android ou sob o próprio cabeçalho.
+1. **Identidade Visual Retrô-Moderna com 3 Temas de Cores**:
+   - **3 Temas Selecionáveis em Configurações** (salvos localmente em IndexedDB + `localStorage`, com aplicação instantânea em todas as telas e modais):
+     - **Creme Retrô (Padrão)**: fundo pastel creme `#EFE7A3` pontilhado, cartões perolados e botões glossy laranja.
+     - **Azul Celeste**: focado em tons de azul céu `#D5E9FF`, cartões gelo-perolados e botões glossy cobalto.
+     - **Arco-Íris Pop**: visual vibrante e colorido com fundo pastel multicolorido, cartões lavanda-pérola, botões rosa coral e ícones em cores vivas.
+   - **Tipografia**: **M PLUS Rounded 1c** (pesos 400, 500, 700, 800) para títulos, botões e textos, e **JetBrains Mono** (`tabular-nums`) para números, métricas e versões.
+   - **Cabeçalho Limpo**: barra superior `sticky top-0` encostada diretamente ao topo (sem faixa escura ou margem extra acima do cabeçalho).
 
-2. **Seção Início (Visão Rápida)**:
-   - Painel direto com 4 cards de resumo clicáveis: **Jogando**, **Zerados**, **Backlog** e **Favoritos**.
+2. **Estória do Jogo (Leitor & Editor por Jogo)**:
+   - Acessível diretamente pelo botão **Estória do Jogo** dentro do modal de detalhes de qualquer jogo.
+   - **Final Fantasy XV** incluso no catálogo inicial com o **guia narrativo completo em 15 capítulos/seções** + acesso direto ao PDF original anexado.
+   - **Leitura confortável**: barra rápida de capítulos, máscara/revelação de spoilers em seções sensíveis e editor completo para criar, editar, reordenar ou excluir capítulos de qualquer jogo.
+
+3. **Seção Início (Visão Rápida)**:
+   - Painel direto com 4 cards de resumo clicáveis (**Jogando**, **Zerados**, **Backlog** e **Favoritos**) que abrem a seção **Jogos** já filtrada pelo respectivo status.
    - Prévia das **2 últimas Listas de Jogos**.
 
-3. **Seção Listas**:
-   - Gerenciamento direto de todas as suas listas de jogos (sem hierarquia redundante de pastas).
-   - Ações compactas **somente com ícones** (`44px × 44px`): **Importar Backloggd** (via URL, HTML ou texto), **Selecionar em lote** (exclusão múltipla), **Nova Lista**, além de **Editar** (renomear, descrição, modo ranqueado) e **Excluir** em cada card e dentro da lista.
-   - Suporte a listas ranqueadas (`#1`, `#2`, `#3...`) com reordenação, visualização em **Pôsteres** ou **Tabela**, remoção em lote e **scroll infinito** (lotes de 10 itens com animação de carregamento).
+4. **Seção Listas**:
+   - Gerenciamento direto de todas as suas listas de jogos, rankings (`#1`, `#2`, `#3...`) com reordenação, visualização em **Pôsteres** ou **Tabela**, importação do **Backloggd** (URL, HTML ou texto), exclusão em lote e **scroll infinito** (lotes de 10 itens).
 
-4. **Seção Acervo**:
-   - Sub-navegação segmentada mobile com 5 abas: **Jogando**, **Backlog**, **Zerados**, **Desejo** e **Favoritos**.
-   - Ícone consistente de **Lista de Desejos** (`Sparkles`) aplicado na sub-navegação, no cabeçalho da aba, nas badges e nos modais de cadastro/edição de jogos.
-   - Seção dedicada de **Favoritos** com remoção em lote que apenas desmarca o favorito sem apagar o status principal ou horas jogadas do jogo.
-   - Botões de ação do cabeçalho reduzidos para **somente ícones** (`Selecionar vários`, `Adicionar jogo`) e **scroll infinito** em lotes de 10 jogos com feedback visual de carregamento.
+5. **Seção Jogos (Biblioteca Unificada com Modal de Filtros)**:
+   - Unifica o antigo Acervo e Catálogo em uma única aba **Jogos** (ícone de controle de videogame), exibindo a lista completa de títulos com **scroll infinito** em lotes de 10 jogos.
+   - Barra de busca + botão único **Filtrar** que abre um **Modal de Filtros** centralizando todos os filtros combináveis: **Status & Coleção** (Todos, Jogando, Backlog, Zerados, Desejo, Favoritos, Pausado, Abandonado), **Ordenação** (Maior Nota, Ano, Título), **Gênero** e **Plataforma**.
+   - Ações compactas para **Selecionar vários** (remoção contextual de favoritos, status ou exclusão de jogos) e **Cadastrar Jogo** personalizado.
 
-5. **Seção Catálogo**:
-   - Catálogo embutido com mais de 45 títulos + cadastro manual de jogos personalizados com fallback local offline (`public/assets/`).
-   - Busca por título/estúdio/gênero, filtros por gênero e plataforma, exclusão em lote e botões compactos **somente com ícones** para **Backup**, **Selecionar vários** e **Cadastrar Jogo**.
-   - **Scroll infinito** carregando de 10 em 10 jogos sob demanda com animação sutil de carregamento e redefinição automática ao filtrar.
+6. **Seção Configurações**:
+   - **Seletor de Tema de Cores** com prévia visual ao vivo (**Creme Retrô**, **Azul Celeste** e **Arco-Íris Pop**).
+   - **Backup & Dados Offline**: resumo da coleção e acesso direto à exportação **JSON** (incluindo listas e estórias) e **Relatório CSV**, importação nos modos **Mesclar** ou **Substituir Tudo**, e restauração dos dados iniciais.
+   - **Perfil & Versão**: edição do perfil do jogador e exibição da versão sincronizada (`v1.0.0`).
 
-6. **Experiência Mobile-First & Android WebView**:
-   - Tema escuro de alto contraste (`#090D14` fundo, `#121824` cartões, destaque `#6366F1` e números `tabular-nums`).
-   - Barra de navegação inferior fixa (`fixed bottom-0`) com 4 abas principais no celular (**Início**, **Listas**, **Acervo**, **Catálogo**).
-   - Área de toque mínima de `44px × 44px`, `overflow-x: clip` (preservando elementos `sticky`) e substituição total de diálogos nativos (`alert`/`confirm`/`open`) por modais próprios e notificações toast.
-
-7. **Persistência 100% Offline & Portabilidade**:
-   - **IndexedDB** (`gamelog_offline_db`) como armazenamento primário com sincronização e fallback imediato em `localStorage`.
-   - Datas tratadas no fuso horário local (`YYYY-MM-DD` / `DD/MM/YYYY`), sem desvios de UTC.
-   - **Backup completo** acessível pelo ícone no **Catálogo**:
-     - **Exportar JSON** e **Relatório CSV** via compartilhamento nativo (`@capacitor/filesystem` + `@capacitor/share`) no Android ou download via `Blob` na Web.
-     - **Importar JSON** nos modos **Mesclar** ou **Substituir Tudo**, incluindo modo de copiar/colar texto JSON para Android WebView.
-     - Quando executado via servidor Node/Express local (`npm run dev`), consulta o backup mais recente e exporta cópias para a pasta `backup/`.
+7. **Experiência Mobile-First & Persistência 100% Offline**:
+   - Barra de navegação inferior fixa (`fixed bottom-0`) com 4 abas principais no celular (**Início**, **Listas**, **Jogos**, **Ajustes**) e navegação superior no desktop.
+   - **IndexedDB** (`gamelog_offline_db`) como armazenamento primário com sincronização imediata em `localStorage`, salvando jogos, status, listas, perfil, estórias e tema escolhido.
 
 ---
 
@@ -54,16 +51,16 @@ $$\text{Lista de Jogos} \longrightarrow \text{Jogos}$$
 │   └── build-apk.yml          # Pipeline CI/CD para gerar APK no GitHub Actions
 ├── android/                   # Projeto nativo Android gerado pelo Capacitor
 ├── backup/                    # Backups locais em .json (uso no servidor local)
-├── public/assets/             # Ícones e capas fallback locais (funcionam offline no APK)
+├── public/assets/             # Ícones, capas fallback e PDF de referência do FFXV (offline no APK)
 ├── src/
-│   ├── types/                 # Interfaces TypeScript do domínio (index.ts)
-│   ├── data/                  # Catálogo estático e dados iniciais (initialData.ts)
+│   ├── types/                 # Interfaces TypeScript (jogos, listas, estórias, temas, filtros)
+│   ├── data/                  # Catálogo inicial (initialData.ts) e estória do FFXV (initialStories.ts)
 │   ├── utils/                 # Datas locais (date.ts), CSV/validação (format.ts), parser Backloggd
 │   ├── services/              # IndexedDB + localStorage (storage.ts) e exportação nativa/Web (fileExport.ts)
-│   ├── context/               # StoreContext.tsx com estado global e Toast
-│   ├── components/            # Navbar, MobileBottomNav, AcervoSubNav, InfiniteScrollTrigger, views/ e modals/
+│   ├── context/               # StoreContext.tsx com estado global, temas, filtros, estórias e Toast
+│   ├── components/            # Navbar, MobileBottomNav, InfiniteScrollTrigger, views/ (Overview, Lists, Games, Settings) e modals/
 │   ├── App.tsx                # Shell principal com layout, Toast e modais
-│   └── index.css              # Tailwind CSS v4 + safe-area e regras WebView (overflow-x: clip)
+│   └── index.css              # Tailwind CSS v4 + 3 temas de cores via CSS variables (cream, blue, colorful)
 ├── capacitor.config.ts        # Configuração Capacitor (webDir: 'dist', androidScheme: 'https')
 ├── server.ts                  # Servidor local Express + Vite (opcional para Web/backup em disco)
 ├── BUILD_APK.md               # Guia passo a passo para gerar e baixar o APK Android
@@ -73,12 +70,6 @@ $$\text{Lista de Jogos} \longrightarrow \text{Jogos}$$
 ---
 
 ## 💻 Como Rodar Localmente
-
-### Pré-requisitos
-- **Node.js 20+** (recomendado Node 22)
-- **npm**
-
-### Passo a Passo
 
 ```bash
 # 1. Instalar dependências
@@ -90,18 +81,8 @@ npm run dev
 # 3. Gerar build de produção estático (pasta dist/)
 npm run build
 
-# 4. Rodar build em produção com servidor local
-npm start
-```
-
-### Sincronizar com Android (Capacitor)
-
-```bash
-# Compila o frontend e sincroniza assets/plugins para android/
+# 4. Sincronizar frontend compilado com Android (Capacitor)
 npm run android:sync
-
-# Abre o projeto no Android Studio (opcional)
-npm run android:open
 ```
 
 Para instruções detalhadas de como gerar e baixar o **APK instalável** automaticamente via **GitHub Actions**, consulte o arquivo [`BUILD_APK.md`](./BUILD_APK.md).

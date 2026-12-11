@@ -73,37 +73,37 @@ export const InfiniteScrollTrigger: React.FC<InfiniteScrollTriggerProps> = ({
   return (
     <div
       ref={sentinelRef}
-      className="flex flex-col items-center justify-center gap-2.5 pt-4 pb-2 border-t border-white/5"
+      className="flex flex-col items-center justify-center gap-2.5 pt-4 pb-2 ds-divider-top"
     >
       {hasMore ? (
         isLoading ? (
           <div
             role="status"
             aria-live="polite"
-            className="min-h-[44px] inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs font-medium text-indigo-300"
+            className="ds-chip-active min-h-[44px] inline-flex items-center gap-2.5 px-4 py-2 text-xs"
           >
-            <Loader2 className="w-4 h-4 animate-spin text-indigo-400 shrink-0" />
+            <Loader2 className="w-4 h-4 animate-spin text-[#D96500] shrink-0" />
             <span>Carregando mais {itemLabel}...</span>
             <span className="inline-flex items-center gap-1 ml-0.5" aria-hidden="true">
-              <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce [animation-delay:-0.2s]" />
-              <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce [animation-delay:-0.1s]" />
-              <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--ds-accent)] animate-bounce [animation-delay:-0.2s]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--ds-accent)] animate-bounce [animation-delay:-0.1s]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--ds-accent)] animate-bounce" />
             </span>
           </div>
         ) : (
           <button
             type="button"
             onClick={triggerLoadMore}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#090D14] hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
+            className="ds-btn-secondary min-h-[44px] inline-flex items-center gap-2 px-4 py-2 text-xs cursor-pointer"
           >
-            <ChevronDown className="w-4 h-4 text-indigo-400 shrink-0" />
+            <ChevronDown className="w-4 h-4 text-[#D96500] shrink-0" />
             <span className="tabular-nums">
               Carregar mais ({displayedCount} de {totalItems})
             </span>
           </button>
         )
       ) : (
-        <span className="text-[11px] font-mono tabular-nums text-slate-500 py-1">
+        <span className="text-[11px] font-mono tabular-nums font-bold text-[var(--ds-text-muted)] py-1">
           Todos os {totalItems} {itemLabel} exibidos
         </span>
       )}

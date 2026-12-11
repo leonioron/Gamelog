@@ -1,38 +1,474 @@
 @import "tailwindcss";
 
 @layer base {
-  :root {
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-display: 'Outfit', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-    --app-safe-top: max(32px, env(safe-area-inset-top, 0px));
+  /* =========================================================================
+     THEME 1: CREME RETRÔ (Padrão 3DS Pastel Cream)
+     ========================================================================= */
+  :root,
+  [data-theme='cream'] {
+    --font-sans: 'M PLUS Rounded 1c', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'M PLUS Rounded 1c', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Canvas & Dots */
+    --ds-canvas: #EFE7A3;
+    --ds-canvas-bg: radial-gradient(rgba(148, 138, 76, 0.24) 1.25px, transparent 1.25px);
+    --ds-canvas-size: 16px 16px;
+
+    /* Bars */
+    --ds-bar-bg: rgba(244, 238, 188, 0.96);
+    --ds-bar-border: #B3AB82;
+
+    /* Typography */
+    --ds-text: #4A4634;
+    --ds-text-muted: #6C664C;
+    --ds-placeholder: #8A8264;
+
+    /* Surfaces & Cards */
+    --ds-card-bg: linear-gradient(180deg, #FFFFFF 0%, #FAF8F0 58%, #EAE6D7 100%);
+    --ds-card-border: #B9B28E;
+    --ds-card-ledge: #ABA37D;
+    --ds-card-shadow: rgba(74, 70, 52, 0.08);
+    --ds-surface-soft: #FAF8F0;
+    --ds-hover-tint: rgba(221, 213, 146, 0.6);
+
+    /* Recessed / Inset */
+    --ds-inset-bg: linear-gradient(180deg, #DDD592 0%, #E2DA9B 100%);
+    --ds-inset-border: #C3BA7B;
+    --ds-inset-shadow: rgba(74, 70, 52, 0.12);
+
+    /* Primary Button (Glossy Orange) */
+    --ds-primary-bg: linear-gradient(180deg, #FF9933 0%, #EE7800 58%, #D66400 100%);
+    --ds-primary-border: #D66400;
+    --ds-primary-top: #FFC988;
+    --ds-primary-base: #A64B00;
+    --ds-primary-shadow: rgba(166, 75, 0, 0.22);
+
+    /* Secondary Cushion Button */
+    --ds-secondary-bg: linear-gradient(180deg, #FFFFFF 0%, #F5F3EA 58%, #DDD9C8 100%);
+    --ds-secondary-border: #B7B090;
+    --ds-secondary-border-hover: #A19A77;
+    --ds-secondary-base: #8F886C;
+
+    /* Chips & Selectors */
+    --ds-chip-bg: linear-gradient(180deg, #FFFFFF 0%, #F5F3EA 100%);
+    --ds-chip-border: #B9B28E;
+    --ds-chip-border-hover: #9F9770;
+    --ds-chip-active-bg: linear-gradient(180deg, #FFF5E6 0%, #FFE1B8 100%);
+    --ds-chip-active-border: #D96500;
+    --ds-chip-active-text: #9A3412;
+
+    /* Inputs */
+    --ds-input-bg: #FFFDF6;
+    --ds-input-border: #C3BA7B;
+    --ds-focus-ring: rgba(217, 101, 0, 0.16);
+
+    /* Accents & Dividers */
+    --ds-accent: #D96500;
+    --ds-accent-dark: #9A3412;
+    --ds-accent-soft: #FFF5E6;
+    --ds-selection-bg: #FF9933;
+    --ds-divider: #BDB377;
+    --ds-backdrop: rgba(46, 42, 26, 0.56);
+
+    /* Scrollbar */
+    --ds-scroll-track: #E2DA9B;
+    --ds-scroll-thumb: #B3AB82;
+    --ds-scroll-thumb-hover: #8F886C;
+
+    /* Semantic Category Accents */
+    --ds-blue: #1D78B8;
+    --ds-mint: #16805A;
+    --ds-coral: #C93B62;
+    --ds-orange: #D96500;
+    --ds-purple: #7C44B8;
+
+    /* Zero extra top spacing (removed dark-blue top block) */
+    --app-safe-top: 0px;
     --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* =========================================================================
+     THEME 2: AZUL CELESTE (Focado no Azul)
+     ========================================================================= */
+  [data-theme='blue'] {
+    --ds-canvas: #D5E9FF;
+    --ds-canvas-bg: radial-gradient(rgba(43, 108, 176, 0.22) 1.25px, transparent 1.25px);
+    --ds-canvas-size: 16px 16px;
+
+    --ds-bar-bg: rgba(225, 240, 255, 0.96);
+    --ds-bar-border: #8EB1D6;
+
+    --ds-text: #1D3552;
+    --ds-text-muted: #486587;
+    --ds-placeholder: #6D89AA;
+
+    --ds-card-bg: linear-gradient(180deg, #FFFFFF 0%, #F3F8FF 58%, #DCEBFA 100%);
+    --ds-card-border: #8EB1D6;
+    --ds-card-ledge: #759AC2;
+    --ds-card-shadow: rgba(29, 53, 82, 0.09);
+    --ds-surface-soft: #F3F8FF;
+    --ds-hover-tint: rgba(194, 222, 250, 0.65);
+
+    --ds-inset-bg: linear-gradient(180deg, #C2DEFA 0%, #CEE6FC 100%);
+    --ds-inset-border: #94B8DC;
+    --ds-inset-shadow: rgba(29, 53, 82, 0.12);
+
+    /* Primary Button (Glossy Cobalt Blue) */
+    --ds-primary-bg: linear-gradient(180deg, #3B9DFF 0%, #1A78E5 58%, #125EC2 100%);
+    --ds-primary-border: #125EC2;
+    --ds-primary-top: #A3D4FF;
+    --ds-primary-base: #0B3F87;
+    --ds-primary-shadow: rgba(11, 63, 135, 0.24);
+
+    /* Secondary Cushion Button */
+    --ds-secondary-bg: linear-gradient(180deg, #FFFFFF 0%, #EEF6FF 58%, #D4E6F8 100%);
+    --ds-secondary-border: #8EB1D6;
+    --ds-secondary-border-hover: #6D95BE;
+    --ds-secondary-base: #6B8EB5;
+
+    /* Chips & Selectors */
+    --ds-chip-bg: linear-gradient(180deg, #FFFFFF 0%, #EEF6FF 100%);
+    --ds-chip-border: #8EB1D6;
+    --ds-chip-border-hover: #6D95BE;
+    --ds-chip-active-bg: linear-gradient(180deg, #E6F3FF 0%, #C4E2FF 100%);
+    --ds-chip-active-border: #1A78E5;
+    --ds-chip-active-text: #0D468A;
+
+    /* Inputs */
+    --ds-input-bg: #FAFDFF;
+    --ds-input-border: #94B8DC;
+    --ds-focus-ring: rgba(26, 120, 229, 0.18);
+
+    /* Accents & Dividers */
+    --ds-accent: #1A78E5;
+    --ds-accent-dark: #0D468A;
+    --ds-accent-soft: #E6F3FF;
+    --ds-selection-bg: #1A78E5;
+    --ds-divider: #8EB1D6;
+    --ds-backdrop: rgba(16, 36, 62, 0.56);
+
+    /* Scrollbar */
+    --ds-scroll-track: #C8E2FC;
+    --ds-scroll-thumb: #8EB1D6;
+    --ds-scroll-thumb-hover: #6B8EB5;
+  }
+
+  /* =========================================================================
+     THEME 3: ARCO-ÍRIS POP (Mais Colorido & Vibrante)
+     ========================================================================= */
+  [data-theme='colorful'] {
+    --ds-canvas: #F5E8FF;
+    --ds-canvas-bg:
+      radial-gradient(rgba(147, 84, 198, 0.2) 1.25px, transparent 1.25px),
+      radial-gradient(circle at 12% 14%, rgba(125, 211, 252, 0.34), transparent 38%),
+      radial-gradient(circle at 88% 18%, rgba(253, 186, 116, 0.32), transparent 40%),
+      radial-gradient(circle at 82% 85%, rgba(110, 231, 183, 0.32), transparent 42%),
+      radial-gradient(circle at 16% 86%, rgba(249, 168, 212, 0.34), transparent 42%);
+    --ds-canvas-size: 16px 16px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+
+    --ds-bar-bg: rgba(255, 245, 253, 0.95);
+    --ds-bar-border: #C2A2DF;
+
+    --ds-text: #35234C;
+    --ds-text-muted: #654E80;
+    --ds-placeholder: #8B75A6;
+
+    --ds-card-bg: linear-gradient(180deg, #FFFFFF 0%, #FFF8FC 58%, #F1E8FA 100%);
+    --ds-card-border: #C2A2DF;
+    --ds-card-ledge: #A684C9;
+    --ds-card-shadow: rgba(53, 35, 76, 0.09);
+    --ds-surface-soft: #FFF8FC;
+    --ds-hover-tint: rgba(235, 218, 252, 0.7);
+
+    --ds-inset-bg: linear-gradient(135deg, #E8DDF9 0%, #F7E2EF 55%, #E3F5F2 100%);
+    --ds-inset-border: #C5A5DC;
+    --ds-inset-shadow: rgba(53, 35, 76, 0.1);
+
+    /* Primary Button (Glossy Magenta-Coral) */
+    --ds-primary-bg: linear-gradient(180deg, #FF6495 0%, #E83C7B 58%, #C92664 100%);
+    --ds-primary-border: #C92664;
+    --ds-primary-top: #FFB2CB;
+    --ds-primary-base: #8E1544;
+    --ds-primary-shadow: rgba(142, 21, 68, 0.24);
+
+    /* Secondary Cushion Button */
+    --ds-secondary-bg: linear-gradient(180deg, #FFFFFF 0%, #FBF3FF 58%, #E8DBF5 100%);
+    --ds-secondary-border: #BDA0DA;
+    --ds-secondary-border-hover: #A27EC9;
+    --ds-secondary-base: #9576B8;
+
+    /* Chips & Selectors */
+    --ds-chip-bg: linear-gradient(180deg, #FFFFFF 0%, #FBF3FF 100%);
+    --ds-chip-border: #C2A2DF;
+    --ds-chip-border-hover: #A27EC9;
+    --ds-chip-active-bg: linear-gradient(135deg, #FFF0F6 0%, #FFD6E8 55%, #FFE7C2 100%);
+    --ds-chip-active-border: #E03A7A;
+    --ds-chip-active-text: #9E184E;
+
+    /* Inputs */
+    --ds-input-bg: #FFFDFE;
+    --ds-input-border: #C5A5DC;
+    --ds-focus-ring: rgba(224, 58, 122, 0.18);
+
+    /* Accents & Dividers */
+    --ds-accent: #E03A7A;
+    --ds-accent-dark: #9E184E;
+    --ds-accent-soft: #FFF0F6;
+    --ds-selection-bg: #E83C7B;
+    --ds-divider: #C2A2DF;
+    --ds-backdrop: rgba(45, 22, 66, 0.56);
+
+    /* Scrollbar */
+    --ds-scroll-track: #EBDDF8;
+    --ds-scroll-thumb: #C2A2DF;
+    --ds-scroll-thumb-hover: #9576B8;
   }
 
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #090D14;
-    color: #e2e8f0;
+    background-color: var(--ds-canvas);
+    background-image: var(--ds-canvas-bg);
+    background-size: var(--ds-canvas-size);
+    background-attachment: fixed;
+    color: var(--ds-text);
     min-height: 100vh;
     overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
   }
 
-  h1, h2, h3, .font-display {
+  h1,
+  h2,
+  h3,
+  .font-display {
     font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Safe-area utilities for Android WebView & iOS notches */
-.h-safe-top {
-  height: var(--app-safe-top);
+/* Canvas helper */
+.ds-canvas {
+  background-color: var(--ds-canvas);
+  background-image: var(--ds-canvas-bg);
+  background-size: var(--ds-canvas-size);
+  background-attachment: fixed;
+  color: var(--ds-text);
 }
 
-.top-safe-top {
-  top: var(--app-safe-top);
+/* Pearlescent elevated surface / card (18px radius) */
+.ds-card {
+  background: var(--ds-card-bg);
+  border: 2px solid var(--ds-card-border);
+  border-radius: 18px;
+  box-shadow:
+    0 3px 0 var(--ds-card-ledge),
+    0 6px 14px var(--ds-card-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: var(--ds-text);
 }
 
+.ds-card-interactive {
+  background: var(--ds-card-bg);
+  border: 2px solid var(--ds-card-border);
+  border-radius: 18px;
+  box-shadow:
+    0 3px 0 var(--ds-card-ledge),
+    0 6px 14px var(--ds-card-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: var(--ds-text);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-card-interactive:hover {
+  border-color: var(--ds-accent);
+}
+
+.ds-card-interactive:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 2px 0 var(--ds-card-ledge),
+    0 3px 8px var(--ds-card-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Recessed / inset container (12px radius) */
+.ds-inset {
+  background: var(--ds-inset-bg);
+  border: 1.5px solid var(--ds-inset-border);
+  border-radius: 12px;
+  box-shadow: inset 0 2px 5px var(--ds-inset-shadow);
+  color: var(--ds-text);
+}
+
+/* Translucent top bar & bottom navigation */
+.ds-bar {
+  background: var(--ds-bar-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: var(--ds-bar-border);
+}
+
+/* Primary glossy 3DS button (14px radius, sinks 2px on press) */
+.ds-btn-primary {
+  background: var(--ds-primary-bg);
+  border: 2px solid var(--ds-primary-border);
+  border-top-color: var(--ds-primary-top);
+  border-bottom: 4px solid var(--ds-primary-base);
+  border-radius: 14px;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 6px var(--ds-primary-shadow);
+  transition: transform 90ms ease, border-bottom-width 90ms ease, filter 120ms ease;
+}
+
+.ds-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.ds-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.ds-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Secondary pearlescent cushion button (14px radius, sinks 2px on press) */
+.ds-btn-secondary {
+  background: var(--ds-secondary-bg);
+  border: 2px solid var(--ds-secondary-border);
+  border-bottom: 4px solid var(--ds-secondary-base);
+  border-radius: 14px;
+  color: var(--ds-text);
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 4px var(--ds-card-shadow);
+  transition: transform 90ms ease, border-bottom-width 90ms ease, border-color 120ms ease, filter 120ms ease;
+}
+
+.ds-btn-secondary:hover:not(:disabled) {
+  border-color: var(--ds-secondary-border-hover);
+  filter: brightness(1.01);
+}
+
+.ds-btn-secondary:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.ds-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Destructive glossy coral-rose 3DS button */
+.ds-btn-danger {
+  background: linear-gradient(180deg, #E2557B 0%, #C93B62 58%, #AE2A4E 100%);
+  border: 2px solid #AE2A4E;
+  border-top-color: #F49BB3;
+  border-bottom: 4px solid #821C38;
+  border-radius: 14px;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 6px rgba(130, 28, 56, 0.22);
+  transition: transform 90ms ease, border-bottom-width 90ms ease, filter 120ms ease;
+}
+
+.ds-btn-danger:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.ds-btn-danger:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.ds-btn-danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Active & inactive chips/selectors (12px radius) */
+.ds-chip-active {
+  background: var(--ds-chip-active-bg);
+  border: 2px solid var(--ds-chip-active-border);
+  border-radius: 12px;
+  color: var(--ds-chip-active-text);
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.ds-chip {
+  background: var(--ds-chip-bg);
+  border: 1.5px solid var(--ds-chip-border);
+  border-radius: 12px;
+  color: var(--ds-text);
+  font-weight: 500;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.ds-chip:hover {
+  border-color: var(--ds-chip-border-hover);
+}
+
+/* Inputs, selects & textareas (12px radius) */
+.ds-input {
+  background-color: var(--ds-input-bg);
+  border: 2px solid var(--ds-input-border);
+  border-radius: 12px;
+  color: var(--ds-text);
+  box-shadow: inset 0 1px 3px var(--ds-card-shadow);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.ds-input::placeholder {
+  color: var(--ds-placeholder);
+}
+
+.ds-input:focus {
+  outline: none;
+  border-color: var(--ds-accent);
+  box-shadow:
+    inset 0 1px 2px var(--ds-card-shadow),
+    0 0 0 3px var(--ds-focus-ring);
+}
+
+/* Icon & badge containers (10px radius) */
+.ds-icon-box {
+  border-radius: 10px;
+}
+
+/* Dotted 3DS system divider */
+.ds-divider {
+  border-bottom: 2px dotted var(--ds-divider);
+}
+
+.ds-divider-top {
+  border-top: 2px dotted var(--ds-divider);
+}
+
+/* Modal backdrop overlay */
+.ds-modal-backdrop {
+  background-color: var(--ds-backdrop);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Safe-area utilities (zero extra top spacing as requested) */
 .pt-safe-top {
   padding-top: var(--app-safe-top);
 }
@@ -41,7 +477,7 @@
   padding-bottom: var(--app-safe-bottom);
 }
 
-/* Hide scrollbars cleanly where horizontal pills scroll on mobile */
+/* Hide scrollbars cleanly where horizontal chips scroll on mobile */
 .scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -50,18 +486,27 @@
   display: none;
 }
 
-/* Custom dark scrollbar */
+/* Theme-aware scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #090D14;
+  background: var(--ds-scroll-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
+  background: var(--ds-scroll-thumb);
+  border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--ds-scroll-thumb-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-btn-primary,
+  .ds-btn-secondary,
+  .ds-btn-danger,
+  .ds-card-interactive {
+    transition: none;
+  }
 }

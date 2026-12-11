@@ -31,7 +31,7 @@ export const StarRating: React.FC<StarRatingProps> = ({
   return (
     <div className="flex items-center gap-1.5">
       <div
-        className={`flex items-center ${interactive ? 'gap-0.5' : 'gap-0.5'}`}
+        className="flex items-center gap-0.5"
         onMouseLeave={() => interactive && setHoverRating(null)}
       >
         {Array.from({ length: maxStars }).map((_, index) => {
@@ -62,7 +62,7 @@ export const StarRating: React.FC<StarRatingProps> = ({
               title={interactive ? `Avaliar ${starValue} estrelas` : `${rating} estrelas`}
             >
               <span className="relative inline-flex">
-                <Star className={`${starSizes[size]} text-slate-700 transition-colors`} strokeWidth={1.5} />
+                <Star className={`${starSizes[size]} text-[var(--ds-inset-border)] transition-colors`} strokeWidth={1.75} />
 
                 {(isFull || isHalf) && (
                   <span
@@ -70,8 +70,8 @@ export const StarRating: React.FC<StarRatingProps> = ({
                     style={{ width: isHalf ? '50%' : '100%' }}
                   >
                     <Star
-                      className={`${starSizes[size]} fill-amber-400 text-amber-400 transition-colors`}
-                      strokeWidth={1.5}
+                      className={`${starSizes[size]} fill-[#EE7800] text-[#D96500] transition-colors`}
+                      strokeWidth={1.75}
                     />
                   </span>
                 )}
@@ -82,7 +82,7 @@ export const StarRating: React.FC<StarRatingProps> = ({
       </div>
 
       {showNumeric && rating > 0 && (
-        <span className="text-xs font-mono tabular-nums text-amber-400 font-semibold ml-0.5">
+        <span className="text-xs font-mono tabular-nums text-[#D96500] font-bold ml-0.5">
           {rating.toFixed(1)}
         </span>
       )}

@@ -2,15 +2,15 @@ import React from 'react';
 import { StoreProvider, useStore } from './context/StoreContext';
 import { Navbar } from './components/Navbar';
 import { MobileBottomNav } from './components/MobileBottomNav';
-import { AcervoSubNav } from './components/AcervoSubNav';
 import { ToastContainer } from './components/ToastContainer';
 import { ViewOverview } from './components/views/ViewOverview';
 import { ViewLists } from './components/views/ViewLists';
-import { ViewStatusGrid } from './components/views/ViewStatusGrid';
-import { ViewCatalog } from './components/views/ViewCatalog';
+import { ViewGames } from './components/views/ViewGames';
+import { ViewSettings } from './components/views/ViewSettings';
 
 // Modals
 import { GameDetailModal } from './components/modals/GameDetailModal';
+import { GameStoryModal } from './components/modals/GameStoryModal';
 import { AddGameToListModal } from './components/modals/AddGameToListModal';
 import { ListModal } from './components/modals/ListModal';
 import { CustomGameModal } from './components/modals/CustomGameModal';
@@ -22,36 +22,29 @@ const MainApp: React.FC = () => {
   const { activeView, userProfile } = useStore();
 
   return (
-    <div className="min-h-screen bg-[#090D14] text-slate-100 flex flex-col font-sans selection:bg-indigo-600 selection:text-white overflow-x-clip">
-      {/* Top Bar Navigation (includes safe-top padding directly) */}
+    <div className="min-h-screen ds-canvas flex flex-col font-sans selection:bg-[var(--ds-selection-bg)] selection:text-white overflow-x-clip">
+      {/* Sticky Top Bar Navigation flush at the top */}
       <Navbar />
-
-      {/* Mobile Segmented Sub-navigation when inside Acervo views */}
-      <AcervoSubNav />
 
       {/* Main View Router */}
       <main className="flex-1 min-w-0 pb-24 md:pb-8">
         {activeView === 'overview' && <ViewOverview />}
         {activeView === 'lists' && <ViewLists />}
-        {activeView === 'playing' && <ViewStatusGrid status="playing" />}
-        {activeView === 'backlog' && <ViewStatusGrid status="backlog" />}
-        {activeView === 'completed' && <ViewStatusGrid status="completed" />}
-        {activeView === 'wishlist' && <ViewStatusGrid status="wishlist" />}
-        {activeView === 'favorites' && <ViewStatusGrid status="favorites" />}
-        {activeView === 'catalog' && <ViewCatalog />}
+        {activeView === 'games' && <ViewGames />}
+        {activeView === 'settings' && <ViewSettings />}
       </main>
 
       {/* Desktop Footer */}
-      <footer className="hidden md:block mt-auto border-t border-white/5 bg-[#090D14] py-6 text-center text-xs text-slate-500">
+      <footer className="hidden md:block mt-auto ds-bar border-t-2 py-5 text-center text-xs text-[var(--ds-text-muted)]">
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-display font-bold text-slate-300">Gamelog</span>
+            <span className="font-display font-extrabold text-[var(--ds-text)]">Gamelog</span>
             <span aria-hidden="true">·</span>
-            <span>{userProfile.displayName}</span>
+            <span className="font-medium">{userProfile.displayName}</span>
           </div>
 
-          <p className="text-[11px] text-slate-500">
-            Organizador offline-first de backlog: Listas de Jogos → Jogos.
+          <p className="text-[11px] text-[var(--ds-text-muted)]">
+            Organizador offline-first de backlog: Listas, Jogos & Estórias.
           </p>
         </div>
       </footer>
@@ -64,6 +57,7 @@ const MainApp: React.FC = () => {
 
       {/* Modals */}
       <GameDetailModal />
+      <GameStoryModal />
       <AddGameToListModal />
       <ListModal />
       <CustomGameModal />

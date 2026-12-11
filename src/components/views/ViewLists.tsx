@@ -157,12 +157,12 @@ export const ViewLists: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-5 pb-8 min-w-0">
-      <div className="rounded-2xl border border-white/5 bg-[#121824] p-4 sm:p-7 min-w-0">
+      <div className="ds-card p-4 sm:p-7 min-w-0">
         {selectedList ? (
           /* Selected Game List View */
           <div className="space-y-6 min-w-0">
             {/* Back & Header */}
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-white/5 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 ds-divider min-w-0">
               <div className="min-w-0">
                 <button
                   type="button"
@@ -170,31 +170,31 @@ export const ViewLists: React.FC = () => {
                     setSelectedListId(null);
                     setIsSelectingGames(false);
                   }}
-                  className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-medium text-indigo-400 hover:text-indigo-300 mb-1.5 cursor-pointer"
+                  className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-bold text-[#D96500] hover:text-[var(--ds-accent-dark)] mb-1.5 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Todas as Listas</span>
                 </button>
 
                 <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-                  <h2 className="text-xl sm:text-3xl font-display font-extrabold text-white tracking-tight break-words">
+                  <h2 className="text-xl sm:text-3xl font-extrabold text-[var(--ds-text)] tracking-tight break-words">
                     {selectedList.title}
                   </h2>
                   {selectedList.isRanked && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                      <Award className="w-3.5 h-3.5" />
+                    <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#D96500]">
+                      <Award className="w-4 h-4" />
                       <span>Ranqueada</span>
                     </span>
                   )}
                 </div>
 
                 {selectedList.description && (
-                  <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mt-1.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--ds-text-muted)] max-w-2xl mt-1.5 leading-relaxed">
                     {selectedList.description}
                   </p>
                 )}
 
-                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 mt-2 font-mono tabular-nums">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ds-text-muted)] mt-2 font-mono tabular-nums">
                   <span>{selectedList.items.length} {selectedList.items.length === 1 ? 'jogo' : 'jogos'}</span>
                   <span aria-hidden="true">·</span>
                   <span>Atualizada em {formatLocalDateDisplay(selectedList.updatedAt)}</span>
@@ -203,12 +203,12 @@ export const ViewLists: React.FC = () => {
 
               {/* Compact Icon-Only Action Toolbar */}
               <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
-                <div className="flex items-center gap-1 p-1 bg-[#090D14] rounded-xl border border-white/10">
+                <div className="ds-inset flex items-center gap-1 p-1">
                   <button
                     type="button"
                     onClick={() => setViewMode('grid')}
-                    className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
-                      viewMode === 'grid' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
+                    className={`min-h-[38px] min-w-[38px] flex items-center justify-center rounded-[10px] transition-colors cursor-pointer ${
+                      viewMode === 'grid' ? 'ds-chip-active' : 'text-[var(--ds-text-muted)] hover:text-[var(--ds-text)]'
                     }`}
                     title="Visualização em Pôsteres"
                     aria-label="Grade de pôsteres"
@@ -218,8 +218,8 @@ export const ViewLists: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setViewMode('table')}
-                    className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
-                      viewMode === 'table' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
+                    className={`min-h-[38px] min-w-[38px] flex items-center justify-center rounded-[10px] transition-colors cursor-pointer ${
+                      viewMode === 'table' ? 'ds-chip-active' : 'text-[var(--ds-text-muted)] hover:text-[var(--ds-text)]'
                     }`}
                     title="Visualização em Tabela"
                     aria-label="Tabela"
@@ -235,10 +235,8 @@ export const ViewLists: React.FC = () => {
                       setIsSelectingGames(!isSelectingGames);
                       setSelectedGameIds([]);
                     }}
-                    className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl transition-colors cursor-pointer ${
-                      isSelectingGames
-                        ? 'bg-indigo-600 text-white shadow-md'
-                        : 'bg-[#090D14] text-slate-300 hover:text-white hover:bg-white/10 border border-white/10'
+                    className={`min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer ${
+                      isSelectingGames ? 'ds-chip-active' : 'ds-btn-secondary'
                     }`}
                     title={isSelectingGames ? 'Cancelar seleção' : 'Selecionar jogos'}
                     aria-label={isSelectingGames ? 'Cancelar seleção' : 'Selecionar jogos'}
@@ -250,27 +248,27 @@ export const ViewLists: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openListModal(selectedList)}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-300 hover:text-white bg-[#090D14] hover:bg-white/10 border border-white/10 rounded-xl transition-colors cursor-pointer"
+                  className="ds-btn-secondary min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
                   title="Editar detalhes da lista"
                   aria-label="Editar lista"
                 >
-                  <Edit2 className="w-4 h-4" />
+                  <Edit2 className="w-4 h-4 text-[#1D78B8]" />
                 </button>
 
                 <button
                   type="button"
                   onClick={handleDeleteCurrentList}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 rounded-xl transition-colors cursor-pointer border border-rose-500/20"
+                  className="ds-btn-secondary min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
                   title="Excluir esta lista"
                   aria-label="Excluir lista"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-4 h-4 text-[#C93B62]" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => openAddGameToListModal(selectedList.id)}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-sm transition-all cursor-pointer"
+                  className="ds-btn-primary min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
                   title="Adicionar jogo à lista"
                   aria-label="Adicionar jogo"
                 >
@@ -281,18 +279,18 @@ export const ViewLists: React.FC = () => {
 
             {/* Multi-select Bar */}
             {isSelectingGames && selectedList.items.length > 0 && (
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-xs">
+              <div className="ds-chip-active flex flex-wrap items-center justify-between gap-3 p-3.5 text-xs">
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={toggleSelectAllGames}
-                    className="min-h-[44px] flex items-center gap-2 text-indigo-300 hover:text-white font-medium cursor-pointer"
+                    className="min-h-[44px] flex items-center gap-2 text-[var(--ds-text)] font-bold cursor-pointer"
                   >
                     <div
-                      className={`w-5 h-5 rounded border flex items-center justify-center ${
+                      className={`w-5 h-5 rounded-[6px] border-2 flex items-center justify-center ${
                         selectedGameIds.length === selectedList.items.length
-                          ? 'bg-indigo-600 border-indigo-400 text-white'
-                          : 'border-white/30 bg-black/40'
+                          ? 'bg-[var(--ds-accent)] border-[var(--ds-accent-dark)] text-white'
+                          : 'border-[var(--ds-card-border)] bg-[var(--ds-input-bg)]'
                       }`}
                     >
                       {selectedGameIds.length === selectedList.items.length && (
@@ -306,8 +304,8 @@ export const ViewLists: React.FC = () => {
                     </span>
                   </button>
 
-                  <span className="text-slate-400 font-mono tabular-nums">
-                    <strong className="text-white">{selectedGameIds.length}</strong>/{selectedList.items.length}
+                  <span className="text-[var(--ds-text-muted)] font-mono tabular-nums">
+                    <strong className="text-[var(--ds-accent-dark)]">{selectedGameIds.length}</strong>/{selectedList.items.length}
                   </span>
                 </div>
 
@@ -318,7 +316,7 @@ export const ViewLists: React.FC = () => {
                       setIsSelectingGames(false);
                       setSelectedGameIds([]);
                     }}
-                    className="min-h-[44px] px-3 py-2 rounded-xl text-slate-300 hover:text-white cursor-pointer"
+                    className="ds-btn-secondary min-h-[44px] px-3 py-2 text-xs cursor-pointer"
                   >
                     Cancelar
                   </button>
@@ -326,7 +324,7 @@ export const ViewLists: React.FC = () => {
                     type="button"
                     onClick={handleBulkRemoveGames}
                     disabled={selectedGameIds.length === 0}
-                    className="min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 disabled:opacity-40 cursor-pointer"
+                    className="ds-btn-danger min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 text-xs cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span className="tabular-nums">Remover ({selectedGameIds.length})</span>
@@ -337,18 +335,18 @@ export const ViewLists: React.FC = () => {
 
             {/* Games in List */}
             {selectedList.items.length === 0 ? (
-              <div className="text-center py-16 px-4 bg-[#090D14] rounded-2xl border border-white/5">
-                <Gamepad2 className="w-12 h-12 text-slate-600 mx-auto mb-3" />
-                <h3 className="text-base font-semibold text-slate-200">
+              <div className="ds-inset text-center py-14 px-4">
+                <Gamepad2 className="w-12 h-12 text-[var(--ds-text-muted)] mx-auto mb-3" />
+                <h3 className="text-base font-extrabold text-[var(--ds-text)]">
                   Esta lista ainda não possui jogos
                 </h3>
-                <p className="text-xs text-slate-400 max-w-sm mx-auto mt-1 mb-5">
+                <p className="text-xs text-[var(--ds-text-muted)] max-w-sm mx-auto mt-1 mb-5">
                   Pesquise no catálogo local ou cadastre um jogo personalizado.
                 </p>
                 <button
                   type="button"
                   onClick={() => openAddGameToListModal(selectedList.id)}
-                  className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-sm cursor-pointer"
+                  className="ds-btn-primary min-h-[44px] inline-flex items-center gap-2 px-5 py-2 text-xs cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Adicionar Primeiro Jogo</span>
@@ -383,10 +381,10 @@ export const ViewLists: React.FC = () => {
                                   e.stopPropagation();
                                   reorderListGames(selectedList.id, idx, idx - 1);
                                 }}
-                                className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-black/85 hover:bg-indigo-600 text-white shadow-md cursor-pointer"
+                                className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
                                 title="Subir no ranking"
                               >
-                                <ChevronUp className="w-4 h-4" />
+                                <ChevronUp className="w-4 h-4 text-[#1D78B8]" />
                               </button>
                             )}
                             {selectedList.isRanked && idx < selectedList.items.length - 1 && (
@@ -396,10 +394,10 @@ export const ViewLists: React.FC = () => {
                                   e.stopPropagation();
                                   reorderListGames(selectedList.id, idx, idx + 1);
                                 }}
-                                className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-black/85 hover:bg-indigo-600 text-white shadow-md cursor-pointer"
+                                className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
                                 title="Descer no ranking"
                               >
-                                <ChevronDown className="w-4 h-4" />
+                                <ChevronDown className="w-4 h-4 text-[#1D78B8]" />
                               </button>
                             )}
                             <button
@@ -415,7 +413,7 @@ export const ViewLists: React.FC = () => {
                                   onConfirm: () => removeGameFromList(selectedList.id, game.id),
                                 });
                               }}
-                              className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-black/85 hover:bg-rose-600 text-white shadow-lg transition-colors cursor-pointer"
+                              className="ds-btn-danger min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
                               title="Remover da lista"
                               aria-label={`Remover ${game.title} da lista`}
                             >
@@ -438,29 +436,29 @@ export const ViewLists: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="overflow-x-auto rounded-xl border border-white/5 bg-[#090D14]">
+                <div className="overflow-x-auto ds-inset">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-white/5 bg-white/[0.02] text-slate-400 font-mono uppercase text-[10px]">
+                      <tr className="ds-divider bg-[var(--ds-surface-soft)]/70 text-[var(--ds-text-muted)] font-mono text-[11px]">
                         {isSelectingGames && (
                           <th className="py-3 px-3 w-10 text-center">
                             <input
                               type="checkbox"
                               checked={selectedGameIds.length === selectedList.items.length && selectedList.items.length > 0}
                               onChange={toggleSelectAllGames}
-                              className="w-4 h-4 rounded border-white/20 bg-black/40 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                              className="w-4 h-4 accent-[#D96500] cursor-pointer"
                             />
                           </th>
                         )}
                         <th className="py-3 px-3 w-12 text-center">#</th>
                         <th className="py-3 px-3 w-14">Capa</th>
-                        <th className="py-3 px-4 font-sans">Jogo & Estúdio</th>
-                        <th className="py-3 px-4">Status & Avaliação</th>
-                        <th className="py-3 px-4">Anotação</th>
-                        <th className="py-3 px-3 text-right">Ações</th>
+                        <th className="py-3 px-4 font-sans font-bold">Jogo & Estúdio</th>
+                        <th className="py-3 px-4 font-sans font-bold">Status & Avaliação</th>
+                        <th className="py-3 px-4 font-sans font-bold">Anotação</th>
+                        <th className="py-3 px-3 text-right font-sans font-bold">Ações</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-[var(--ds-inset-border)]/60 bg-[var(--ds-surface-soft)]">
                       {visibleListGames.map((item, idx) => {
                         const game = getGameById(item.gameId);
                         if (!game) return null;
@@ -478,7 +476,7 @@ export const ViewLists: React.FC = () => {
                               }
                             }}
                             className={`transition-colors cursor-pointer group ${
-                              isSelected ? 'bg-indigo-950/30' : 'hover:bg-white/[0.04]'
+                              isSelected ? 'bg-[var(--ds-accent-soft)]' : 'hover:bg-[var(--ds-input-bg)]'
                             }`}
                           >
                             {isSelectingGames && (
@@ -487,21 +485,21 @@ export const ViewLists: React.FC = () => {
                                   type="checkbox"
                                   checked={isSelected}
                                   onChange={() => toggleGameSelection(game.id)}
-                                  className="w-4 h-4 rounded border-white/20 bg-black/40 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                                  className="w-4 h-4 accent-[#D96500] cursor-pointer"
                                 />
                               </td>
                             )}
 
-                            <td className="py-2.5 px-3 text-center font-mono tabular-nums font-bold text-slate-400">
+                            <td className="py-2.5 px-3 text-center font-mono tabular-nums font-bold text-[var(--ds-text-muted)]">
                               {selectedList.isRanked ? (
-                                <span className="text-amber-400">#{idx + 1}</span>
+                                <span className="text-[#D96500]">#{idx + 1}</span>
                               ) : (
-                                <span className="text-slate-600">{idx + 1}</span>
+                                <span>{idx + 1}</span>
                               )}
                             </td>
 
                             <td className="py-2.5 px-3">
-                              <div className="w-10 h-14 rounded overflow-hidden bg-slate-900 border border-white/10 shrink-0">
+                              <div className="w-10 h-14 rounded-[8px] overflow-hidden bg-[var(--ds-surface-soft)] border border-[var(--ds-card-border)] shrink-0">
                                 <img
                                   src={game.coverUrl}
                                   alt={game.title}
@@ -512,10 +510,10 @@ export const ViewLists: React.FC = () => {
                             </td>
 
                             <td className="py-2.5 px-4">
-                              <span className="font-semibold text-white group-hover:text-indigo-400 transition-colors block">
+                              <span className="font-bold text-[var(--ds-text)] group-hover:text-[var(--ds-accent)] transition-colors block">
                                 {game.title}
                               </span>
-                              <div className="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5">
+                              <div className="flex items-center gap-1.5 text-[11px] text-[var(--ds-text-muted)] mt-0.5">
                                 <span className="font-mono tabular-nums">{game.releaseYear}</span>
                                 <span>·</span>
                                 <span className="truncate max-w-[140px]">{game.developer}</span>
@@ -527,7 +525,7 @@ export const ViewLists: React.FC = () => {
                                 {status ? (
                                   <StatusBadge status={status.status} size="sm" />
                                 ) : (
-                                  <span className="text-slate-600 italic text-[11px]">Não registrado</span>
+                                  <span className="text-[var(--ds-placeholder)] italic text-[11px]">Não registrado</span>
                                 )}
                                 {status?.rating ? (
                                   <StarRating rating={status.rating} size="sm" showNumeric={true} />
@@ -537,11 +535,11 @@ export const ViewLists: React.FC = () => {
 
                             <td className="py-2.5 px-4">
                               {item.notes ? (
-                                <span className="text-slate-300 italic text-[11px] block max-w-xs truncate">
+                                <span className="text-[var(--ds-text)] italic text-[11px] block max-w-xs truncate">
                                   "{item.notes}"
                                 </span>
                               ) : (
-                                <span className="text-slate-600 text-[11px]">—</span>
+                                <span className="text-[var(--ds-placeholder)] text-[11px]">—</span>
                               )}
                             </td>
 
@@ -551,18 +549,18 @@ export const ViewLists: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={() => reorderListGames(selectedList.id, idx, idx - 1)}
-                                    className="min-h-[36px] min-w-[36px] flex items-center justify-center hover:text-white text-slate-400 hover:bg-white/10 rounded-lg cursor-pointer"
+                                    className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
                                   >
-                                    <ChevronUp className="w-4 h-4" />
+                                    <ChevronUp className="w-4 h-4 text-[#1D78B8]" />
                                   </button>
                                 )}
                                 {selectedList.isRanked && idx < selectedList.items.length - 1 && (
                                   <button
                                     type="button"
                                     onClick={() => reorderListGames(selectedList.id, idx, idx + 1)}
-                                    className="min-h-[36px] min-w-[36px] flex items-center justify-center hover:text-white text-slate-400 hover:bg-white/10 rounded-lg cursor-pointer"
+                                    className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
                                   >
-                                    <ChevronDown className="w-4 h-4" />
+                                    <ChevronDown className="w-4 h-4 text-[#1D78B8]" />
                                   </button>
                                 )}
                                 <button
@@ -578,9 +576,9 @@ export const ViewLists: React.FC = () => {
                                       onConfirm: () => removeGameFromList(selectedList.id, game.id),
                                     });
                                   }}
-                                  className="min-h-[36px] min-w-[36px] flex items-center justify-center hover:text-rose-400 text-slate-500 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer"
+                                  className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
                                 >
-                                  <Trash2 className="w-4 h-4" />
+                                  <Trash2 className="w-4 h-4 text-[#C93B62]" />
                                 </button>
                               </div>
                             </td>
@@ -604,14 +602,19 @@ export const ViewLists: React.FC = () => {
         ) : (
           /* Root View: All Game Lists */
           <div className="space-y-5 min-w-0">
-            <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/5 min-w-0">
-              <div className="min-w-0">
-                <h2 className="text-xl sm:text-2xl font-display font-extrabold text-white tracking-tight truncate">
-                  Listas de Jogos
-                </h2>
-                <p className="text-xs font-mono text-slate-400 mt-0.5 tabular-nums">
-                  {lists.length} {lists.length === 1 ? 'lista cadastrada' : 'listas cadastradas'}
-                </p>
+            <div className="flex items-center justify-between gap-3 pb-4 ds-divider min-w-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="ds-icon-box p-2.5 bg-[#F1E8FC] border border-[#7C44B8]/25 text-[#7C44B8] shrink-0">
+                  <ListChecks className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--ds-text)] tracking-tight truncate">
+                    Listas de Jogos
+                  </h2>
+                  <p className="text-xs font-mono text-[var(--ds-text-muted)] mt-0.5 tabular-nums">
+                    {lists.length} {lists.length === 1 ? 'lista cadastrada' : 'listas cadastradas'}
+                  </p>
+                </div>
               </div>
 
               {/* Compact Icon-Only Action Buttons */}
@@ -619,11 +622,11 @@ export const ViewLists: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsImportBackloggdModalOpen(true)}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center text-indigo-400 hover:text-white bg-indigo-600/15 hover:bg-indigo-600/30 border border-indigo-500/30 rounded-xl transition-colors cursor-pointer"
+                  className="ds-btn-secondary min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
                   title="Importar Backloggd"
                   aria-label="Importar Backloggd"
                 >
-                  <Globe className="w-4 h-4" />
+                  <Globe className="w-4 h-4 text-[#1D78B8]" />
                 </button>
 
                 {lists.length > 0 && (
@@ -633,10 +636,8 @@ export const ViewLists: React.FC = () => {
                       setIsSelectingLists(!isSelectingLists);
                       setSelectedListIds([]);
                     }}
-                    className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl transition-colors cursor-pointer ${
-                      isSelectingLists
-                        ? 'bg-indigo-600 text-white shadow-md'
-                        : 'text-slate-300 hover:text-white bg-[#090D14] hover:bg-white/10 border border-white/10'
+                    className={`min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer ${
+                      isSelectingLists ? 'ds-chip-active' : 'ds-btn-secondary'
                     }`}
                     title={isSelectingLists ? 'Cancelar seleção' : 'Selecionar listas'}
                     aria-label={isSelectingLists ? 'Cancelar seleção' : 'Selecionar listas'}
@@ -648,7 +649,7 @@ export const ViewLists: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openListModal()}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-colors cursor-pointer"
+                  className="ds-btn-primary min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
                   title="Nova Lista de Jogos"
                   aria-label="Nova Lista"
                 >
@@ -658,18 +659,18 @@ export const ViewLists: React.FC = () => {
             </div>
 
             {isSelectingLists && lists.length > 0 && (
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-xs">
+              <div className="ds-chip-active flex flex-wrap items-center justify-between gap-3 p-3 text-xs">
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={toggleSelectAllLists}
-                    className="min-h-[44px] flex items-center gap-2 text-indigo-300 hover:text-white font-medium cursor-pointer"
+                    className="min-h-[44px] flex items-center gap-2 text-[var(--ds-text)] font-bold cursor-pointer"
                   >
                     <div
-                      className={`w-5 h-5 rounded border flex items-center justify-center ${
+                      className={`w-5 h-5 rounded-[6px] border-2 flex items-center justify-center ${
                         selectedListIds.length === lists.length
-                          ? 'bg-indigo-600 border-indigo-400 text-white'
-                          : 'border-white/30 bg-black/40'
+                          ? 'bg-[var(--ds-accent)] border-[var(--ds-accent-dark)] text-white'
+                          : 'border-[var(--ds-card-border)] bg-[var(--ds-input-bg)]'
                       }`}
                     >
                       {selectedListIds.length === lists.length && (
@@ -681,8 +682,8 @@ export const ViewLists: React.FC = () => {
                     </span>
                   </button>
 
-                  <span className="text-slate-400 font-mono tabular-nums">
-                    <strong className="text-white">{selectedListIds.length}</strong>/{lists.length}
+                  <span className="text-[var(--ds-text-muted)] font-mono tabular-nums">
+                    <strong className="text-[var(--ds-accent-dark)]">{selectedListIds.length}</strong>/{lists.length}
                   </span>
                 </div>
 
@@ -693,7 +694,7 @@ export const ViewLists: React.FC = () => {
                       setIsSelectingLists(false);
                       setSelectedListIds([]);
                     }}
-                    className="min-h-[44px] px-3 py-2 rounded-xl text-slate-300 hover:text-white cursor-pointer"
+                    className="ds-btn-secondary min-h-[44px] px-3 py-2 text-xs cursor-pointer"
                   >
                     Cancelar
                   </button>
@@ -701,7 +702,7 @@ export const ViewLists: React.FC = () => {
                     type="button"
                     onClick={handleBulkDeleteLists}
                     disabled={selectedListIds.length === 0}
-                    className="min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 disabled:opacity-40 cursor-pointer"
+                    className="ds-btn-danger min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 text-xs cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span className="tabular-nums">Excluir ({selectedListIds.length})</span>
@@ -712,7 +713,7 @@ export const ViewLists: React.FC = () => {
 
             {lists.length > 0 ? (
               <div className="space-y-5">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {visibleLists.map((list) => {
                     const isSelected = selectedListIds.includes(list.id);
 
@@ -726,18 +727,16 @@ export const ViewLists: React.FC = () => {
                             setSelectedListId(list.id);
                           }
                         }}
-                        className={`p-4 rounded-xl border transition-all cursor-pointer group space-y-2 min-w-0 ${
-                          isSelected
-                            ? 'bg-indigo-950/40 border-indigo-500 ring-2 ring-indigo-500'
-                            : 'bg-[#090D14] hover:bg-[#161e2e] border-white/5 hover:border-white/15'
+                        className={`p-4 transition-all cursor-pointer group space-y-2 min-w-0 ${
+                          isSelected ? 'ds-chip-active' : 'ds-inset hover:border-[var(--ds-accent)]'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2 min-w-0">
                           <div className="flex items-start gap-2.5 min-w-0 flex-1">
                             {isSelectingLists && (
                               <div
-                                className={`mt-0.5 w-5 h-5 rounded border flex items-center justify-center shrink-0 ${
-                                  isSelected ? 'bg-indigo-600 border-indigo-400 text-white' : 'border-white/30 bg-black/40'
+                                className={`mt-0.5 w-5 h-5 rounded-[6px] border-2 flex items-center justify-center shrink-0 ${
+                                  isSelected ? 'bg-[var(--ds-accent)] border-[var(--ds-accent-dark)] text-white' : 'border-[var(--ds-card-border)] bg-[var(--ds-input-bg)]'
                                 }`}
                               >
                                 {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -747,21 +746,21 @@ export const ViewLists: React.FC = () => {
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-1.5 mb-1">
                                 {list.isRanked && (
-                                  <span className="inline-block text-[10px] font-semibold text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
-                                    Ranking
+                                  <span className="text-[11px] font-extrabold text-[#D96500]">
+                                    Ranking ·
                                   </span>
                                 )}
-                                <span className="text-[11px] font-mono tabular-nums text-slate-500">
+                                <span className="text-[11px] font-mono tabular-nums text-[var(--ds-text-muted)]">
                                   Atualizada em {formatLocalDateDisplay(list.updatedAt)}
                                 </span>
                               </div>
 
-                              <h4 className="text-sm sm:text-base font-semibold text-white group-hover:text-indigo-300 transition-colors truncate">
+                              <h4 className="text-sm sm:text-base font-extrabold text-[var(--ds-text)] group-hover:text-[var(--ds-accent)] transition-colors truncate">
                                 {list.title}
                               </h4>
 
                               {list.description && (
-                                <p className="text-xs text-slate-400 truncate mt-0.5">
+                                <p className="text-xs text-[var(--ds-text-muted)] truncate mt-0.5">
                                   {list.description}
                                 </p>
                               )}
@@ -769,23 +768,23 @@ export const ViewLists: React.FC = () => {
                           </div>
 
                           <div className="flex items-center gap-1.5 shrink-0">
-                            <span className="font-mono tabular-nums text-xs font-bold text-slate-300 bg-[#121824] px-2.5 py-1 rounded-lg border border-white/5">
+                            <span className="font-mono tabular-nums text-xs font-bold text-[#7C44B8] bg-[var(--ds-surface-soft)] px-2.5 py-1 rounded-[10px] border border-[var(--ds-card-border)]">
                               {list.items.length} {list.items.length === 1 ? 'jogo' : 'jogos'}
                             </span>
 
                             {!isSelectingLists && (
                               <div
-                                className="flex items-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                                className="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <button
                                   type="button"
                                   onClick={() => openListModal(list)}
-                                  className="min-h-[36px] min-w-[36px] flex items-center justify-center hover:text-white text-slate-400 hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
+                                  className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
                                   title="Editar detalhes da lista"
                                   aria-label="Editar lista"
                                 >
-                                  <Edit2 className="w-3.5 h-3.5" />
+                                  <Edit2 className="w-3.5 h-3.5 text-[#1D78B8]" />
                                 </button>
                                 <button
                                   type="button"
@@ -798,11 +797,11 @@ export const ViewLists: React.FC = () => {
                                       onConfirm: () => deleteList(list.id),
                                     });
                                   }}
-                                  className="min-h-[36px] min-w-[36px] flex items-center justify-center hover:text-rose-400 text-slate-500 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer"
+                                  className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
                                   title="Excluir lista"
                                   aria-label="Excluir lista"
                                 >
-                                  <Trash2 className="w-3.5 h-3.5" />
+                                  <Trash2 className="w-3.5 h-3.5 text-[#C93B62]" />
                                 </button>
                               </div>
                             )}
@@ -822,15 +821,15 @@ export const ViewLists: React.FC = () => {
                 />
               </div>
             ) : (
-              <div className="text-center py-12 px-4 bg-[#090D14] rounded-2xl border border-white/5">
-                <ListChecks className="w-10 h-10 text-slate-600 mx-auto mb-2.5" />
-                <p className="text-xs text-slate-400 mb-4">
+              <div className="ds-inset text-center py-12 px-4">
+                <ListChecks className="w-10 h-10 text-[var(--ds-text-muted)] mx-auto mb-2.5" />
+                <p className="text-xs text-[var(--ds-text-muted)] mb-4">
                   Nenhuma lista de jogos criada ainda.
                 </p>
                 <button
                   type="button"
                   onClick={() => openListModal()}
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl cursor-pointer"
+                  className="ds-btn-primary min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2 text-xs cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Criar Primeira Lista</span>

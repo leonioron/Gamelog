@@ -16,6 +16,7 @@ export const ViewOverview: React.FC = () => {
     lists,
     setActiveView,
     setSelectedListId,
+    openGamesWithFilter,
   } = useStore();
 
   const statusesList = Object.values(userStatuses);
@@ -29,59 +30,67 @@ export const ViewOverview: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8 space-y-7 min-w-0">
       {/* Quick KPI Summary Cards: Jogando, Zerados, Backlog, Favoritos */}
-      <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 min-w-0">
+      <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5 min-w-0">
         <button
           type="button"
-          onClick={() => setActiveView('playing')}
-          className="min-h-[44px] p-3.5 rounded-2xl bg-[#121824] border border-white/5 hover:border-sky-500/30 text-left transition-colors cursor-pointer"
+          onClick={() => openGamesWithFilter({ status: 'playing' })}
+          className="ds-card-interactive min-h-[44px] p-4 text-left cursor-pointer"
         >
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs font-bold text-[var(--ds-text-muted)]">
             <span>Jogando</span>
-            <Play className="w-4 h-4 text-sky-400" />
+            <span className="ds-icon-box p-1.5 bg-[#E6F3FC] text-[#1D78B8]">
+              <Play className="w-4 h-4" />
+            </span>
           </div>
-          <span className="text-xl font-bold font-mono tabular-nums text-white mt-1 block">
+          <span className="text-2xl font-bold font-mono tabular-nums text-[var(--ds-text)] mt-1.5 block">
             {playingCount}
           </span>
         </button>
 
         <button
           type="button"
-          onClick={() => setActiveView('completed')}
-          className="min-h-[44px] p-3.5 rounded-2xl bg-[#121824] border border-white/5 hover:border-emerald-500/30 text-left transition-colors cursor-pointer"
+          onClick={() => openGamesWithFilter({ status: 'completed' })}
+          className="ds-card-interactive min-h-[44px] p-4 text-left cursor-pointer"
         >
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs font-bold text-[var(--ds-text-muted)]">
             <span>Zerados</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <span className="ds-icon-box p-1.5 bg-[#E4F6EE] text-[#16805A]">
+              <CheckCircle2 className="w-4 h-4" />
+            </span>
           </div>
-          <span className="text-xl font-bold font-mono tabular-nums text-white mt-1 block">
+          <span className="text-2xl font-bold font-mono tabular-nums text-[var(--ds-text)] mt-1.5 block">
             {completedCount}
           </span>
         </button>
 
         <button
           type="button"
-          onClick={() => setActiveView('backlog')}
-          className="min-h-[44px] p-3.5 rounded-2xl bg-[#121824] border border-white/5 hover:border-amber-500/30 text-left transition-colors cursor-pointer"
+          onClick={() => openGamesWithFilter({ status: 'backlog' })}
+          className="ds-card-interactive min-h-[44px] p-4 text-left cursor-pointer"
         >
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs font-bold text-[var(--ds-text-muted)]">
             <span>Backlog</span>
-            <Bookmark className="w-4 h-4 text-amber-400" />
+            <span className="ds-icon-box p-1.5 bg-[#FFF1DC] text-[#D96500]">
+              <Bookmark className="w-4 h-4" />
+            </span>
           </div>
-          <span className="text-xl font-bold font-mono tabular-nums text-white mt-1 block">
+          <span className="text-2xl font-bold font-mono tabular-nums text-[var(--ds-text)] mt-1.5 block">
             {backlogCount}
           </span>
         </button>
 
         <button
           type="button"
-          onClick={() => setActiveView('favorites')}
-          className="min-h-[44px] p-3.5 rounded-2xl bg-[#121824] border border-white/5 hover:border-pink-500/30 text-left transition-colors cursor-pointer"
+          onClick={() => openGamesWithFilter({ status: 'favorites' })}
+          className="ds-card-interactive min-h-[44px] p-4 text-left cursor-pointer"
         >
-          <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="flex items-center justify-between text-xs font-bold text-[var(--ds-text-muted)]">
             <span>Favoritos</span>
-            <Heart className="w-4 h-4 text-pink-400" />
+            <span className="ds-icon-box p-1.5 bg-[#FDEAF0] text-[#C93B62]">
+              <Heart className="w-4 h-4" />
+            </span>
           </div>
-          <span className="text-xl font-bold font-mono tabular-nums text-white mt-1 block">
+          <span className="text-2xl font-bold font-mono tabular-nums text-[var(--ds-text)] mt-1.5 block">
             {favoritesCount}
           </span>
         </button>
@@ -89,16 +98,16 @@ export const ViewOverview: React.FC = () => {
 
       {/* Listas de Jogos (últimas 2) */}
       <section className="space-y-4 min-w-0">
-        <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/5">
+        <div className="flex items-center justify-between gap-2 pb-3 ds-divider">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-2 rounded-xl bg-violet-500/10 text-violet-400 shrink-0">
+            <div className="ds-icon-box p-2 bg-[#F1E8FC] border border-[#7C44B8]/25 text-[#7C44B8] shrink-0">
               <ListChecks className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-base sm:text-lg font-display font-bold text-white tracking-tight truncate">
+              <h2 className="text-base sm:text-lg font-extrabold text-[var(--ds-text)] tracking-tight truncate">
                 Listas de Jogos
               </h2>
-              <p className="text-xs text-slate-400 truncate">
+              <p className="text-xs text-[var(--ds-text-muted)] truncate">
                 Coleções temáticas e rankings recentes
               </p>
             </div>
@@ -110,15 +119,15 @@ export const ViewOverview: React.FC = () => {
               setSelectedListId(null);
               setActiveView('lists');
             }}
-            className="min-h-[44px] px-2 text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1 shrink-0 cursor-pointer"
+            className="ds-btn-secondary min-h-[42px] px-3 text-xs flex items-center gap-1 shrink-0 cursor-pointer"
           >
             <span className="tabular-nums">Explorar ({lists.length})</span>
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4 text-[var(--ds-accent)]" />
           </button>
         </div>
 
         {recentLists.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
             {recentLists.map((list) => (
               <div
                 key={list.id}
@@ -126,25 +135,25 @@ export const ViewOverview: React.FC = () => {
                   setSelectedListId(list.id);
                   setActiveView('lists');
                 }}
-                className="p-4 sm:p-5 rounded-2xl bg-[#121824] hover:bg-[#171f2e] border border-white/5 hover:border-white/15 transition-all cursor-pointer group flex flex-col justify-between min-w-0"
+                className="ds-card-interactive p-4 sm:p-5 cursor-pointer group flex flex-col justify-between min-w-0"
               >
                 <div className="min-w-0">
-                  <div className="flex items-center justify-between gap-2 text-xs text-slate-400 mb-2">
-                    <div className="flex items-center gap-1.5 min-w-0">
+                  <div className="flex items-center justify-between gap-2 text-xs text-[var(--ds-text-muted)] mb-2">
+                    <div className="flex items-center gap-2 min-w-0">
                       {list.isRanked && (
-                        <span className="text-[10px] font-semibold text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20 shrink-0">
-                          Ranking
+                        <span className="text-[11px] font-bold text-[var(--ds-accent)] shrink-0">
+                          Ranking ·
                         </span>
                       )}
-                      <span className="font-mono text-[11px] tabular-nums text-slate-500 truncate">
+                      <span className="font-mono text-[11px] tabular-nums text-[var(--ds-text-muted)] truncate">
                         {formatLocalDateDisplay(list.updatedAt)}
                       </span>
                     </div>
-                    <span className="tabular-nums font-mono text-slate-500 shrink-0">
+                    <span className="tabular-nums font-mono text-xs font-bold text-[#7C44B8] shrink-0">
                       {list.items.length} {list.items.length === 1 ? 'jogo' : 'jogos'}
                     </span>
                   </div>
-                  <h3 className="text-sm sm:text-base font-semibold text-white group-hover:text-indigo-300 transition-colors truncate">
+                  <h3 className="text-sm sm:text-base font-extrabold text-[var(--ds-text)] group-hover:text-[var(--ds-accent)] transition-colors truncate">
                     {list.title}
                   </h3>
                 </div>
@@ -152,7 +161,7 @@ export const ViewOverview: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="p-6 rounded-2xl bg-[#121824] border border-white/5 text-center text-xs text-slate-400">
+          <div className="ds-card p-6 text-center text-xs text-[var(--ds-text-muted)]">
             Nenhuma lista criada ainda.
           </div>
         )}

@@ -19,28 +19,28 @@ export const ToastContainer: React.FC = () => {
         return (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-xs font-medium transition-all ${
+            className={`pointer-events-auto ds-card flex items-center gap-3 px-4 py-3 text-xs font-bold transition-all ${
               isError
-                ? 'bg-[#1a1116]/95 border-rose-500/40 text-rose-200'
+                ? '!border-[#C93B62]'
                 : isInfo
-                ? 'bg-[#121824]/95 border-indigo-500/40 text-indigo-200'
-                : 'bg-[#0f1d18]/95 border-emerald-500/40 text-emerald-200'
+                ? '!border-[#1D78B8]'
+                : '!border-[#16805A]'
             }`}
           >
             {isError ? (
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-[#C93B62] shrink-0" />
             ) : isInfo ? (
-              <Info className="w-4 h-4 text-indigo-400 shrink-0" />
+              <Info className="w-4 h-4 text-[#1D78B8] shrink-0" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#16805A] shrink-0" />
             )}
 
-            <span className="flex-1 min-w-0 leading-snug break-words">{toast.message}</span>
+            <span className="flex-1 min-w-0 leading-snug break-words text-[var(--ds-text)]">{toast.message}</span>
 
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
-              className="min-h-[44px] min-w-[44px] -my-2 -mr-2 flex items-center justify-center text-slate-400 hover:text-white rounded-lg shrink-0 cursor-pointer"
+              className="min-h-[40px] min-w-[40px] -my-2 -mr-2 flex items-center justify-center text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] rounded-[10px] shrink-0 cursor-pointer"
               aria-label="Fechar aviso"
             >
               <X className="w-4 h-4" />

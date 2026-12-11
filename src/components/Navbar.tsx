@@ -13,12 +13,8 @@ export const Navbar: React.FC = () => {
   const navLinks: { view: ActiveView; label: string }[] = [
     { view: 'overview', label: 'Início' },
     { view: 'lists', label: 'Listas' },
-    { view: 'playing', label: 'Jogando' },
-    { view: 'backlog', label: 'Backlog' },
-    { view: 'completed', label: 'Zerados' },
-    { view: 'wishlist', label: 'Desejo' },
-    { view: 'favorites', label: 'Favoritos' },
-    { view: 'catalog', label: 'Catálogo' },
+    { view: 'games', label: 'Jogos' },
+    { view: 'settings', label: 'Configurações' },
   ];
 
   const handleNavClick = (view: ActiveView) => {
@@ -29,7 +25,7 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 pt-safe-top bg-[#090D14]/95 backdrop-blur-md border-b border-white/5 transition-colors">
+    <header className="sticky top-0 z-40 ds-bar border-b-2 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4 min-w-0">
         {/* Brand wordmark + app version from package.json */}
         <button
@@ -40,18 +36,18 @@ export const Navbar: React.FC = () => {
           <img
             src="/assets/app-icon.svg"
             alt="Gamelog"
-            className="w-7 h-7 rounded-lg shrink-0"
+            className="w-8 h-8 ds-icon-box border border-[var(--ds-card-border)] shadow-sm shrink-0"
           />
-          <span className="text-lg md:text-xl font-display font-extrabold tracking-tight text-white group-hover:text-indigo-400 transition-colors">
+          <span className="text-lg md:text-xl font-display font-extrabold tracking-tight text-[var(--ds-text)] group-hover:text-[var(--ds-accent)] transition-colors">
             Gamelog
           </span>
-          <span className="text-[11px] font-mono tabular-nums text-slate-400 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded-md">
+          <span className="text-[11px] font-mono tabular-nums font-bold text-[var(--ds-text-muted)] ds-inset px-2 py-0.5 rounded-[10px]">
             v{packageJson.version}
           </span>
         </button>
 
         {/* Desktop single-line navigation links */}
-        <nav className="hidden md:flex items-center gap-1 min-w-0 overflow-x-auto scrollbar-none">
+        <nav className="hidden md:flex items-center gap-1.5 min-w-0 overflow-x-auto scrollbar-none">
           {navLinks.map((item) => {
             const isActive = activeView === item.view;
             return (
@@ -59,10 +55,10 @@ export const Navbar: React.FC = () => {
                 key={item.view}
                 type="button"
                 onClick={() => handleNavClick(item.view)}
-                className={`min-h-[44px] px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 rounded-lg cursor-pointer ${
+                className={`min-h-[42px] px-3.5 py-1.5 text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
-                    ? 'text-white bg-white/10 shadow-sm'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                    ? 'ds-chip-active'
+                    : 'rounded-[12px] font-bold text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] hover:bg-[var(--ds-hover-tint)]'
                 }`}
               >
                 {item.label}

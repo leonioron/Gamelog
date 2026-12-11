@@ -1,20 +1,18 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
-import { ActiveView } from '../types';
-import { Home, ListChecks, Layers, Gamepad2 } from 'lucide-react';
-
-const ACERVO_VIEWS: ActiveView[] = ['playing', 'backlog', 'completed', 'wishlist', 'favorites'];
+import { Home, ListChecks, Gamepad2, Settings } from 'lucide-react';
 
 export const MobileBottomNav: React.FC = () => {
-  const { activeView, setActiveView, setSelectedListId } = useStore();
+  const { activeView, setActiveView, setSelectedListId, theme } = useStore();
 
-  const isAcervoActive = ACERVO_VIEWS.includes(activeView);
+  const isColorful = theme === 'colorful';
 
   const tabs: {
     id: string;
     label: string;
     icon: React.ElementType;
     isActive: boolean;
+    colorfulIcon: string;
     onSelect: () => void;
   }[] = [
     {
@@ -22,6 +20,7 @@ export const MobileBottomNav: React.FC = () => {
       label: 'Início',
       icon: Home,
       isActive: activeView === 'overview',
+      colorfulIcon: 'text-[#EC4899]',
       onSelect: () => {
         setActiveView('overview');
         setSelectedListId(null);
@@ -32,30 +31,31 @@ export const MobileBottomNav: React.FC = () => {
       label: 'Listas',
       icon: ListChecks,
       isActive: activeView === 'lists',
+      colorfulIcon: 'text-[#8B5CF6]',
       onSelect: () => {
         setActiveView('lists');
         setSelectedListId(null);
       },
     },
     {
-      id: 'acervo',
-      label: 'Acervo',
-      icon: Layers,
-      isActive: isAcervoActive,
+      id: 'games',
+      label: 'Jogos',
+      icon: Gamepad2,
+      isActive: activeView === 'games',
+      colorfulIcon: 'text-[#0EA5E9]',
       onSelect: () => {
-        if (!isAcervoActive) {
-          setActiveView('playing');
-        }
+        setActiveView('games');
         setSelectedListId(null);
       },
     },
     {
-      id: 'catalog',
-      label: 'Catálogo',
-      icon: Gamepad2,
-      isActive: activeView === 'catalog',
+      id: 'settings',
+      label: 'Ajustes',
+      icon: Settings,
+      isActive: activeView === 'settings',
+      colorfulIcon: 'text-[#10B981]',
       onSelect: () => {
-        setActiveView('catalog');
+        setActiveView('settings');
         setSelectedListId(null);
       },
     },
@@ -64,9 +64,9 @@ export const MobileBottomNav: React.FC = () => {
   return (
     <nav
       aria-label="Navegação principal mobile"
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#090D14]/95 backdrop-blur-md border-t border-white/10 pb-safe-bottom"
+      className="fixed bottom-0 inset-x-0 z-40 md:hidden ds-bar border-t-2 pb-safe-bottom"
     >
-      <div className="grid grid-cols-4 h-16 px-1">
+      <div className="grid grid-cols-4 h-16 px-1.5 gap-1 items-center">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           return (
@@ -74,20 +74,25 @@ export const MobileBottomNav: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={tab.onSelect}
-              className={`min-h-[44px] min-w-[44px] flex flex-col items-center justify-center gap-1 rounded-xl transition-colors cursor-pointer ${
+              aria-label={tab.id === 'settings' ? 'Configurações' : tab.label}
+              className={`min-h-[48px] min-w-[44px] flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer ${
                 tab.isActive
-                  ? 'text-indigo-400'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'ds-chip-active'
+                  : 'rounded-[12px] text-[var(--ds-text-muted)] hover:text-[var(--ds-text)]'
               }`}
             >
-              <div
-                className={`px-3 py-1 rounded-full transition-colors ${
-                  tab.isActive ? 'bg-indigo-500/15' : 'bg-transparent'
+              <Icon
+                className={`w-5 h-5 ${
+                  tab.isActive
+                    ? isColorful
+                      ? tab.colorfulIcon
+                      : 'text-[var(--ds-accent)]'
+                    : isColorful
+                    ? tab.colorfulIcon
+                    : ''
                 }`}
-              >
-                <Icon className="w-5 h-5" />
-              </div>
-              <span className="text-[11px] font-semibold leading-none tracking-tight">
+              />
+              <span className="text-[11px] font-bold leading-none tracking-tight">
                 {tab.label}
               </span>
             </button>
