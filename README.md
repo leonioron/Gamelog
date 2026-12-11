@@ -18,8 +18,8 @@ $$\text{Lista de Jogos} \longrightarrow \text{Jogos} \longrightarrow \text{Estó
 
 2. **Estória do Jogo (Leitor & Editor por Jogo)**:
    - Acessível diretamente pelo botão **Estória do Jogo** dentro do modal de detalhes de qualquer jogo.
-   - **Final Fantasy XV** incluso no catálogo inicial com o **guia narrativo completo em 15 capítulos/seções** 100% em texto estruturado superleve (sem arquivos PDF pesados no APK).
-   - **Leitura confortável**: barra rápida de capítulos, máscara/revelação de spoilers em seções sensíveis e editor completo para criar, editar, reordenar ou excluir capítulos de qualquer jogo.
+   - **14 guias narrativos completos embutidos 100% em texto estruturado superleve** (sem arquivos PDF pesados no APK): **Final Fantasy XV**, **Final Fantasy XVI**, **Final Fantasy VII Remake Intergrade**, **Final Fantasy VII Rebirth**, **Resident Evil 7: Biohazard**, **Resident Evil Village**, **Resident Evil Requiem**, **Dragon Age: The Veilguard**, **Tomb Raider (2013)**, **Rise of the Tomb Raider**, **Shadow of the Tomb Raider**, **Stellar Blade**, **Steelrising** e **Lies of P**.
+   - **Leitura confortável**: barra rápida de capítulos, máscara/revelação de spoilers em seções sensíveis, restauração do guia original e editor completo para criar, editar, reordenar ou excluir capítulos de qualquer jogo.
 
 3. **Seção Início (Visão Rápida)**:
    - Painel direto com 4 cards de resumo clicáveis (**Jogando**, **Zerados**, **Backlog** e **Favoritos**) que abrem a seção **Jogos** já filtrada pelo respectivo status.
@@ -54,7 +54,7 @@ $$\text{Lista de Jogos} \longrightarrow \text{Jogos} \longrightarrow \text{Estó
 ├── public/assets/             # Ícones e capas fallback locais (100% offline e leve no APK)
 ├── src/
 │   ├── types/                 # Interfaces TypeScript (jogos, listas, estórias, temas, filtros)
-│   ├── data/                  # Catálogo inicial (initialData.ts) e estória do FFXV (initialStories.ts)
+│   ├── data/                  # Catálogo inicial (initialData.ts) e 14 estórias leves em texto (initialStories.ts + stories/)
 │   ├── utils/                 # Datas locais (date.ts), CSV/validação (format.ts), parser Backloggd
 │   ├── services/              # IndexedDB + localStorage (storage.ts) e exportação nativa/Web (fileExport.ts)
 │   ├── context/               # StoreContext.tsx com estado global, temas, filtros, estórias e Toast

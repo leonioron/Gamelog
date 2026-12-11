@@ -20,35 +20,81 @@ import {
   INITIAL_USER_STATUSES,
   INITIAL_USER_PROFILE,
 } from '../data/initialData';
-import { INITIAL_GAME_STORIES, FFXV_GAME_ID, FFXV_STORY } from '../data/initialStories';
+import {
+  INITIAL_GAME_STORIES,
+  SEEDED_STORY_ENTRIES,
+  findBuiltInStoryForGame,
+} from '../data/initialStories';
 import { storageService, STORAGE_KEYS } from '../services/storage';
 import { exportTextFile, copyTextToClipboard } from '../services/fileExport';
 import { getLocalDateString, getLocalTimestampFilename, getLocalTimestampISO } from '../utils/date';
 import { generateGamesCsv, parseAndValidateBackupJson } from '../utils/format';
 
-const FFXV_DEFAULT_GAME = INITIAL_GAMES.find((g) => g.id === FFXV_GAME_ID);
+function ensureDefaultGamesSeeded(list: Game[]): Game[] {
+  const existingIds = new Set(list.map((g) => g.id));
+  const existingTitles = new Set(list.map((g) => g.title.trim().toLowerCase()));
+  const missingGames: Game[] = [];
 
-function ensureFfxvSeededInGames(list: Game[]): Game[] {
-  if (!FFXV_DEFAULT_GAME) return list;
-  const exists = list.some(
-    (g) => g.id === FFXV_GAME_ID || g.title.trim().toLowerCase() === 'final fantasy xv'
-  );
-  return exists ? list : [FFXV_DEFAULT_GAME, ...list];
+  for (const entry of SEEDED_STORY_ENTRIES) {
+    const alreadyExists =
+      existingIds.has(entry.gameId) ||
+      entry.matchTitles.some((title) => existingTitles.has(title));
+    if (alreadyExists) continue;
+
+    const defaultGame = INITIAL_GAMES.find((g) => g.id === entry.gameId);
+    if (defaultGame) {
+      missingGames.push(defaultGame);
+      existingIds.add(defaultGame.id);
+      existingTitles.add(defaultGame.title.trim().toLowerCase());
+    }
+  }
+
+  return missingGames.length > 0 ? [...missingGames, ...list] : list;
 }
 
-function ensureFfxvSeededInStories(
+function ensureDefaultStoriesSeeded(
   stories: Record<string, GameStory>,
   gamesList: Game[]
 ): Record<string, GameStory> {
-  const ffxvGame = gamesList.find(
-    (g) => g.id === FFXV_GAME_ID || g.title.trim().toLowerCase() === 'final fantasy xv'
-  );
-  const targetId = ffxvGame ? ffxvGame.id : FFXV_GAME_ID;
-  if (stories[targetId]) return stories;
-  return {
-    ...stories,
-    [targetId]: { ...FFXV_STORY, gameId: targetId },
-  };
+  let nextStories: Record<string, GameStory> | null = null;
+
+  for (const entry of SEEDED_STORY_ENTRIES) {
+    const matchedGame = gamesList.find(
+      (g) => g.id === entry.gameId || entry.matchTitles.includes(g.title.trim().toLowerCase())
+    );
+    const targetId = matchedGame ? matchedGame.id : entry.gameId;
+    if (stories[targetId]) continue;
+
+    if (!nextStories) {
+      nextStories = { ...stories };
+    }
+    nextStories[targetId] = { ...entry.story, gameId: targetId };
+  }
+
+  return nextStories || stories;
+}
+
+function ensureDefaultStatusesSeeded(
+  statuses: Record<string, UserGameStatus>,
+  previousGames: Game[],
+  seededGames: Game[]
+): Record<string, UserGameStatus> {
+  if (seededGames.length <= previousGames.length) return statuses;
+
+  const previousIds = new Set(previousGames.map((g) => g.id));
+  let nextStatuses: Record<string, UserGameStatus> | null = null;
+
+  for (const game of seededGames) {
+    if (previousIds.has(game.id) || statuses[game.id]) continue;
+    const defaultStatus = INITIAL_USER_STATUSES[game.id];
+    if (!defaultStatus) continue;
+    if (!nextStatuses) {
+      nextStatuses = { ...statuses };
+    }
+    nextStatuses[game.id] = { ...defaultStatus };
+  }
+
+  return nextStatuses || statuses;
 }
 
 export const DEFAULT_GAMES_FILTER: GamesFilterState = {
@@ -196,18 +242,24 @@ const StoreContext = createContext<StoreContextType | null>(null);
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Fast synchronous hydration from localStorage fallback
   const [games, setGames] = useState<Game[]>(() =>
-    ensureFfxvSeededInGames(storageService.getSync(STORAGE_KEYS.GAMES, INITIAL_GAMES))
+    ensureDefaultGamesSeeded(storageService.getSync(STORAGE_KEYS.GAMES, INITIAL_GAMES))
   );
   const [lists, setLists] = useState<GameList[]>(() => storageService.getSync(STORAGE_KEYS.LISTS, INITIAL_LISTS));
-  const [userStatuses, setUserStatuses] = useState<Record<string, UserGameStatus>>(() =>
-    storageService.getSync(STORAGE_KEYS.STATUSES, INITIAL_USER_STATUSES)
-  );
+  const [userStatuses, setUserStatuses] = useState<Record<string, UserGameStatus>>(() => {
+    const rawGames = storageService.getSync(STORAGE_KEYS.GAMES, INITIAL_GAMES);
+    const syncGames = ensureDefaultGamesSeeded(rawGames);
+    return ensureDefaultStatusesSeeded(
+      storageService.getSync(STORAGE_KEYS.STATUSES, INITIAL_USER_STATUSES),
+      rawGames,
+      syncGames
+    );
+  });
   const [userProfile, setUserProfile] = useState<UserProfile>(() =>
     storageService.getSync(STORAGE_KEYS.PROFILE, INITIAL_USER_PROFILE)
   );
   const [gameStories, setGameStories] = useState<Record<string, GameStory>>(() => {
-    const syncGames = ensureFfxvSeededInGames(storageService.getSync(STORAGE_KEYS.GAMES, INITIAL_GAMES));
-    return ensureFfxvSeededInStories(
+    const syncGames = ensureDefaultGamesSeeded(storageService.getSync(STORAGE_KEYS.GAMES, INITIAL_GAMES));
+    return ensureDefaultStoriesSeeded(
       storageService.getSync(STORAGE_KEYS.STORIES, INITIAL_GAME_STORIES),
       syncGames
     );
@@ -272,14 +324,15 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           storageService.load<AppTheme>(STORAGE_KEYS.THEME, 'cream'),
         ]);
 
-        const seededGames = ensureFfxvSeededInGames(idbGames);
-        const seededStories = ensureFfxvSeededInStories(idbStories, seededGames);
+        const seededGames = ensureDefaultGamesSeeded(idbGames);
+        const seededStatuses = ensureDefaultStatusesSeeded(idbStatuses, idbGames, seededGames);
+        const seededStories = ensureDefaultStoriesSeeded(idbStories, seededGames);
         const validTheme = sanitizeTheme(idbTheme);
 
         if (isMounted) {
           setGames(seededGames);
           setLists(idbLists);
-          setUserStatuses(idbStatuses);
+          setUserStatuses(seededStatuses);
           setUserProfile(idbProfile);
           setGameStories(seededStories);
           setThemeState(validTheme);
@@ -297,17 +350,20 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 setServerBackupAvailable(true);
                 setLastLoadedBackupName(filename);
 
+                const rawBackupGames = Array.isArray(data.games) ? data.games : idbGames;
                 const nextGames = Array.isArray(data.games)
-                  ? ensureFfxvSeededInGames(data.games)
+                  ? ensureDefaultGamesSeeded(data.games)
                   : seededGames;
                 if (Array.isArray(data.games)) setGames(nextGames);
                 if (Array.isArray(data.lists)) setLists(data.lists);
-                if (data.userStatuses && typeof data.userStatuses === 'object') setUserStatuses(data.userStatuses);
+                if (data.userStatuses && typeof data.userStatuses === 'object') {
+                  setUserStatuses(ensureDefaultStatusesSeeded(data.userStatuses, rawBackupGames, nextGames));
+                }
                 if (data.userProfile && typeof data.userProfile === 'object') setUserProfile(data.userProfile);
                 if (data.gameStories && typeof data.gameStories === 'object') {
-                  setGameStories(ensureFfxvSeededInStories(data.gameStories, nextGames));
+                  setGameStories(ensureDefaultStoriesSeeded(data.gameStories, nextGames));
                 } else {
-                  setGameStories((prev) => ensureFfxvSeededInStories(prev, nextGames));
+                  setGameStories((prev) => ensureDefaultStoriesSeeded(prev, nextGames));
                 }
               }
             }
@@ -416,15 +472,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const resetGameStoryToDefault = (gameId: string) => {
     const game = games.find((g) => g.id === gameId);
-    const isFfxv =
-      gameId === FFXV_GAME_ID ||
-      game?.title.trim().toLowerCase() === 'final fantasy xv';
-    if (!isFfxv) return;
+    const builtInStory = findBuiltInStoryForGame(game || { id: gameId, title: '' });
+    if (!builtInStory) return;
     setGameStories((prev) => ({
       ...prev,
-      [gameId]: { ...FFXV_STORY, gameId },
+      [gameId]: { ...builtInStory, gameId },
     }));
-    showToast('Guia original de Final Fantasy XV restaurado.');
+    showToast(`Guia original de ${game?.title || builtInStory.title} restaurado.`);
   };
 
   // List operations

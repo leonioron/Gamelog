@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useStore } from '../../context/StoreContext';
 import { GameStory, StorySection } from '../../types';
-import { FFXV_GAME_ID } from '../../data/initialStories';
+import { findBuiltInStoryForGame } from '../../data/initialStories';
 import { formatLocalDateDisplay } from '../../utils/date';
 import { ConfirmModal } from './ConfirmModal';
 import {
@@ -94,8 +94,7 @@ export const GameStoryModal: React.FC = () => {
 
   if (!activeStoryGameId || !game) return null;
 
-  const isFfxv =
-    game.id === FFXV_GAME_ID || game.title.trim().toLowerCase() === 'final fantasy xv';
+  const hasBuiltInDefault = Boolean(findBuiltInStoryForGame(game));
 
   const startEditing = () => {
     if (story) {
@@ -350,14 +349,14 @@ export const GameStoryModal: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {isFfxv && (
+                    {hasBuiltInDefault && (
                       <button
                         type="button"
                         onClick={() => setConfirmAction('restore')}
                         className="ds-btn-secondary min-h-[40px] px-3 text-xs flex items-center gap-1.5 cursor-pointer"
                       >
                         <RotateCcw className="w-3.5 h-3.5 text-[#1D78B8]" />
-                        <span>Restaurar PDF</span>
+                        <span>Restaurar Guia Original</span>
                       </button>
                     )}
                     {story && (
@@ -873,8 +872,8 @@ export const GameStoryModal: React.FC = () => {
 
       <ConfirmModal
         isOpen={confirmAction === 'restore'}
-        title="Restaurar guia original de Final Fantasy XV?"
-        message="Suas edições locais na estória de Final Fantasy XV serão substituídas pelo texto completo original embutido no aplicativo."
+        title={`Restaurar guia original de ${game.title}?`}
+        message={`Suas edições locais na estória de "${game.title}" serão substituídas pelo texto completo original embutido no aplicativo.`}
         confirmLabel="Restaurar Guia"
         variant="info"
         onCancel={() => setConfirmAction(null)}

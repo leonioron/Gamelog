@@ -39,15 +39,15 @@ export const GameCard: React.FC<GameCardProps> = ({
 
   return (
     <div
-      className={`group relative flex flex-col min-w-0 overflow-hidden cursor-pointer ${
+      className={`group relative flex flex-col h-full min-w-0 overflow-hidden cursor-pointer ${
         isSelected
           ? 'ds-chip-active rounded-[18px] ring-2 ring-[var(--ds-accent)]'
           : 'ds-card-interactive'
       }`}
       onClick={handleClick}
     >
-      {/* Poster Image Container (3:4 ratio) */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[var(--ds-surface-soft)]">
+      {/* Poster Image Container (4:5 ratio to balance 2-line footer) */}
+      <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-[var(--ds-surface-soft)]">
         {!imgError ? (
           <img
             src={game.coverUrl}
@@ -113,21 +113,21 @@ export const GameCard: React.FC<GameCardProps> = ({
         )}
       </div>
 
-      {/* Card Info Section: Title and Year */}
-      <div className="p-2.5 flex flex-col justify-center min-w-0">
+      {/* Card Info Section: Title (up to 2 lines) and Year */}
+      <div className="px-2.5 py-2.5 flex-1 flex flex-col justify-between gap-1.5 min-w-0">
         <h3
-          className="text-xs sm:text-sm font-extrabold text-[var(--ds-text)] group-hover:text-[var(--ds-accent)] transition-colors line-clamp-1"
+          className="text-xs sm:text-sm font-extrabold leading-snug text-[var(--ds-text)] group-hover:text-[var(--ds-accent)] transition-colors line-clamp-2 min-h-[2.0625rem] sm:min-h-[2.45rem] break-words"
           title={game.title}
         >
           {game.title}
         </h3>
-        <div className="flex items-center justify-between gap-1.5 mt-0.5">
+        <div className="flex items-center justify-between gap-1.5">
           <span className="text-[11px] text-[var(--ds-text-muted)] font-mono tabular-nums">
             {game.releaseYear}
           </span>
           {story && (
             <span
-              className="inline-flex items-center gap-1 text-[10px] font-bold text-[#7C44B8]"
+              className="inline-flex items-center gap-1 text-[10px] font-bold text-[#7C44B8] shrink-0"
               title="Possui estória completa cadastrada"
             >
               <BookOpen className="w-3 h-3 shrink-0" />

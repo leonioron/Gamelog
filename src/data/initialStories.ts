@@ -1,6 +1,54 @@
 import { GameStory } from '../types';
+import { DRAGON_AGE_VEILGUARD_GAME_ID, DRAGON_AGE_VEILGUARD_STORY } from './stories/dragonAgeVeilguard';
+import { FFXVI_GAME_ID, FFXVI_STORY } from './stories/finalFantasyXVI';
+import { FFVII_REMAKE_GAME_ID, FFVII_REMAKE_STORY } from './stories/finalFantasyVIIRemake';
+import { FFVII_REBIRTH_GAME_ID, FFVII_REBIRTH_STORY } from './stories/finalFantasyVIIRebirth';
+import { RE7_GAME_ID, RE7_STORY } from './stories/residentEvil7';
+import { RE_VILLAGE_GAME_ID, RE_VILLAGE_STORY } from './stories/residentEvilVillage';
+import { RE_REQUIEM_GAME_ID, RE_REQUIEM_STORY } from './stories/residentEvilRequiem';
+import { TOMB_RAIDER_2013_GAME_ID, TOMB_RAIDER_2013_STORY } from './stories/tombRaider2013';
+import {
+  RISE_OF_THE_TOMB_RAIDER_GAME_ID,
+  RISE_OF_THE_TOMB_RAIDER_STORY,
+} from './stories/riseOfTheTombRaider';
+import {
+  SHADOW_OF_THE_TOMB_RAIDER_GAME_ID,
+  SHADOW_OF_THE_TOMB_RAIDER_STORY,
+} from './stories/shadowOfTheTombRaider';
+import { STELLAR_BLADE_GAME_ID, STELLAR_BLADE_STORY } from './stories/stellarBlade';
+import { STEELRISING_GAME_ID, STEELRISING_STORY } from './stories/steelrising';
+import { LIES_OF_P_GAME_ID, LIES_OF_P_STORY } from './stories/liesOfP';
 
 export const FFXV_GAME_ID = 'final-fantasy-xv';
+
+export {
+  DRAGON_AGE_VEILGUARD_GAME_ID,
+  DRAGON_AGE_VEILGUARD_STORY,
+  FFXVI_GAME_ID,
+  FFXVI_STORY,
+  FFVII_REMAKE_GAME_ID,
+  FFVII_REMAKE_STORY,
+  FFVII_REBIRTH_GAME_ID,
+  FFVII_REBIRTH_STORY,
+  RE7_GAME_ID,
+  RE7_STORY,
+  RE_VILLAGE_GAME_ID,
+  RE_VILLAGE_STORY,
+  RE_REQUIEM_GAME_ID,
+  RE_REQUIEM_STORY,
+  TOMB_RAIDER_2013_GAME_ID,
+  TOMB_RAIDER_2013_STORY,
+  RISE_OF_THE_TOMB_RAIDER_GAME_ID,
+  RISE_OF_THE_TOMB_RAIDER_STORY,
+  SHADOW_OF_THE_TOMB_RAIDER_GAME_ID,
+  SHADOW_OF_THE_TOMB_RAIDER_STORY,
+  STELLAR_BLADE_GAME_ID,
+  STELLAR_BLADE_STORY,
+  STEELRISING_GAME_ID,
+  STEELRISING_STORY,
+  LIES_OF_P_GAME_ID,
+  LIES_OF_P_STORY,
+};
 
 export const FFXV_STORY: GameStory = {
   gameId: FFXV_GAME_ID,
@@ -592,6 +640,113 @@ export const FFXV_STORY: GameStory = {
   ],
 };
 
+export interface SeededStoryEntry {
+  gameId: string;
+  matchTitles: string[];
+  story: GameStory;
+}
+
+export const SEEDED_STORY_ENTRIES: SeededStoryEntry[] = [
+  {
+    gameId: FFXV_GAME_ID,
+    matchTitles: ['final fantasy xv', 'final fantasy 15'],
+    story: FFXV_STORY,
+  },
+  {
+    gameId: FFXVI_GAME_ID,
+    matchTitles: ['final fantasy xvi', 'final fantasy 16'],
+    story: FFXVI_STORY,
+  },
+  {
+    gameId: FFVII_REMAKE_GAME_ID,
+    matchTitles: [
+      'final fantasy vii remake intergrade',
+      'final fantasy vii remake',
+      'final fantasy 7 remake',
+    ],
+    story: FFVII_REMAKE_STORY,
+  },
+  {
+    gameId: FFVII_REBIRTH_GAME_ID,
+    matchTitles: ['final fantasy vii rebirth', 'final fantasy 7 rebirth'],
+    story: FFVII_REBIRTH_STORY,
+  },
+  {
+    gameId: RE7_GAME_ID,
+    matchTitles: ['resident evil 7: biohazard', 'resident evil 7'],
+    story: RE7_STORY,
+  },
+  {
+    gameId: RE_VILLAGE_GAME_ID,
+    matchTitles: ['resident evil village', 'resident evil 8', 'resident evil 8: village'],
+    story: RE_VILLAGE_STORY,
+  },
+  {
+    gameId: RE_REQUIEM_GAME_ID,
+    matchTitles: ['resident evil requiem', 'resident evil 9', 'resident evil 9: requiem'],
+    story: RE_REQUIEM_STORY,
+  },
+  {
+    gameId: DRAGON_AGE_VEILGUARD_GAME_ID,
+    matchTitles: ['dragon age: the veilguard', 'dragon age veilguard'],
+    story: DRAGON_AGE_VEILGUARD_STORY,
+  },
+  {
+    gameId: TOMB_RAIDER_2013_GAME_ID,
+    matchTitles: ['tomb raider (2013)', 'tomb raider', 'tomb raider 2013'],
+    story: TOMB_RAIDER_2013_STORY,
+  },
+  {
+    gameId: RISE_OF_THE_TOMB_RAIDER_GAME_ID,
+    matchTitles: ['rise of the tomb raider', 'rise of the tomb raider: 20 year celebration'],
+    story: RISE_OF_THE_TOMB_RAIDER_STORY,
+  },
+  {
+    gameId: SHADOW_OF_THE_TOMB_RAIDER_GAME_ID,
+    matchTitles: ['shadow of the tomb raider', 'shadow of the tomb raider: definitive edition'],
+    story: SHADOW_OF_THE_TOMB_RAIDER_STORY,
+  },
+  {
+    gameId: STELLAR_BLADE_GAME_ID,
+    matchTitles: ['stellar blade'],
+    story: STELLAR_BLADE_STORY,
+  },
+  {
+    gameId: STEELRISING_GAME_ID,
+    matchTitles: ['steelrising'],
+    story: STEELRISING_STORY,
+  },
+  {
+    gameId: LIES_OF_P_GAME_ID,
+    matchTitles: ['lies of p', 'lies of p: overture'],
+    story: LIES_OF_P_STORY,
+  },
+];
+
+export function findBuiltInStoryForGame(
+  game?: { id: string; title: string } | null
+): GameStory | undefined {
+  if (!game) return undefined;
+  const normalizedTitle = game.title.trim().toLowerCase();
+  const entry = SEEDED_STORY_ENTRIES.find(
+    (item) => item.gameId === game.id || item.matchTitles.includes(normalizedTitle)
+  );
+  return entry?.story;
+}
+
 export const INITIAL_GAME_STORIES: Record<string, GameStory> = {
   [FFXV_GAME_ID]: FFXV_STORY,
+  [FFXVI_GAME_ID]: FFXVI_STORY,
+  [FFVII_REMAKE_GAME_ID]: FFVII_REMAKE_STORY,
+  [FFVII_REBIRTH_GAME_ID]: FFVII_REBIRTH_STORY,
+  [RE7_GAME_ID]: RE7_STORY,
+  [RE_VILLAGE_GAME_ID]: RE_VILLAGE_STORY,
+  [RE_REQUIEM_GAME_ID]: RE_REQUIEM_STORY,
+  [DRAGON_AGE_VEILGUARD_GAME_ID]: DRAGON_AGE_VEILGUARD_STORY,
+  [TOMB_RAIDER_2013_GAME_ID]: TOMB_RAIDER_2013_STORY,
+  [RISE_OF_THE_TOMB_RAIDER_GAME_ID]: RISE_OF_THE_TOMB_RAIDER_STORY,
+  [SHADOW_OF_THE_TOMB_RAIDER_GAME_ID]: SHADOW_OF_THE_TOMB_RAIDER_STORY,
+  [STELLAR_BLADE_GAME_ID]: STELLAR_BLADE_STORY,
+  [STEELRISING_GAME_ID]: STEELRISING_STORY,
+  [LIES_OF_P_GAME_ID]: LIES_OF_P_STORY,
 };
