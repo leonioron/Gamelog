@@ -1,4 +1,4 @@
-import { Game, Folder, GameList, UserGameStatus, GameLog, UserProfile } from '../types';
+import { Game, GameList, UserGameStatus, UserProfile } from '../types';
 
 export const INITIAL_GAMES: Game[] = [
   {
@@ -493,41 +493,9 @@ export const INITIAL_GAMES: Game[] = [
   }
 ];
 
-export const INITIAL_FOLDERS: Folder[] = [
-  {
-    id: 'folder-franquias',
-    name: 'Franquias Favoritas',
-    description: 'Coleções e rankings das minhas séries de jogos preferidas de todos os tempos.',
-    color: '#8b5cf6', // Roxo/Violeta
-    createdAt: '2026-01-10'
-  },
-  {
-    id: 'folder-metas-2026',
-    name: 'Metas de 2026',
-    description: 'Planejamento de jogos para zerar e acompanhar durante o ano corrente.',
-    color: '#38bdf8', // Azul Celeste
-    createdAt: '2026-01-01'
-  },
-  {
-    id: 'folder-classicos',
-    name: 'Retrô & Clássicos Imortais',
-    description: 'Jogos fundamentais que marcaram época nas eras de ouro do SNES, PS1 e PS2.',
-    color: '#fbbf24', // Dourado
-    createdAt: '2026-02-15'
-  },
-  {
-    id: 'folder-indies',
-    name: 'Gêneros & Coleções Especiais',
-    description: 'Curadorias temáticas de jogos independentes, roguelikes e survival horror.',
-    color: '#34d399', // Esmeralda
-    createdAt: '2026-02-20'
-  }
-];
-
 export const INITIAL_LISTS: GameList[] = [
   {
     id: 'list-re-ranking',
-    folderId: 'folder-franquias',
     title: 'Saga Resident Evil — Meu Ranking Pessoal',
     description: 'Ordenando os melhores jogos da franquia do meu favorito absoluto ao menos empolgante.',
     isRanked: true,
@@ -542,7 +510,6 @@ export const INITIAL_LISTS: GameList[] = [
   },
   {
     id: 'list-ff-journey',
-    folderId: 'folder-franquias',
     title: 'Final Fantasy — A Jornada dos Cristais',
     description: 'Minhas experiências inesquecíveis pelos mundos mágicos da Square Enix.',
     isRanked: false,
@@ -557,7 +524,6 @@ export const INITIAL_LISTS: GameList[] = [
   },
   {
     id: 'list-soulsborne',
-    folderId: 'folder-franquias',
     title: 'Soulsborne & Soulslikes de Destaque',
     description: 'Jogos da FromSoftware e os melhores tributos que testaram minha paciência e habilidade.',
     isRanked: true,
@@ -573,7 +539,6 @@ export const INITIAL_LISTS: GameList[] = [
   },
   {
     id: 'list-backlog-2026',
-    folderId: 'folder-metas-2026',
     title: 'Prioridades Máximas para Zerar em 2026',
     description: 'Os títulos que já comprei ou baixei e pretendo terminar até o final do ano.',
     isRanked: false,
@@ -588,7 +553,6 @@ export const INITIAL_LISTS: GameList[] = [
   },
   {
     id: 'list-zerados-2026',
-    folderId: 'folder-metas-2026',
     title: 'Zerados com Sucesso em 2026',
     description: 'Jogos que vi os créditos finais rolarem este ano.',
     isRanked: false,
@@ -602,7 +566,6 @@ export const INITIAL_LISTS: GameList[] = [
   },
   {
     id: 'list-retro-classics',
-    folderId: 'folder-classicos',
     title: 'Tríade de Ouro do SNES & PS1',
     description: 'Obras que definiram meu amor por videogames na infância e juventude.',
     isRanked: false,
@@ -616,7 +579,6 @@ export const INITIAL_LISTS: GameList[] = [
   },
   {
     id: 'list-indie-gems',
-    folderId: 'folder-indies',
     title: 'Indie Masterpieces que Todo Gamer Deve Jogar',
     description: 'Jogos independentes que provam que criatividade supera orçamento gigantesco.',
     isRanked: true,
@@ -768,54 +730,6 @@ export const INITIAL_USER_STATUSES: Record<string, UserGameStatus> = {
     updatedAt: '2026-03-01'
   }
 };
-
-export const INITIAL_LOGS: GameLog[] = [
-  {
-    id: 'log-1',
-    gameId: 'balatro',
-    date: '2026-03-26',
-    status: 'playing',
-    rating: 4.5,
-    review: 'Consegui quebrar o Ante 8 usando um combo insano de Baralho Vermelho e multiplicadores de Flush!',
-    hoursSpent: 3
-  },
-  {
-    id: 'log-2',
-    gameId: 'baldirs-gate-3',
-    date: '2026-03-24',
-    status: 'playing',
-    rating: 5.0,
-    review: 'Chegando às Torres do Alvorecer. As escolhas morais com o Shadowheart estão me deixando sem fôlego.',
-    hoursSpent: 5
-  },
-  {
-    id: 'log-3',
-    gameId: 'ffvii-rebirth',
-    date: '2026-03-15',
-    status: 'completed',
-    rating: 4.5,
-    review: 'Créditos finais rolando após 85 horas de campanha! Batalha final espetacular e muita nostalgia.',
-    hoursSpent: 6
-  },
-  {
-    id: 'log-4',
-    gameId: 'persona-3-reload',
-    date: '2026-03-08',
-    status: 'playing',
-    rating: 4.0,
-    review: 'Passando do 5º bloco de Tartarus. A nova trilha sonora com a Lotus Juice é viciante.',
-    hoursSpent: 4
-  },
-  {
-    id: 'log-5',
-    gameId: 'resident-evil-4-remake',
-    date: '2026-01-20',
-    status: 'completed',
-    rating: 5.0,
-    review: 'Zerei a campanha no modo Hardcore! Leon chutando zumbis com precisão militar. 10/10.',
-    hoursSpent: 8
-  }
-];
 
 export const INITIAL_USER_PROFILE: UserProfile = {
   username: 'Leonio_Ranulfo',

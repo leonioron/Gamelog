@@ -1,12 +1,12 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
 import { ActiveView } from '../types';
-import { Home, FolderTree, Layers, Gamepad2 } from 'lucide-react';
+import { Home, ListChecks, Layers, Gamepad2 } from 'lucide-react';
 
-const ACERVO_VIEWS: ActiveView[] = ['playing', 'backlog', 'completed', 'wishlist', 'favorites', 'logs'];
+const ACERVO_VIEWS: ActiveView[] = ['playing', 'backlog', 'completed', 'wishlist', 'favorites'];
 
 export const MobileBottomNav: React.FC = () => {
-  const { activeView, setActiveView, setSelectedFolderId, setSelectedListId } = useStore();
+  const { activeView, setActiveView, setSelectedListId } = useStore();
 
   const isAcervoActive = ACERVO_VIEWS.includes(activeView);
 
@@ -24,17 +24,17 @@ export const MobileBottomNav: React.FC = () => {
       isActive: activeView === 'overview',
       onSelect: () => {
         setActiveView('overview');
-        setSelectedFolderId(null);
         setSelectedListId(null);
       },
     },
     {
-      id: 'folders',
-      label: 'Pastas',
-      icon: FolderTree,
-      isActive: activeView === 'folders',
+      id: 'lists',
+      label: 'Listas',
+      icon: ListChecks,
+      isActive: activeView === 'lists',
       onSelect: () => {
-        setActiveView('folders');
+        setActiveView('lists');
+        setSelectedListId(null);
       },
     },
     {
@@ -46,7 +46,6 @@ export const MobileBottomNav: React.FC = () => {
         if (!isAcervoActive) {
           setActiveView('playing');
         }
-        setSelectedFolderId(null);
         setSelectedListId(null);
       },
     },
@@ -57,7 +56,6 @@ export const MobileBottomNav: React.FC = () => {
       isActive: activeView === 'catalog',
       onSelect: () => {
         setActiveView('catalog');
-        setSelectedFolderId(null);
         setSelectedListId(null);
       },
     },

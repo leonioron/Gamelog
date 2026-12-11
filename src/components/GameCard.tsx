@@ -9,7 +9,7 @@ interface GameCardProps {
   rankIndex?: number;
   listNotes?: string;
   showActions?: boolean;
-  variant?: 'default' | 'folder';
+  variant?: 'default' | 'list';
   isSelectionMode?: boolean;
   isSelected?: boolean;
   onToggleSelect?: () => void;

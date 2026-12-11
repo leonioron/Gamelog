@@ -243,7 +243,7 @@ export const BackupModal: React.FC = () => {
 
             <p className="text-[11px] text-slate-400 leading-relaxed">
               {importMode === 'merge'
-                ? 'Mesclar adiciona jogos, pastas, listas e logs novos sem apagar o que você já salvou.'
+                ? 'Mesclar adiciona jogos e listas novas sem apagar o que você já salvou.'
                 : 'Substituir Tudo apaga os dados atuais e restaura exatamente o conteúdo do arquivo.'}
             </p>
 

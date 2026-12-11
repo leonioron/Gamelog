@@ -1,8 +1,8 @@
-# Gamelog (v1.0.0) — Mobile-First Backlog, Pastas & Listas de Jogos
+# Gamelog (v1.0.0) — Mobile-First Backlog & Listas de Jogos
 
-**Gamelog** é uma aplicação **mobile-first**, **100% offline/local-first**, com suporte completo à Web e empacotamento em **APK Android** instalável via **Capacitor**, organizada na hierarquia:
+**Gamelog** é uma aplicação **mobile-first**, **100% offline/local-first**, com suporte completo à Web e empacotamento em **APK Android** instalável via **Capacitor**, organizada de forma direta:
 
-$$\text{Pasta} \longrightarrow \text{Lista de Jogos} \longrightarrow \text{Jogos}$$
+$$\text{Lista de Jogos} \longrightarrow \text{Jogos}$$
 
 ---
 
@@ -14,27 +14,27 @@ $$\text{Pasta} \longrightarrow \text{Lista de Jogos} \longrightarrow \text{Jogos
 
 2. **Seção Início (Visão Rápida)**:
    - Painel direto com 4 cards de resumo clicáveis: **Jogando**, **Zerados**, **Backlog** e **Favoritos**.
-   - Prévia das **2 últimas Pastas & Listas** e dos **2 últimos Registros no Diário**.
+   - Prévia das **2 últimas Listas de Jogos**.
 
-3. **Seção Pastas**:
-   - Grade direta de **Todas as Pastas** (sem árvore lateral/hierarquia ocupando espaço), com navegação interna para as listas da pasta selecionada e para os jogos de cada lista (visualização em **Pôsteres** ou **Tabela**).
-   - Barra de ações compacta **somente com ícones** (`44px × 44px`): **Importar Backloggd** (via URL ou HTML), **Selecionar em lote** e **Nova Pasta** (além de **Editar**, **Excluir** e **Nova Lista** dentro de cada pasta).
-   - Suporte a listas ranqueadas (`#1`, `#2`, `#3...`) com reordenação, remoção em lote e **paginação de 10 itens por página** (aplicada nas pastas, nas listas da pasta e nos jogos da lista).
+3. **Seção Listas**:
+   - Gerenciamento direto de todas as suas listas de jogos (sem hierarquia redundante de pastas).
+   - Ações compactas **somente com ícones** (`44px × 44px`): **Importar Backloggd** (via URL, HTML ou texto), **Selecionar em lote** (exclusão múltipla), **Nova Lista**, além de **Editar** (renomear, descrição, modo ranqueado) e **Excluir** em cada card e dentro da lista.
+   - Suporte a listas ranqueadas (`#1`, `#2`, `#3...`) com reordenação, visualização em **Pôsteres** ou **Tabela**, remoção em lote e **scroll infinito** (lotes de 10 itens com animação de carregamento).
 
 4. **Seção Acervo**:
-   - Sub-navegação segmentada mobile com 6 abas: **Jogando**, **Backlog**, **Zerados**, **Desejo**, **Favoritos** e **Diário**.
+   - Sub-navegação segmentada mobile com 5 abas: **Jogando**, **Backlog**, **Zerados**, **Desejo** e **Favoritos**.
    - Ícone consistente de **Lista de Desejos** (`Sparkles`) aplicado na sub-navegação, no cabeçalho da aba, nas badges e nos modais de cadastro/edição de jogos.
    - Seção dedicada de **Favoritos** com remoção em lote que apenas desmarca o favorito sem apagar o status principal ou horas jogadas do jogo.
-   - Botões de ação do cabeçalho reduzidos para **somente ícones** (`Selecionar vários`, `Adicionar jogo` / `Novo registro`) e **paginação de 10 itens por página** em todas as abas e no Diário.
+   - Botões de ação do cabeçalho reduzidos para **somente ícones** (`Selecionar vários`, `Adicionar jogo`) e **scroll infinito** em lotes de 10 jogos com feedback visual de carregamento.
 
 5. **Seção Catálogo**:
    - Catálogo embutido com mais de 45 títulos + cadastro manual de jogos personalizados com fallback local offline (`public/assets/`).
    - Busca por título/estúdio/gênero, filtros por gênero e plataforma, exclusão em lote e botões compactos **somente com ícones** para **Backup**, **Selecionar vários** e **Cadastrar Jogo**.
-   - **Paginação de 10 jogos por página** com redefinição automática ao filtrar.
+   - **Scroll infinito** carregando de 10 em 10 jogos sob demanda com animação sutil de carregamento e redefinição automática ao filtrar.
 
 6. **Experiência Mobile-First & Android WebView**:
    - Tema escuro de alto contraste (`#090D14` fundo, `#121824` cartões, destaque `#6366F1` e números `tabular-nums`).
-   - Barra de navegação inferior fixa (`fixed bottom-0`) com 4 abas principais no celular (**Início**, **Pastas**, **Acervo**, **Catálogo**).
+   - Barra de navegação inferior fixa (`fixed bottom-0`) com 4 abas principais no celular (**Início**, **Listas**, **Acervo**, **Catálogo**).
    - Área de toque mínima de `44px × 44px`, `overflow-x: clip` (preservando elementos `sticky`) e substituição total de diálogos nativos (`alert`/`confirm`/`open`) por modais próprios e notificações toast.
 
 7. **Persistência 100% Offline & Portabilidade**:
@@ -61,7 +61,7 @@ $$\text{Pasta} \longrightarrow \text{Lista de Jogos} \longrightarrow \text{Jogos
 │   ├── utils/                 # Datas locais (date.ts), CSV/validação (format.ts), parser Backloggd
 │   ├── services/              # IndexedDB + localStorage (storage.ts) e exportação nativa/Web (fileExport.ts)
 │   ├── context/               # StoreContext.tsx com estado global e Toast
-│   ├── components/            # Navbar, MobileBottomNav, AcervoSubNav, Pagination, views/ e modals/
+│   ├── components/            # Navbar, MobileBottomNav, AcervoSubNav, InfiniteScrollTrigger, views/ e modals/
 │   ├── App.tsx                # Shell principal com layout, Toast e modais
 │   └── index.css              # Tailwind CSS v4 + safe-area e regras WebView (overflow-x: clip)
 ├── capacitor.config.ts        # Configuração Capacitor (webDir: 'dist', androidScheme: 'https')

@@ -21,21 +21,12 @@ export interface ListGameItem {
 
 export interface GameList {
   id: string;
-  folderId?: string | null; // ID da pasta pai (ou null se for lista solta)
   title: string;
   description?: string;
   isRanked: boolean;
   items: ListGameItem[];
   createdAt: string;
   updatedAt: string;
-}
-
-export interface Folder {
-  id: string;
-  name: string;
-  description?: string;
-  color?: string; // Cor de identificação
-  createdAt: string;
 }
 
 export interface UserGameStatus {
@@ -47,16 +38,6 @@ export interface UserGameStatus {
   hoursPlayed?: number;
   completedAt?: string;
   updatedAt: string;
-}
-
-export interface GameLog {
-  id: string;
-  gameId: string;
-  date: string; // YYYY-MM-DD (data local)
-  status: GameStatus;
-  rating?: number;
-  review?: string;
-  hoursSpent?: number;
 }
 
 export interface UserProfile {
@@ -71,13 +52,12 @@ export interface UserProfile {
 
 export type ActiveView =
   | 'overview'
-  | 'folders'
+  | 'lists'
   | 'playing'
   | 'backlog'
   | 'completed'
   | 'wishlist'
   | 'favorites'
-  | 'logs'
   | 'catalog';
 
 export type ImportMode = 'replace' | 'merge';
@@ -87,10 +67,8 @@ export interface BackupPayload {
   app?: string;
   exportedAt: string;
   games: Game[];
-  folders: Folder[];
   lists: GameList[];
   userStatuses: Record<string, UserGameStatus>;
-  logs: GameLog[];
   userProfile?: UserProfile;
 }
 

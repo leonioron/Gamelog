@@ -27,14 +27,12 @@ export const ImportBackloggdModal: React.FC = () => {
   const [isBotBlocked, setIsBotBlocked] = useState(false);
 
   const [rawHtml, setRawHtml] = useState('');
-  const [rawText, setRawText] = useState(`[Pasta: Franquias Favoritas]
-Lista: Saga Resident Evil
+  const [rawText, setRawText] = useState(`Lista: Saga Resident Evil
 1. Resident Evil 4 Remake - Obra-prima absoluta
 2. Resident Evil 2 Remake - Clássico moderno na RPD
 3. Resident Evil Village - Castelo Dimitrescu
 4. Resident Evil 7 - Terror em primeira pessoa
 
-[Pasta: Metas de 2026]
 Lista: Prioridades para Zerar
 1. Baldur's Gate 3 - 50 horas de campanha
 2. Alan Wake 2
@@ -42,7 +40,6 @@ Lista: Prioridades para Zerar
 
   const [previewData, setPreviewData] = useState<ParsedBackloggdData | null>(null);
   const [importResult, setImportResult] = useState<{
-    foldersCreated: number;
     listsCreated: number;
     gamesAdded: number;
   } | null>(null);
@@ -95,7 +92,7 @@ Lista: Prioridades para Zerar
 
     if (htmlResult) {
       const parsed = parseBackloggdHtml(htmlResult);
-      if (parsed.lists.length === 0 && parsed.folders.length === 0) {
+      if (parsed.lists.length === 0) {
         setInlineError(
           'A página foi carregada, mas não foi possível identificar listas públicas estruturadas. Experimente a aba "Colar HTML".'
         );
@@ -118,9 +115,9 @@ Lista: Prioridades para Zerar
     setInlineError(null);
     if (!rawHtml.trim()) return;
     const parsed = parseBackloggdHtml(rawHtml);
-    if (parsed.lists.length === 0 && parsed.folders.length === 0) {
+    if (parsed.lists.length === 0) {
       setInlineError(
-        'Não foram encontradas listas ou pastas no código HTML fornecido. Verifique se copiou a página correta do Backloggd.'
+        'Não foram encontradas listas no código HTML fornecido. Verifique se copiou a página correta do Backloggd.'
       );
       return;
     }
@@ -177,7 +174,7 @@ Lista: Prioridades para Zerar
                 Importador do Backloggd
               </h2>
               <p className="text-[11px] sm:text-xs text-slate-400 truncate">
-                Importe Pastas, Listas e Jogos
+                Importe Listas e Jogos
               </p>
             </div>
           </div>
@@ -329,7 +326,7 @@ Lista: Prioridades para Zerar
                 className="min-h-[44px] w-full py-2.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
                 <Check className="w-4 h-4" />
-                <span>Processar Pastas e Listas</span>
+                <span>Processar Listas</span>
               </button>
             </div>
           )}
@@ -373,13 +370,7 @@ Lista: Prioridades para Zerar
                 </button>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5 text-center">
-                <div className="p-3 rounded-xl bg-[#090D14] border border-white/5">
-                  <span className="text-[10px] font-mono text-slate-500 uppercase block">Pastas</span>
-                  <span className="text-xl font-bold font-mono tabular-nums text-indigo-400">
-                    {previewData.folders.length}
-                  </span>
-                </div>
+              <div className="grid grid-cols-2 gap-2.5 text-center">
                 <div className="p-3 rounded-xl bg-[#090D14] border border-white/5">
                   <span className="text-[10px] font-mono text-slate-500 uppercase block">Listas</span>
                   <span className="text-xl font-bold font-mono tabular-nums text-violet-400">
@@ -403,9 +394,6 @@ Lista: Prioridades para Zerar
                         {l.games.length} jogos
                       </span>
                     </div>
-                    {l.folderName && (
-                      <span className="text-[11px] text-indigo-400 block truncate">Pasta: {l.folderName}</span>
-                    )}
                     <p className="text-[11px] text-slate-400 truncate">
                       {l.games.map((g) => g.title).join(', ')}
                     </p>
@@ -434,7 +422,7 @@ Lista: Prioridades para Zerar
                 Importação Concluída!
               </h3>
               <p className="text-xs text-slate-300 tabular-nums">
-                {importResult.foldersCreated} pastas criadas · {importResult.listsCreated} listas · {importResult.gamesAdded} jogos.
+                {importResult.listsCreated} listas · {importResult.gamesAdded} jogos.
               </p>
             </div>
           )}

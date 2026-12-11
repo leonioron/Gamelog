@@ -7,18 +7,16 @@ export const ListModal: React.FC = () => {
   const {
     listModalData,
     closeListModal,
-    folders,
     createList,
     updateList,
     deleteList,
     setSelectedListId,
     setActiveView,
   } = useStore();
-  const { isOpen, list, defaultFolderId } = listModalData;
+  const { isOpen, list } = listModalData;
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [folderId, setFolderId] = useState<string>('');
   const [isRanked, setIsRanked] = useState(false);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
 
@@ -27,15 +25,13 @@ export const ListModal: React.FC = () => {
     if (list) {
       setTitle(list.title);
       setDescription(list.description || '');
-      setFolderId(list.folderId || '');
       setIsRanked(list.isRanked || false);
     } else {
       setTitle('');
       setDescription('');
-      setFolderId(defaultFolderId || '');
       setIsRanked(false);
     }
-  }, [list, defaultFolderId, isOpen]);
+  }, [list, isOpen]);
 
   if (!isOpen) return null;
 
@@ -47,18 +43,16 @@ export const ListModal: React.FC = () => {
       updateList(list.id, {
         title: title.trim(),
         description: description.trim(),
-        folderId: folderId || null,
         isRanked,
       });
     } else {
       const created = createList(
         title.trim(),
         description.trim(),
-        folderId || null,
         isRanked
       );
       setSelectedListId(created.id);
-      setActiveView('folders');
+      setActiveView('lists');
     }
     closeListModal();
   };
@@ -111,24 +105,6 @@ export const ListModal: React.FC = () => {
               className="min-h-[44px] w-full bg-[#090D14] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500"
               autoFocus
             />
-          </div>
-
-          <div>
-            <label className="block text-xs text-slate-400 mb-1.5 font-medium">
-              Pasta Pertencente
-            </label>
-            <select
-              value={folderId}
-              onChange={(e) => setFolderId(e.target.value)}
-              className="min-h-[44px] w-full bg-[#090D14] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500"
-            >
-              <option value="">Sem Pasta (Lista Avulsa)</option>
-              {folders.map((f) => (
-                <option key={f.id} value={f.id}>
-                  📁 {f.name}
-                </option>
-              ))}
-            </select>
           </div>
 
           <div>

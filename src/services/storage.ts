@@ -1,6 +1,6 @@
 /**
  * Persistência 100% offline/local-first:
- * - IndexedDB como banco principal (alta capacidade para catálogo + logs + listas)
+ * - IndexedDB como banco principal (alta capacidade para catálogo + listas)
  * - Sincronização automática e fallback transparente em localStorage
  */
 
@@ -10,10 +10,8 @@ const STORE_NAME = 'app_state';
 
 export const STORAGE_KEYS = {
   GAMES: 'backloggd_games_v1',
-  FOLDERS: 'backloggd_folders_v1',
   LISTS: 'backloggd_lists_v1',
   STATUSES: 'backloggd_statuses_v1',
-  LOGS: 'backloggd_logs_v1',
   PROFILE: 'backloggd_profile_v1',
 } as const;
 

@@ -1,13 +1,13 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useStore } from '../../context/StoreContext';
 import { GameStatus } from '../../types';
 import { GameCard } from '../GameCard';
 import { STATUS_CONFIG } from '../StatusBadge';
 import { ConfirmModal } from '../modals/ConfirmModal';
-import { Pagination } from '../Pagination';
+import { InfiniteScrollTrigger } from '../InfiniteScrollTrigger';
 import { Search, ArrowUpDown, Plus, Gamepad2, CheckSquare, Trash2, Check, Heart } from 'lucide-react';
 
-const ITEMS_PER_PAGE = 10;
+const BATCH_SIZE = 10;
 
 interface ViewStatusGridProps {
   status: GameStatus | 'favorites';
@@ -20,7 +20,7 @@ export const ViewStatusGrid: React.FC<ViewStatusGridProps> = ({ status }) => {
   const [sortBy, setSortBy] = useState<'rating_desc' | 'year_desc' | 'year_asc' | 'title_asc'>('rating_desc');
   const [isSelectionMode, setIsSelectionMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
   const [confirmModal, setConfirmModal] = useState<{
     isOpen: boolean;
     title: string;
@@ -74,21 +74,20 @@ export const ViewStatusGrid: React.FC<ViewStatusGridProps> = ({ status }) => {
   }, [userStatuses, status, isFavoritesView, search, sortBy, getGameById]);
 
   useEffect(() => {
-    setCurrentPage(1);
+    setVisibleCount(BATCH_SIZE);
     setSelectedIds([]);
     setIsSelectionMode(false);
   }, [status]);
 
   useEffect(() => {
-    setCurrentPage(1);
+    setVisibleCount(BATCH_SIZE);
   }, [search, sortBy]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredGames.length / ITEMS_PER_PAGE));
-  const safePage = Math.min(currentPage, totalPages);
-  const paginatedGames = filteredGames.slice(
-    (safePage - 1) * ITEMS_PER_PAGE,
-    safePage * ITEMS_PER_PAGE
-  );
+  const loadMore = useCallback(() => {
+    setVisibleCount((prev) => prev + BATCH_SIZE);
+  }, []);
+
+  const visibleGames = filteredGames.slice(0, visibleCount);
 
   const toggleSelect = (gameId: string) => {
     setSelectedIds((prev) =>
@@ -270,7 +269,7 @@ export const ViewStatusGrid: React.FC<ViewStatusGridProps> = ({ status }) => {
       {filteredGames.length > 0 ? (
         <div className="space-y-6">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
-            {paginatedGames.map((game) => (
+            {visibleGames.map((game) => (
               <GameCard
                 key={game!.id}
                 game={game!}
@@ -281,11 +280,12 @@ export const ViewStatusGrid: React.FC<ViewStatusGridProps> = ({ status }) => {
             ))}
           </div>
 
-          <Pagination
-            currentPage={safePage}
+          <InfiniteScrollTrigger
+            visibleCount={visibleCount}
             totalItems={filteredGames.length}
-            pageSize={ITEMS_PER_PAGE}
-            onPageChange={setCurrentPage}
+            batchSize={BATCH_SIZE}
+            onLoadMore={loadMore}
+            itemLabel="jogos"
           />
         </div>
       ) : (

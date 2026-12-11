@@ -7,26 +7,23 @@ export const Navbar: React.FC = () => {
   const {
     activeView,
     setActiveView,
-    setSelectedFolderId,
     setSelectedListId,
   } = useStore();
 
   const navLinks: { view: ActiveView; label: string }[] = [
     { view: 'overview', label: 'Início' },
-    { view: 'folders', label: 'Pastas' },
+    { view: 'lists', label: 'Listas' },
     { view: 'playing', label: 'Jogando' },
     { view: 'backlog', label: 'Backlog' },
     { view: 'completed', label: 'Zerados' },
     { view: 'wishlist', label: 'Desejo' },
     { view: 'favorites', label: 'Favoritos' },
-    { view: 'logs', label: 'Diário' },
     { view: 'catalog', label: 'Catálogo' },
   ];
 
   const handleNavClick = (view: ActiveView) => {
     setActiveView(view);
-    if (view !== 'folders') {
-      setSelectedFolderId(null);
+    if (view !== 'lists') {
       setSelectedListId(null);
     }
   };

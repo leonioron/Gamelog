@@ -1,7 +1,7 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
 import { ActiveView } from '../types';
-import { Play, Bookmark, CheckCircle2, Sparkles, Heart, BookOpen } from 'lucide-react';
+import { Play, Bookmark, CheckCircle2, Sparkles, Heart } from 'lucide-react';
 
 const SUB_TABS: { view: ActiveView; label: string; icon: React.ElementType }[] = [
   { view: 'playing', label: 'Jogando', icon: Play },
@@ -9,7 +9,6 @@ const SUB_TABS: { view: ActiveView; label: string; icon: React.ElementType }[] =
   { view: 'completed', label: 'Zerados', icon: CheckCircle2 },
   { view: 'wishlist', label: 'Desejo', icon: Sparkles },
   { view: 'favorites', label: 'Favoritos', icon: Heart },
-  { view: 'logs', label: 'Diário', icon: BookOpen },
 ];
 
 export const AcervoSubNav: React.FC = () => {

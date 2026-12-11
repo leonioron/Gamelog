@@ -2,10 +2,8 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { Capacitor } from '@capacitor/core';
 import {
   Game,
-  Folder,
   GameList,
   UserGameStatus,
-  GameLog,
   UserProfile,
   ActiveView,
   GameStatus,
@@ -15,10 +13,8 @@ import {
 } from '../types';
 import {
   INITIAL_GAMES,
-  INITIAL_FOLDERS,
   INITIAL_LISTS,
   INITIAL_USER_STATUSES,
-  INITIAL_LOGS,
   INITIAL_USER_PROFILE,
 } from '../data/initialData';
 import { storageService, STORAGE_KEYS } from '../services/storage';
@@ -28,13 +24,10 @@ import { generateGamesCsv, parseAndValidateBackupJson } from '../utils/format';
 
 interface StoreContextType {
   games: Game[];
-  folders: Folder[];
   lists: GameList[];
   userStatuses: Record<string, UserGameStatus>;
-  logs: GameLog[];
   userProfile: UserProfile;
   activeView: ActiveView;
-  selectedFolderId: string | null;
   selectedListId: string | null;
   searchTerm: string;
   statusFilter: GameStatus | 'all';
@@ -47,8 +40,7 @@ interface StoreContextType {
   // Modals
   activeGameModalId: string | null;
   addGameToListModalListId: string | null;
-  folderModalData: { isOpen: boolean; folder?: Folder };
-  listModalData: { isOpen: boolean; list?: GameList; defaultFolderId?: string };
+  listModalData: { isOpen: boolean; list?: GameList };
   isCustomGameModalOpen: boolean;
   isBackupModalOpen: boolean;
   isEditProfileModalOpen: boolean;
@@ -56,7 +48,6 @@ interface StoreContextType {
 
   // View state setters
   setActiveView: (view: ActiveView) => void;
-  setSelectedFolderId: (id: string | null) => void;
   setSelectedListId: (id: string | null) => void;
   setSearchTerm: (term: string) => void;
   setStatusFilter: (filter: GameStatus | 'all') => void;
@@ -66,24 +57,16 @@ interface StoreContextType {
   closeGameModal: () => void;
   openAddGameToListModal: (listId: string) => void;
   closeAddGameToListModal: () => void;
-  openFolderModal: (folder?: Folder) => void;
-  closeFolderModal: () => void;
-  openListModal: (list?: GameList, defaultFolderId?: string) => void;
+  openListModal: (list?: GameList) => void;
   closeListModal: () => void;
   setIsCustomGameModalOpen: (isOpen: boolean) => void;
   setIsBackupModalOpen: (isOpen: boolean) => void;
   setIsEditProfileModalOpen: (isOpen: boolean) => void;
   setIsImportBackloggdModalOpen: (isOpen: boolean) => void;
-  importParsedBackloggdData: (data: any) => { foldersCreated: number; listsCreated: number; gamesAdded: number };
-
-  // Folder CRUD
-  createFolder: (name: string, description?: string, color?: string) => Folder;
-  updateFolder: (id: string, updates: Partial<Folder>) => void;
-  deleteFolder: (id: string) => void;
-  deleteFolders: (ids: string[]) => void;
+  importParsedBackloggdData: (data: any) => { listsCreated: number; gamesAdded: number };
 
   // List CRUD
-  createList: (title: string, description?: string, folderId?: string | null, isRanked?: boolean) => GameList;
+  createList: (title: string, description?: string, isRanked?: boolean) => GameList;
   updateList: (id: string, updates: Partial<GameList>) => void;
   deleteList: (id: string) => void;
   deleteLists: (ids: string[]) => void;
@@ -92,7 +75,7 @@ interface StoreContextType {
   removeGamesFromList: (listId: string, gameIds: string[]) => void;
   reorderListGames: (listId: string, fromIndex: number, toIndex: number) => void;
 
-  // Status, Rating & Log Actions
+  // Status & Rating Actions
   updateGameStatus: (
     gameId: string,
     status: GameStatus,
@@ -104,8 +87,6 @@ interface StoreContextType {
   removeGamesStatus: (gameIds: string[]) => void;
   unfavoriteGames: (gameIds: string[]) => void;
   toggleFavoriteGame: (gameId: string) => void;
-  createGameLog: (gameId: string, status: GameStatus, rating?: number, review?: string, hoursSpent?: number) => void;
-  deleteGameLog: (logId: string) => void;
 
   // Custom Game & Game Management
   createCustomGame: (game: Omit<Game, 'id'>) => Game;
@@ -130,10 +111,7 @@ interface StoreContextType {
   // Helpers
   getGameById: (id: string) => Game | undefined;
   getGameStatus: (gameId: string) => UserGameStatus | undefined;
-  getFolderById: (id: string) => Folder | undefined;
   getListById: (id: string) => GameList | undefined;
-  getListsByFolder: (folderId: string) => GameList[];
-  getUncategorizedLists: () => GameList[];
 }
 
 const StoreContext = createContext<StoreContextType | null>(null);
@@ -141,12 +119,10 @@ const StoreContext = createContext<StoreContextType | null>(null);
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Fast synchronous hydration from localStorage fallback
   const [games, setGames] = useState<Game[]>(() => storageService.getSync(STORAGE_KEYS.GAMES, INITIAL_GAMES));
-  const [folders, setFolders] = useState<Folder[]>(() => storageService.getSync(STORAGE_KEYS.FOLDERS, INITIAL_FOLDERS));
   const [lists, setLists] = useState<GameList[]>(() => storageService.getSync(STORAGE_KEYS.LISTS, INITIAL_LISTS));
   const [userStatuses, setUserStatuses] = useState<Record<string, UserGameStatus>>(() =>
     storageService.getSync(STORAGE_KEYS.STATUSES, INITIAL_USER_STATUSES)
   );
-  const [logs, setLogs] = useState<GameLog[]>(() => storageService.getSync(STORAGE_KEYS.LOGS, INITIAL_LOGS));
   const [userProfile, setUserProfile] = useState<UserProfile>(() =>
     storageService.getSync(STORAGE_KEYS.PROFILE, INITIAL_USER_PROFILE)
   );
@@ -154,7 +130,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // UI state
   const [activeView, setActiveView] = useState<ActiveView>('overview');
-  const [selectedFolderId, setSelectedFolderId] = useState<string | null>(null);
   const [selectedListId, setSelectedListId] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<GameStatus | 'all'>('all');
@@ -165,8 +140,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Modals state
   const [activeGameModalId, setActiveGameModalId] = useState<string | null>(null);
   const [addGameToListModalListId, setAddGameToListModalListId] = useState<string | null>(null);
-  const [folderModalData, setFolderModalData] = useState<{ isOpen: boolean; folder?: Folder }>({ isOpen: false });
-  const [listModalData, setListModalData] = useState<{ isOpen: boolean; list?: GameList; defaultFolderId?: string }>({ isOpen: false });
+  const [listModalData, setListModalData] = useState<{ isOpen: boolean; list?: GameList }>({ isOpen: false });
   const [isCustomGameModalOpen, setIsCustomGameModalOpen] = useState(false);
   const [isBackupModalOpen, setIsBackupModalOpen] = useState(false);
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState(false);
@@ -196,21 +170,17 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     async function hydrateOfflineAndServer() {
       try {
-        const [idbGames, idbFolders, idbLists, idbStatuses, idbLogs, idbProfile] = await Promise.all([
+        const [idbGames, idbLists, idbStatuses, idbProfile] = await Promise.all([
           storageService.load(STORAGE_KEYS.GAMES, INITIAL_GAMES),
-          storageService.load(STORAGE_KEYS.FOLDERS, INITIAL_FOLDERS),
           storageService.load(STORAGE_KEYS.LISTS, INITIAL_LISTS),
           storageService.load(STORAGE_KEYS.STATUSES, INITIAL_USER_STATUSES),
-          storageService.load(STORAGE_KEYS.LOGS, INITIAL_LOGS),
           storageService.load(STORAGE_KEYS.PROFILE, INITIAL_USER_PROFILE),
         ]);
 
         if (isMounted) {
           setGames(idbGames);
-          setFolders(idbFolders);
           setLists(idbLists);
           setUserStatuses(idbStatuses);
-          setLogs(idbLogs);
           setUserProfile(idbProfile);
         }
 
@@ -226,10 +196,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 setLastLoadedBackupName(filename);
 
                 if (Array.isArray(data.games)) setGames(data.games);
-                if (Array.isArray(data.folders)) setFolders(data.folders);
                 if (Array.isArray(data.lists)) setLists(data.lists);
                 if (data.userStatuses && typeof data.userStatuses === 'object') setUserStatuses(data.userStatuses);
-                if (Array.isArray(data.logs)) setLogs(data.logs);
                 if (data.userProfile && typeof data.userProfile === 'object') setUserProfile(data.userProfile);
               }
             }
@@ -257,11 +225,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     if (!isHydrated) return;
-    storageService.save(STORAGE_KEYS.FOLDERS, folders);
-  }, [folders, isHydrated]);
-
-  useEffect(() => {
-    if (!isHydrated) return;
     storageService.save(STORAGE_KEYS.LISTS, lists);
   }, [lists, isHydrated]);
 
@@ -269,11 +232,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (!isHydrated) return;
     storageService.save(STORAGE_KEYS.STATUSES, userStatuses);
   }, [userStatuses, isHydrated]);
-
-  useEffect(() => {
-    if (!isHydrated) return;
-    storageService.save(STORAGE_KEYS.LOGS, logs);
-  }, [logs, isHydrated]);
 
   useEffect(() => {
     if (!isHydrated) return;
@@ -287,49 +245,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const openAddGameToListModal = (listId: string) => setAddGameToListModalListId(listId);
   const closeAddGameToListModal = () => setAddGameToListModalListId(null);
 
-  const openFolderModal = (folder?: Folder) => setFolderModalData({ isOpen: true, folder });
-  const closeFolderModal = () => setFolderModalData({ isOpen: false });
-
-  const openListModal = (list?: GameList, defaultFolderId?: string) =>
-    setListModalData({ isOpen: true, list, defaultFolderId });
+  const openListModal = (list?: GameList) => setListModalData({ isOpen: true, list });
   const closeListModal = () => setListModalData({ isOpen: false });
-
-  // Folder operations
-  const createFolder = (name: string, description?: string, color?: string): Folder => {
-    const newFolder: Folder = {
-      id: `folder-${Date.now()}`,
-      name: name.trim(),
-      description: description?.trim(),
-      color: color || '#6366f1',
-      createdAt: getLocalDateString(),
-    };
-    setFolders((prev) => [newFolder, ...prev]);
-    showToast(`Pasta "${newFolder.name}" criada.`);
-    return newFolder;
-  };
-
-  const updateFolder = (id: string, updates: Partial<Folder>) => {
-    setFolders((prev) => prev.map((f) => (f.id === id ? { ...f, ...updates } : f)));
-    showToast('Pasta atualizada.');
-  };
-
-  const deleteFolder = (id: string) => {
-    deleteFolders([id]);
-  };
-
-  const deleteFolders = (ids: string[]) => {
-    const idSet = new Set(ids);
-    setLists((prev) => prev.map((l) => (l.folderId && idSet.has(l.folderId) ? { ...l, folderId: null } : l)));
-    setFolders((prev) => prev.filter((f) => !idSet.has(f.id)));
-    if (selectedFolderId && idSet.has(selectedFolderId)) setSelectedFolderId(null);
-    showToast(ids.length === 1 ? 'Pasta excluída.' : `${ids.length} pastas excluídas.`);
-  };
 
   // List operations
   const createList = (
     title: string,
     description?: string,
-    folderId?: string | null,
     isRanked: boolean = false
   ): GameList => {
     const today = getLocalDateString();
@@ -337,7 +259,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       id: `list-${Date.now()}`,
       title: title.trim(),
       description: description?.trim(),
-      folderId: folderId || null,
       isRanked,
       items: [],
       createdAt: today,
@@ -422,7 +343,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     );
   };
 
-  // Game status & logs
+  // Game status
   const updateGameStatus = (
     gameId: string,
     status: GameStatus,
@@ -480,33 +401,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
   };
 
-  const createGameLog = (
-    gameId: string,
-    status: GameStatus,
-    rating?: number,
-    review?: string,
-    hoursSpent?: number
-  ) => {
-    const today = getLocalDateString();
-    const newLog: GameLog = {
-      id: `log-${Date.now()}`,
-      gameId,
-      date: today,
-      status,
-      rating,
-      review: review?.trim(),
-      hoursSpent,
-    };
-    setLogs((prev) => [newLog, ...prev]);
-    updateGameStatus(gameId, status, rating, review, hoursSpent);
-    showToast('Registro adicionado ao Diário.');
-  };
-
-  const deleteGameLog = (logId: string) => {
-    setLogs((prev) => prev.filter((l) => l.id !== logId));
-    showToast('Registro removido do Diário.');
-  };
-
   // Custom Game creation
   const createCustomGame = (gameData: Omit<Game, 'id'>): Game => {
     const newGame: Game = {
@@ -552,7 +446,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       gameIds.forEach((id) => delete next[id]);
       return next;
     });
-    setLogs((prev) => prev.filter((l) => !gameIdSet.has(l.gameId)));
 
     if (activeGameModalId && gameIdSet.has(activeGameModalId)) {
       setActiveGameModalId(null);
@@ -602,10 +495,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     app: 'Gamelog',
     exportedAt: getLocalTimestampISO(),
     games,
-    folders,
     lists,
     userStatuses,
-    logs,
     userProfile,
   });
 
@@ -697,10 +588,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     if (mode === 'replace') {
       if (Array.isArray(data.games)) setGames(data.games);
-      if (Array.isArray(data.folders)) setFolders(data.folders);
       if (Array.isArray(data.lists)) setLists(data.lists);
       if (data.userStatuses && typeof data.userStatuses === 'object') setUserStatuses(data.userStatuses);
-      if (Array.isArray(data.logs)) setLogs(data.logs);
       if (data.userProfile && typeof data.userProfile === 'object') setUserProfile(data.userProfile);
 
       showToast('Dados substituídos pelo backup com sucesso!');
@@ -709,9 +598,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // Mode: 'merge' — mescla sem apagar registros existentes
     let addedGames = 0;
-    let addedFolders = 0;
     let addedLists = 0;
-    let addedLogs = 0;
 
     if (Array.isArray(data.games)) {
       setGames((prev) => {
@@ -721,15 +608,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           (g) => g?.id && g?.title && !existingIds.has(g.id) && !existingTitles.has(g.title.trim().toLowerCase())
         );
         addedGames = toAdd.length;
-        return [...toAdd, ...prev];
-      });
-    }
-
-    if (Array.isArray(data.folders)) {
-      setFolders((prev) => {
-        const existingIds = new Set(prev.map((f) => f.id));
-        const toAdd = data.folders!.filter((f) => f?.id && f?.name && !existingIds.has(f.id));
-        addedFolders = toAdd.length;
         return [...toAdd, ...prev];
       });
     }
@@ -750,54 +628,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }));
     }
 
-    if (Array.isArray(data.logs)) {
-      setLogs((prev) => {
-        const existingIds = new Set(prev.map((l) => l.id));
-        const toAdd = data.logs!.filter((l) => l?.id && !existingIds.has(l.id));
-        addedLogs = toAdd.length;
-        return [...toAdd, ...prev];
-      });
-    }
-
-    const summaryMsg = `Mesclado: +${addedGames} jogos, +${addedFolders} pastas, +${addedLists} listas, +${addedLogs} logs.`;
+    const summaryMsg = `Mesclado: +${addedGames} jogos, +${addedLists} listas.`;
     showToast(summaryMsg);
     return { success: true, message: summaryMsg };
   };
 
   const importParsedBackloggdData = (data: any) => {
-    let foldersCreated = 0;
     let listsCreated = 0;
     let gamesAdded = 0;
 
-    const folderMap = new Map<string, string>();
-    folders.forEach((f) => folderMap.set(f.name.toLowerCase(), f.id));
-
     const today = getLocalDateString();
 
-    // 1. Process Folders
-    const newFolders: Folder[] = [];
-    if (data.folders && Array.isArray(data.folders)) {
-      for (const f of data.folders) {
-        const key = f.name.toLowerCase();
-        if (!folderMap.has(key)) {
-          const newFolder: Folder = {
-            id: f.id || `folder-${Date.now()}-${foldersCreated}`,
-            name: f.name.trim(),
-            description: f.description?.trim(),
-            color: f.color || '#6366f1',
-            createdAt: today,
-          };
-          newFolders.push(newFolder);
-          folderMap.set(key, newFolder.id);
-          foldersCreated++;
-        }
-      }
-    }
-    if (newFolders.length > 0) {
-      setFolders((prev) => [...newFolders, ...prev]);
-    }
-
-    // 2. Process Lists & Games
+    // Process Lists & Games
     const newLists: GameList[] = [];
     const newGamesToRegister: Game[] = [];
     const gameTitleMap = new Map<string, string>();
@@ -805,11 +647,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     if (data.lists && Array.isArray(data.lists)) {
       for (const l of data.lists) {
-        let parentFolderId: string | null = null;
-        if (l.folderName && folderMap.has(l.folderName.toLowerCase())) {
-          parentFolderId = folderMap.get(l.folderName.toLowerCase()) || null;
-        }
-
         const listItems: GameList['items'] = [];
 
         if (l.games && Array.isArray(l.games)) {
@@ -847,7 +684,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           id: `list-${Date.now()}-${listsCreated}`,
           title: l.title.trim(),
           description: l.description?.trim(),
-          folderId: parentFolderId,
           isRanked: l.isRanked || false,
           items: listItems,
           createdAt: today,
@@ -865,22 +701,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (newLists.length > 0) {
       setLists((prev) => [...newLists, ...prev]);
       setSelectedListId(newLists[0].id);
-      if (newLists[0].folderId) setSelectedFolderId(newLists[0].folderId);
-      setActiveView('folders');
+      setActiveView('lists');
     }
 
     showToast(`Importado: ${listsCreated} listas e ${gamesAdded} jogos.`);
-    return { foldersCreated, listsCreated, gamesAdded };
+    return { listsCreated, gamesAdded };
   };
 
   const resetToDefaults = () => {
     setGames(INITIAL_GAMES);
-    setFolders(INITIAL_FOLDERS);
     setLists(INITIAL_LISTS);
     setUserStatuses(INITIAL_USER_STATUSES);
-    setLogs(INITIAL_LOGS);
     setUserProfile(INITIAL_USER_PROFILE);
-    setSelectedFolderId(null);
     setSelectedListId(null);
     showToast('Dados padrão restaurados.');
   };
@@ -888,22 +720,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Helper selectors
   const getGameById = (id: string) => games.find((g) => g.id === id);
   const getGameStatus = (gameId: string) => userStatuses[gameId];
-  const getFolderById = (id: string) => folders.find((f) => f.id === id);
   const getListById = (id: string) => lists.find((l) => l.id === id);
-  const getListsByFolder = (folderId: string) => lists.filter((l) => l.folderId === folderId);
-  const getUncategorizedLists = () => lists.filter((l) => !l.folderId);
 
   return (
     <StoreContext.Provider
       value={{
         games,
-        folders,
         lists,
         userStatuses,
-        logs,
         userProfile,
         activeView,
-        selectedFolderId,
         selectedListId,
         searchTerm,
         statusFilter,
@@ -912,7 +738,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         dismissToast,
         activeGameModalId,
         addGameToListModalListId,
-        folderModalData,
         listModalData,
         isCustomGameModalOpen,
         isBackupModalOpen,
@@ -920,7 +745,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         isImportBackloggdModalOpen,
 
         setActiveView,
-        setSelectedFolderId,
         setSelectedListId,
         setSearchTerm,
         setStatusFilter,
@@ -929,8 +753,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         closeGameModal,
         openAddGameToListModal,
         closeAddGameToListModal,
-        openFolderModal,
-        closeFolderModal,
         openListModal,
         closeListModal,
         setIsCustomGameModalOpen,
@@ -938,11 +760,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setIsEditProfileModalOpen,
         setIsImportBackloggdModalOpen,
         importParsedBackloggdData,
-
-        createFolder,
-        updateFolder,
-        deleteFolder,
-        deleteFolders,
 
         createList,
         updateList,
@@ -957,8 +774,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         removeGamesStatus,
         unfavoriteGames,
         toggleFavoriteGame,
-        createGameLog,
-        deleteGameLog,
 
         createCustomGame,
         updateGameCover,
@@ -978,10 +793,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
         getGameById,
         getGameStatus,
-        getFolderById,
         getListById,
-        getListsByFolder,
-        getUncategorizedLists,
       }}
     >
       {children}

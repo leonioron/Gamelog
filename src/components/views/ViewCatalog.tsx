@@ -1,11 +1,11 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useStore } from '../../context/StoreContext';
 import { GameCard } from '../GameCard';
 import { ConfirmModal } from '../modals/ConfirmModal';
-import { Pagination } from '../Pagination';
+import { InfiniteScrollTrigger } from '../InfiniteScrollTrigger';
 import { Search, Plus, Gamepad2, CheckSquare, Trash2, Check, Database } from 'lucide-react';
 
-const ITEMS_PER_PAGE = 10;
+const BATCH_SIZE = 10;
 
 export const ViewCatalog: React.FC = () => {
   const { games, setIsCustomGameModalOpen, setIsBackupModalOpen, deleteGames } = useStore();
@@ -15,7 +15,7 @@ export const ViewCatalog: React.FC = () => {
   const [selectedPlatform, setSelectedPlatform] = useState<string>('all');
   const [isSelectionMode, setIsSelectionMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
   const [confirmModal, setConfirmModal] = useState<{
     isOpen: boolean;
     title: string;
@@ -67,15 +67,14 @@ export const ViewCatalog: React.FC = () => {
   }, [games, search, selectedGenre, selectedPlatform]);
 
   useEffect(() => {
-    setCurrentPage(1);
+    setVisibleCount(BATCH_SIZE);
   }, [search, selectedGenre, selectedPlatform]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredGames.length / ITEMS_PER_PAGE));
-  const safePage = Math.min(currentPage, totalPages);
-  const paginatedGames = filteredGames.slice(
-    (safePage - 1) * ITEMS_PER_PAGE,
-    safePage * ITEMS_PER_PAGE
-  );
+  const loadMore = useCallback(() => {
+    setVisibleCount((prev) => prev + BATCH_SIZE);
+  }, []);
+
+  const visibleGames = filteredGames.slice(0, visibleCount);
 
   const toggleSelect = (gameId: string) => {
     setSelectedIds((prev) =>
@@ -96,7 +95,7 @@ export const ViewCatalog: React.FC = () => {
     setConfirmModal({
       isOpen: true,
       title: 'Excluir Jogos do Catálogo',
-      message: `Deseja realmente excluir ${selectedIds.length} ${selectedIds.length === 1 ? 'jogo' : 'jogos'} do catálogo? Eles serão removidos de todas as listas e diários.`,
+      message: `Deseja realmente excluir ${selectedIds.length} ${selectedIds.length === 1 ? 'jogo' : 'jogos'} do catálogo? Eles serão removidos de todas as listas e do seu acervo.`,
       confirmLabel: 'Excluir Jogos',
       onConfirm: () => {
         deleteGames(selectedIds);
@@ -290,7 +289,7 @@ export const ViewCatalog: React.FC = () => {
       {filteredGames.length > 0 ? (
         <div className="space-y-6">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
-            {paginatedGames.map((game) => (
+            {visibleGames.map((game) => (
               <GameCard
                 key={game.id}
                 game={game}
@@ -301,11 +300,12 @@ export const ViewCatalog: React.FC = () => {
             ))}
           </div>
 
-          <Pagination
-            currentPage={safePage}
+          <InfiniteScrollTrigger
+            visibleCount={visibleCount}
             totalItems={filteredGames.length}
-            pageSize={ITEMS_PER_PAGE}
-            onPageChange={setCurrentPage}
+            batchSize={BATCH_SIZE}
+            onLoadMore={loadMore}
+            itemLabel="jogos"
           />
         </div>
       ) : (

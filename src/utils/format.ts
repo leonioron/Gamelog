@@ -86,10 +86,8 @@ export function parseAndValidateBackupJson(jsonString: string): {
 
     const hasRecognizedKey =
       Array.isArray(parsed.games) ||
-      Array.isArray(parsed.folders) ||
       Array.isArray(parsed.lists) ||
-      (parsed.userStatuses && typeof parsed.userStatuses === 'object') ||
-      Array.isArray(parsed.logs);
+      (parsed.userStatuses && typeof parsed.userStatuses === 'object');
 
     if (!hasRecognizedKey) {
       return { valid: false, error: 'O JSON não contém dados válidos do Gamelog.' };

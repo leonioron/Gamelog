@@ -5,15 +5,13 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { AcervoSubNav } from './components/AcervoSubNav';
 import { ToastContainer } from './components/ToastContainer';
 import { ViewOverview } from './components/views/ViewOverview';
-import { ViewFolders } from './components/views/ViewFolders';
+import { ViewLists } from './components/views/ViewLists';
 import { ViewStatusGrid } from './components/views/ViewStatusGrid';
-import { ViewLogs } from './components/views/ViewLogs';
 import { ViewCatalog } from './components/views/ViewCatalog';
 
 // Modals
 import { GameDetailModal } from './components/modals/GameDetailModal';
 import { AddGameToListModal } from './components/modals/AddGameToListModal';
-import { FolderModal } from './components/modals/FolderModal';
 import { ListModal } from './components/modals/ListModal';
 import { CustomGameModal } from './components/modals/CustomGameModal';
 import { BackupModal } from './components/modals/BackupModal';
@@ -34,13 +32,12 @@ const MainApp: React.FC = () => {
       {/* Main View Router */}
       <main className="flex-1 min-w-0 pb-24 md:pb-8">
         {activeView === 'overview' && <ViewOverview />}
-        {activeView === 'folders' && <ViewFolders />}
+        {activeView === 'lists' && <ViewLists />}
         {activeView === 'playing' && <ViewStatusGrid status="playing" />}
         {activeView === 'backlog' && <ViewStatusGrid status="backlog" />}
         {activeView === 'completed' && <ViewStatusGrid status="completed" />}
         {activeView === 'wishlist' && <ViewStatusGrid status="wishlist" />}
         {activeView === 'favorites' && <ViewStatusGrid status="favorites" />}
-        {activeView === 'logs' && <ViewLogs />}
         {activeView === 'catalog' && <ViewCatalog />}
       </main>
 
@@ -54,7 +51,7 @@ const MainApp: React.FC = () => {
           </div>
 
           <p className="text-[11px] text-slate-500">
-            Organizador offline-first de backlog: Pastas → Listas de Jogos → Jogos.
+            Organizador offline-first de backlog: Listas de Jogos → Jogos.
           </p>
         </div>
       </footer>
@@ -68,7 +65,6 @@ const MainApp: React.FC = () => {
       {/* Modals */}
       <GameDetailModal />
       <AddGameToListModal />
-      <FolderModal />
       <ListModal />
       <CustomGameModal />
       <BackupModal />

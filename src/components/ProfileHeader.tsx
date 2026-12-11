@@ -7,22 +7,19 @@ import {
   CheckCircle2, 
   Heart,
   Sparkles,
-  Star, 
-  BookOpen, 
-  MapPin, 
-  Edit3, 
-  FolderTree,
+  Star,
+  MapPin,
+  Edit3,
+  ListChecks,
   Share2
 } from 'lucide-react';
 
 export const ProfileHeader: React.FC = () => {
   const { 
-    userProfile, 
-    userStatuses, 
-    logs, 
+    userProfile,
+    userStatuses,
     setActiveView, 
     activeView, 
-    folders, 
     lists, 
     setIsEditProfileModalOpen 
   } = useStore();
@@ -47,8 +44,7 @@ export const ProfileHeader: React.FC = () => {
     { label: 'Backlog', count: backlogCount, icon: Bookmark, color: 'text-amber-400', view: 'backlog' as const },
     { label: 'Zerados', count: completedCount, icon: CheckCircle2, color: 'text-emerald-400', view: 'completed' as const },
     { label: 'Desejos', count: wishlistCount, icon: Sparkles, color: 'text-pink-400', view: 'wishlist' as const },
-    { label: 'Pastas & Listas', count: lists.length, icon: FolderTree, color: 'text-violet-400', view: 'folders' as const },
-    { label: 'Diário de Logs', count: logs.length, icon: BookOpen, color: 'text-slate-300', view: 'logs' as const },
+    { label: 'Listas', count: lists.length, icon: ListChecks, color: 'text-violet-400', view: 'lists' as const },
   ];
 
   return (
