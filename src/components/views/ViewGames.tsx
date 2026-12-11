@@ -180,7 +180,7 @@ export const ViewGames: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between gap-3 pb-4 ds-divider min-w-0">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="ds-icon-box p-2.5 bg-[#E4F6EE] border border-[#16805A]/25 text-[#16805A] shrink-0">
+          <div className="ds-section-icon p-2.5 shrink-0">
             <Gamepad2 className="w-5 h-5" />
           </div>
           <div className="min-w-0">

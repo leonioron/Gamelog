@@ -67,6 +67,7 @@
     --ds-accent: #D96500;
     --ds-accent-dark: #9A3412;
     --ds-accent-soft: #FFF5E6;
+    --ds-accent-border: rgba(217, 101, 0, 0.3);
     --ds-selection-bg: #FF9933;
     --ds-divider: #BDB377;
     --ds-backdrop: rgba(46, 42, 26, 0.56);
@@ -144,6 +145,7 @@
     --ds-accent: #1A78E5;
     --ds-accent-dark: #0D468A;
     --ds-accent-soft: #E6F3FF;
+    --ds-accent-border: rgba(26, 120, 229, 0.3);
     --ds-selection-bg: #1A78E5;
     --ds-divider: #8EB1D6;
     --ds-backdrop: rgba(16, 36, 62, 0.56);
@@ -215,6 +217,7 @@
     --ds-accent: #E03A7A;
     --ds-accent-dark: #9E184E;
     --ds-accent-soft: #FFF0F6;
+    --ds-accent-border: rgba(224, 58, 122, 0.3);
     --ds-selection-bg: #E83C7B;
     --ds-divider: #C2A2DF;
     --ds-backdrop: rgba(45, 22, 66, 0.56);
@@ -450,6 +453,13 @@
 /* Icon & badge containers (10px radius) */
 .ds-icon-box {
   border-radius: 10px;
+}
+
+.ds-section-icon {
+  border-radius: 10px;
+  background-color: var(--ds-accent-soft);
+  border: 1.5px solid var(--ds-accent-border);
+  color: var(--ds-accent);
 }
 
 /* Dotted 3DS system divider */

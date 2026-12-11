@@ -1,15 +1,12 @@
 import React from 'react';
 import { useStore } from '../../context/StoreContext';
 import { AppTheme } from '../../types';
-import packageJson from '../../../package.json';
 import {
   Settings,
   Palette,
   Database,
-  User,
   Check,
   ChevronRight,
-  MapPin,
 } from 'lucide-react';
 
 interface ThemeOption {
@@ -74,8 +71,6 @@ export const ViewSettings: React.FC = () => {
     theme,
     setTheme,
     setIsBackupModalOpen,
-    setIsEditProfileModalOpen,
-    userProfile,
     games,
     lists,
     gameStories,
@@ -87,7 +82,7 @@ export const ViewSettings: React.FC = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 space-y-6 min-w-0">
       {/* Page Header */}
       <div className="flex items-center gap-3 pb-4 ds-divider min-w-0">
-        <div className="ds-icon-box p-2.5 bg-[#F1E8FC] border border-[#7C44B8]/25 text-[#7C44B8] shrink-0">
+        <div className="ds-section-icon p-2.5 shrink-0">
           <Settings className="w-5 h-5" />
         </div>
         <div className="min-w-0">
@@ -95,7 +90,7 @@ export const ViewSettings: React.FC = () => {
             Configurações
           </h2>
           <p className="text-xs text-[var(--ds-text-muted)] mt-0.5 truncate">
-            Personalize o tema visual, gerencie backups offline e edite seu perfil.
+            Personalize o tema visual e gerencie seus backups offline.
           </p>
         </div>
       </div>
@@ -265,49 +260,6 @@ export const ViewSettings: React.FC = () => {
           </span>
           <ChevronRight className="w-4 h-4 shrink-0" />
         </button>
-      </section>
-
-      {/* Section 3: Profile & App Info */}
-      <section className="ds-card p-4 sm:p-6 space-y-4 min-w-0">
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="ds-icon-box p-2.5 bg-[#E4F6EE] text-[#16805A] shrink-0">
-              <User className="w-4 h-4" />
-            </span>
-            <div className="min-w-0">
-              <h3 className="text-sm sm:text-base font-extrabold text-[var(--ds-text)] truncate">
-                {userProfile.displayName}
-              </h3>
-              <p className="text-xs text-[var(--ds-text-muted)] flex items-center gap-1.5 flex-wrap">
-                <span className="font-mono">@{userProfile.username}</span>
-                {userProfile.location && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-0.5">
-                      <MapPin className="w-3 h-3" />
-                      {userProfile.location}
-                    </span>
-                  </>
-                )}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setIsEditProfileModalOpen(true)}
-            className="ds-btn-secondary min-h-[44px] px-4 py-2 text-xs cursor-pointer shrink-0"
-          >
-            Editar Perfil
-          </button>
-        </div>
-
-        <div className="ds-divider-top pt-3 flex items-center justify-between text-xs text-[var(--ds-text-muted)]">
-          <span>Gamelog · Armazenamento 100% local offline</span>
-          <span className="font-mono font-bold tabular-nums text-[var(--ds-text)]">
-            v{packageJson.version}
-          </span>
-        </div>
       </section>
     </div>
   );

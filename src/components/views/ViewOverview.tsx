@@ -100,7 +100,7 @@ export const ViewOverview: React.FC = () => {
       <section className="space-y-4 min-w-0">
         <div className="flex items-center justify-between gap-2 pb-3 ds-divider">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="ds-icon-box p-2 bg-[#F1E8FC] border border-[#7C44B8]/25 text-[#7C44B8] shrink-0">
+            <div className="ds-section-icon p-2 shrink-0">
               <ListChecks className="w-4 h-4" />
             </div>
             <div className="min-w-0">

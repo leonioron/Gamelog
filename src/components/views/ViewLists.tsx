@@ -156,37 +156,36 @@ export const ViewLists: React.FC = () => {
   const visibleListGames = selectedListItems.slice(0, visibleGamesCount);
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-5 pb-8 min-w-0">
-      <div className="ds-card p-4 sm:p-7 min-w-0">
-        {selectedList ? (
-          /* Selected Game List View */
-          <div className="space-y-6 min-w-0">
-            {/* Back & Header */}
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 ds-divider min-w-0">
-              <div className="min-w-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedListId(null);
-                    setIsSelectingGames(false);
-                  }}
-                  className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-bold text-[#D96500] hover:text-[var(--ds-accent-dark)] mb-1.5 cursor-pointer"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Todas as Listas</span>
-                </button>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8 min-w-0">
+      {selectedList ? (
+        /* Selected Game List View */
+        <div className="space-y-5 min-w-0">
+          {/* Back & Header */}
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 ds-divider min-w-0">
+            <div className="min-w-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedListId(null);
+                  setIsSelectingGames(false);
+                }}
+                className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ds-accent)] hover:text-[var(--ds-accent-dark)] mb-1.5 cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Todas as Listas</span>
+              </button>
 
-                <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-                  <h2 className="text-xl sm:text-3xl font-extrabold text-[var(--ds-text)] tracking-tight break-words">
-                    {selectedList.title}
-                  </h2>
-                  {selectedList.isRanked && (
-                    <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#D96500]">
-                      <Award className="w-4 h-4" />
-                      <span>Ranqueada</span>
-                    </span>
-                  )}
-                </div>
+              <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--ds-text)] tracking-tight break-words">
+                  {selectedList.title}
+                </h2>
+                {selectedList.isRanked && (
+                  <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[var(--ds-accent)]">
+                    <Award className="w-4 h-4" />
+                    <span>Ranqueada</span>
+                  </span>
+                )}
+              </div>
 
                 {selectedList.description && (
                   <p className="text-xs sm:text-sm text-[var(--ds-text-muted)] max-w-2xl mt-1.5 leading-relaxed">
@@ -335,7 +334,7 @@ export const ViewLists: React.FC = () => {
 
             {/* Games in List */}
             {selectedList.items.length === 0 ? (
-              <div className="ds-inset text-center py-14 px-4">
+              <div className="ds-card text-center py-14 px-4">
                 <Gamepad2 className="w-12 h-12 text-[var(--ds-text-muted)] mx-auto mb-3" />
                 <h3 className="text-base font-extrabold text-[var(--ds-text)]">
                   Esta lista ainda não possui jogos
@@ -436,8 +435,9 @@ export const ViewLists: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="overflow-x-auto ds-inset">
-                  <table className="w-full text-left text-xs">
+                <div className="ds-card overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
                     <thead>
                       <tr className="ds-divider bg-[var(--ds-surface-soft)]/70 text-[var(--ds-text-muted)] font-mono text-[11px]">
                         {isSelectingGames && (
@@ -587,6 +587,7 @@ export const ViewLists: React.FC = () => {
                       })}
                     </tbody>
                   </table>
+                  </div>
                 </div>
 
                 <InfiniteScrollTrigger
@@ -604,7 +605,7 @@ export const ViewLists: React.FC = () => {
           <div className="space-y-5 min-w-0">
             <div className="flex items-center justify-between gap-3 pb-4 ds-divider min-w-0">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="ds-icon-box p-2.5 bg-[#F1E8FC] border border-[#7C44B8]/25 text-[#7C44B8] shrink-0">
+                <div className="ds-section-icon p-2.5 shrink-0">
                   <ListChecks className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -727,8 +728,8 @@ export const ViewLists: React.FC = () => {
                             setSelectedListId(list.id);
                           }
                         }}
-                        className={`p-4 transition-all cursor-pointer group space-y-2 min-w-0 ${
-                          isSelected ? 'ds-chip-active' : 'ds-inset hover:border-[var(--ds-accent)]'
+                        className={`p-4 sm:p-5 transition-all cursor-pointer group space-y-2 min-w-0 ${
+                          isSelected ? 'ds-chip-active rounded-[18px] ring-2 ring-[var(--ds-accent)]' : 'ds-card-interactive'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2 min-w-0">
@@ -746,7 +747,7 @@ export const ViewLists: React.FC = () => {
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-1.5 mb-1">
                                 {list.isRanked && (
-                                  <span className="text-[11px] font-extrabold text-[#D96500]">
+                                  <span className="text-[11px] font-extrabold text-[var(--ds-accent)]">
                                     Ranking ·
                                   </span>
                                 )}
@@ -821,7 +822,7 @@ export const ViewLists: React.FC = () => {
                 />
               </div>
             ) : (
-              <div className="ds-inset text-center py-12 px-4">
+              <div className="ds-card text-center py-12 px-4">
                 <ListChecks className="w-10 h-10 text-[var(--ds-text-muted)] mx-auto mb-2.5" />
                 <p className="text-xs text-[var(--ds-text-muted)] mb-4">
                   Nenhuma lista de jogos criada ainda.
@@ -838,7 +839,6 @@ export const ViewLists: React.FC = () => {
             )}
           </div>
         )}
-      </div>
 
       {confirmState && (
         <ConfirmModal

@@ -36,7 +36,6 @@ $$\text{Lista de Jogos} \longrightarrow \text{Jogos} \longrightarrow \text{Estó
 6. **Seção Configurações**:
    - **Seletor de Tema de Cores** com prévia visual ao vivo (**Creme Retrô**, **Azul Celeste** e **Arco-Íris Pop**).
    - **Backup & Dados Offline**: resumo da coleção e acesso direto à exportação **JSON** (incluindo listas e estórias) e **Relatório CSV**, importação nos modos **Mesclar** ou **Substituir Tudo**, e restauração dos dados iniciais.
-   - **Perfil & Versão**: edição do perfil do jogador e exibição da versão sincronizada (`v1.0.0`).
 
 7. **Experiência Mobile-First & Persistência 100% Offline**:
    - Barra de navegação inferior fixa (`fixed bottom-0`) com 4 abas principais no celular (**Início**, **Listas**, **Jogos**, **Ajustes**) e navegação superior no desktop.
