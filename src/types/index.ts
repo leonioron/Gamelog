@@ -110,7 +110,6 @@ export interface GameStory {
   title: string;
   subtitle?: string;
   intro?: string[];
-  sourcePdfUrl?: string;
   sections: StorySection[];
   updatedAt: string;
 }

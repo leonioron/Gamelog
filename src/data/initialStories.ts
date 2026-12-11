@@ -1,13 +1,11 @@
 import { GameStory } from '../types';
 
 export const FFXV_GAME_ID = 'final-fantasy-xv';
-export const FFXV_PDF_URL = '/assets/aistudio/Resumo_de_Final_Fantasy_15_d0dde773.pdf';
 
 export const FFXV_STORY: GameStory = {
   gameId: FFXV_GAME_ID,
   title: 'Final Fantasy XV — A história completa',
   subtitle: 'Guia completo em capítulos, personagens, DLCs, obras multimídia e desfechos',
-  sourcePdfUrl: FFXV_PDF_URL,
   updatedAt: '2026-12-11',
   intro: [
     'Final Fantasy XV é uma fantasia sobre amizade, amadurecimento, sacrifício e o peso de um destino que ninguém deveria ter que carregar sozinho. A aventura acompanha quatro amigos que partem para uma viagem de carro e acabam envolvidos em uma guerra entre impérios, uma conspiração milenar e uma profecia que ameaça consumir o mundo.',

@@ -15,7 +15,6 @@ import {
   Save,
   Eye,
   EyeOff,
-  FileText,
   RotateCcw,
   AlertTriangle,
   Gamepad2,
@@ -190,7 +189,6 @@ export const GameStoryModal: React.FC = () => {
       title: draftTitle.trim(),
       subtitle: draftSubtitle.trim() || undefined,
       intro: splitParagraphs(draftIntro),
-      sourcePdfUrl: story?.sourcePdfUrl,
       sections: cleanedChapters,
     };
 
@@ -272,20 +270,6 @@ export const GameStoryModal: React.FC = () => {
                   {hideSpoilers ? 'Mostrar spoilers' : 'Ocultar spoilers'}
                 </span>
               </button>
-            )}
-
-            {!isEditing && story?.sourcePdfUrl && (
-              <a
-                href={story.sourcePdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ds-btn-secondary min-h-[44px] min-w-[44px] px-2.5 sm:px-3 flex items-center justify-center gap-1.5 text-xs shrink-0"
-                title="Abrir PDF original"
-                aria-label="Abrir PDF original"
-              >
-                <FileText className="w-4 h-4 text-[#C93B62] shrink-0" />
-                <span className="hidden sm:inline whitespace-nowrap">PDF</span>
-              </a>
             )}
 
             {!isEditing ? (
@@ -890,7 +874,7 @@ export const GameStoryModal: React.FC = () => {
       <ConfirmModal
         isOpen={confirmAction === 'restore'}
         title="Restaurar guia original de Final Fantasy XV?"
-        message="Suas edições locais na estória de Final Fantasy XV serão substituídas pelo conteúdo completo original do PDF."
+        message="Suas edições locais na estória de Final Fantasy XV serão substituídas pelo texto completo original embutido no aplicativo."
         confirmLabel="Restaurar Guia"
         variant="info"
         onCancel={() => setConfirmAction(null)}

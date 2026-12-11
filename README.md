@@ -18,7 +18,7 @@ $$\text{Lista de Jogos} \longrightarrow \text{Jogos} \longrightarrow \text{Estó
 
 2. **Estória do Jogo (Leitor & Editor por Jogo)**:
    - Acessível diretamente pelo botão **Estória do Jogo** dentro do modal de detalhes de qualquer jogo.
-   - **Final Fantasy XV** incluso no catálogo inicial com o **guia narrativo completo em 15 capítulos/seções** + acesso direto ao PDF original anexado.
+   - **Final Fantasy XV** incluso no catálogo inicial com o **guia narrativo completo em 15 capítulos/seções** 100% em texto estruturado superleve (sem arquivos PDF pesados no APK).
    - **Leitura confortável**: barra rápida de capítulos, máscara/revelação de spoilers em seções sensíveis e editor completo para criar, editar, reordenar ou excluir capítulos de qualquer jogo.
 
 3. **Seção Início (Visão Rápida)**:
@@ -51,7 +51,7 @@ $$\text{Lista de Jogos} \longrightarrow \text{Jogos} \longrightarrow \text{Estó
 │   └── build-apk.yml          # Pipeline CI/CD para gerar APK no GitHub Actions
 ├── android/                   # Projeto nativo Android gerado pelo Capacitor
 ├── backup/                    # Backups locais em .json (uso no servidor local)
-├── public/assets/             # Ícones, capas fallback e PDF de referência do FFXV (offline no APK)
+├── public/assets/             # Ícones e capas fallback locais (100% offline e leve no APK)
 ├── src/
 │   ├── types/                 # Interfaces TypeScript (jogos, listas, estórias, temas, filtros)
 │   ├── data/                  # Catálogo inicial (initialData.ts) e estória do FFXV (initialStories.ts)
