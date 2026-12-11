@@ -27,7 +27,7 @@ const MainApp: React.FC = () => {
       <Navbar />
 
       {/* Main View Router */}
-      <main className="flex-1 min-w-0 pb-24 md:pb-8">
+      <main className="flex-1 min-w-0 pb-mobile-nav">
         {activeView === 'overview' && <ViewOverview />}
         {activeView === 'lists' && <ViewLists />}
         {activeView === 'games' && <ViewGames />}

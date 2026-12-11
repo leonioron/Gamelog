@@ -84,8 +84,8 @@
     --ds-orange: #D96500;
     --ds-purple: #7C44B8;
 
-    /* Zero extra top spacing (removed dark-blue top block) */
-    --app-safe-top: 0px;
+    /* Safe-area insets (automatically 0px on desktop and consumed natively on Android) */
+    --app-safe-top: env(safe-area-inset-top, 0px);
     --app-safe-bottom: env(safe-area-inset-bottom, 0px);
   }
 
@@ -478,13 +478,23 @@
   -webkit-backdrop-filter: blur(4px);
 }
 
-/* Safe-area utilities (zero extra top spacing as requested) */
+/* Safe-area utilities */
 .pt-safe-top {
   padding-top: var(--app-safe-top);
 }
 
 .pb-safe-bottom {
   padding-bottom: var(--app-safe-bottom);
+}
+
+.pb-mobile-nav {
+  padding-bottom: calc(6.5rem + var(--app-safe-bottom));
+}
+
+@media (min-width: 768px) {
+  .pb-mobile-nav {
+    padding-bottom: 2rem;
+  }
 }
 
 /* Hide scrollbars cleanly where horizontal chips scroll on mobile */

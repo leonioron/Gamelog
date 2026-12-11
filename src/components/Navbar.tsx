@@ -25,7 +25,7 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 ds-bar border-b-2 transition-colors">
+    <header className="sticky top-0 z-40 ds-bar border-b-2 pt-safe-top transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4 min-w-0">
         {/* Brand wordmark + app version from package.json */}
         <button

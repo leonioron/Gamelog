@@ -187,7 +187,7 @@ export const GamesFilterModal: React.FC<GamesFilterModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 ds-modal-backdrop overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 pt-safe-top pb-safe-bottom ds-modal-backdrop overflow-y-auto"
       onClick={onClose}
     >
       <div

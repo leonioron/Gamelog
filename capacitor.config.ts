@@ -4,7 +4,7 @@ const config: CapacitorConfig = {
   appId: 'com.gamelog.app',
   appName: 'Gamelog',
   webDir: 'dist',
-  backgroundColor: '#090D14',
+  backgroundColor: '#EFE7A3',
   server: {
     androidScheme: 'https',
   },

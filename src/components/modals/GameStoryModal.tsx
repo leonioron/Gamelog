@@ -216,7 +216,7 @@ export const GameStoryModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex flex-col ds-canvas pt-safe-top overflow-hidden"
+      className="fixed inset-0 z-[70] flex flex-col ds-canvas pt-safe-top pb-safe-bottom overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-label={`Estória de ${game.title}`}

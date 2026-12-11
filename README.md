@@ -14,7 +14,7 @@ $$\text{Lista de Jogos} \longrightarrow \text{Jogos} \longrightarrow \text{Estó
      - **Azul Celeste**: focado em tons de azul céu `#D5E9FF`, cartões gelo-perolados e botões glossy cobalto.
      - **Arco-Íris Pop**: visual vibrante e colorido com fundo pastel multicolorido, cartões lavanda-pérola, botões rosa coral e ícones em cores vivas.
    - **Tipografia**: **M PLUS Rounded 1c** (pesos 400, 500, 700, 800) para títulos, botões e textos, e **JetBrains Mono** (`tabular-nums`) para números, métricas e versões.
-   - **Cabeçalho Limpo**: barra superior `sticky top-0` encostada diretamente ao topo (sem faixa escura ou margem extra acima do cabeçalho).
+   - **Margens Seguras Mobile**: barra superior e navegação inferior com ajuste nativo automático no Android (sem colidir com notificações ou botões do sistema) e suporte a `safe-area-inset` na Web.
 
 2. **Estória do Jogo (Leitor & Editor por Jogo)**:
    - Acessível diretamente pelo botão **Estória do Jogo** dentro do modal de detalhes de qualquer jogo.
@@ -85,3 +85,14 @@ npm run android:sync
 ```
 
 Para instruções detalhadas de como gerar e baixar o **APK instalável** automaticamente via **GitHub Actions**, consulte o arquivo [`BUILD_APK.md`](./BUILD_APK.md).
+
+---
+
+## 📋 Log da Versão 1.0.0
+
+- **Identidade visual retrô-moderna** com ícone em paleta **Creme Retrô** (Web e APK Android) e 3 temas selecionáveis (*Creme Retrô*, *Azul Celeste* e *Arco-Íris Pop*), com ícones de cabeçalho sincronizados ao tema ativo.
+- **Navegação mobile-first** em 4 abas (**Início**, **Listas**, **Jogos** e **Ajustes**), áreas seguras nativas no Android para barra de notificações e botões do celular, e cards de jogo ajustados para títulos longos em até 2 linhas.
+- **Biblioteca unificada de Jogos** com busca, modal de filtros combináveis (status, gênero, plataforma e ordenação), scroll infinito, seleção múltipla e cadastro de jogos personalizados.
+- **Listas de Jogos** padronizadas com o layout do app, rankings reordenáveis, visualização em pôsteres ou tabela e importação do Backloggd (URL, HTML ou texto).
+- **14 estórias completas 100% offline em texto leve** (sem PDFs pesados no APK): *Final Fantasy XV*, *Final Fantasy XVI*, *Final Fantasy VII Remake Intergrade*, *Final Fantasy VII Rebirth*, *Resident Evil 7: Biohazard*, *Resident Evil Village*, *Resident Evil Requiem*, *Dragon Age: The Veilguard*, trilogia moderna *Tomb Raider* (2013, *Rise* e *Shadow*), *Stellar Blade*, *Steelrising* e *Lies of P* — com índice de capítulos, controle de spoilers, editor e restauração do guia original.
+- **Armazenamento 100% offline** em IndexedDB + `localStorage`, exportação/importação de backup JSON e relatório CSV, e empacotamento em APK Android leve (~1 MB) via Capacitor + GitHub Actions.
