@@ -27,6 +27,7 @@ import {
 } from '../data/initialStories';
 import { storageService, STORAGE_KEYS } from '../services/storage';
 import { exportTextFile, copyTextToClipboard } from '../services/fileExport';
+import { syncNativeSystemBarColor } from '../services/nativeTheme';
 import { getLocalDateString, getLocalTimestampFilename, getLocalTimestampISO } from '../utils/date';
 import { generateGamesCsv, parseAndValidateBackupJson } from '../utils/format';
 
@@ -121,11 +122,13 @@ function sanitizeTheme(value: unknown): AppTheme {
 }
 
 function applyThemeToDocument(theme: AppTheme) {
+  const barColor = THEME_META_COLOR[theme];
+  syncNativeSystemBarColor(barColor);
   if (typeof document === 'undefined') return;
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', THEME_META_COLOR[theme]);
+    meta.setAttribute('content', barColor);
   }
 }
 

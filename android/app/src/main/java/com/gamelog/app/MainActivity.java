@@ -1,5 +1,7 @@
 package com.gamelog.app;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -13,11 +15,22 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(SystemThemePlugin.class);
         super.onCreate(savedInstanceState);
 
-        // Dark readable icons over light Creme Retro system bars
-        WindowInsetsControllerCompat controller =
-            WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        SharedPreferences prefs = getSharedPreferences(SystemThemePlugin.PREFS_NAME, Context.MODE_PRIVATE);
+        String savedHex = prefs.getString(SystemThemePlugin.KEY_BAR_COLOR, SystemThemePlugin.DEFAULT_BAR_COLOR);
+        int barColor;
+        try {
+            barColor = Color.parseColor(savedHex);
+        } catch (Exception ex) {
+            barColor = Color.parseColor(SystemThemePlugin.DEFAULT_BAR_COLOR);
+        }
+
+        // Dark readable icons over light theme system bars
+        View decorView = getWindow().getDecorView();
+        decorView.setBackgroundColor(barColor);
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), decorView);
         if (controller != null) {
             controller.setAppearanceLightStatusBars(true);
             controller.setAppearanceLightNavigationBars(true);
@@ -27,7 +40,7 @@ public class MainActivity extends BridgeActivity {
         // so app headers, modals, and bottom navigation never collide with system UI (Android 15/16+)
         View contentView = findViewById(android.R.id.content);
         if (contentView != null) {
-            contentView.setBackgroundColor(Color.parseColor("#EFE7A3"));
+            contentView.setBackgroundColor(barColor);
             ViewCompat.setOnApplyWindowInsetsListener(contentView, (view, windowInsets) -> {
                 Insets bars = windowInsets.getInsets(
                     WindowInsetsCompat.Type.systemBars()

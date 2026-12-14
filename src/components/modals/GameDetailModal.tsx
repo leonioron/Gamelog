@@ -5,7 +5,7 @@ import { StarRating } from '../StarRating';
 import { STATUS_CONFIG, StatusBadge } from '../StatusBadge';
 import { UpdateCoverModal } from './UpdateCoverModal';
 import {
-  X,
+  ArrowLeft,
   Heart,
   Plus,
   Minus,
@@ -21,6 +21,7 @@ import {
 export const GameDetailModal: React.FC = () => {
   const {
     activeGameModalId,
+    activeStoryGameId,
     closeGameModal,
     openGameStory,
     getGameById,
@@ -61,6 +62,17 @@ export const GameDetailModal: React.FC = () => {
     setImgError(false);
   }, [status, activeGameModalId]);
 
+  useEffect(() => {
+    if (!activeGameModalId) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !isUpdateCoverOpen && !activeStoryGameId) {
+        closeGameModal();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeGameModalId, isUpdateCoverOpen, activeStoryGameId, closeGameModal]);
+
   if (!game || !activeGameModalId) return null;
 
   const handleSaveStatus = () => {
@@ -92,180 +104,200 @@ export const GameDetailModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-6 pt-safe-top ds-modal-backdrop overflow-y-auto"
-      onClick={closeGameModal}
+      className="fixed inset-0 z-50 flex flex-col ds-canvas pt-safe-top pb-safe-bottom overflow-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Detalhes de ${game.title}`}
     >
-      <div
-        className="relative w-full max-w-4xl min-w-0 ds-card overflow-hidden my-2 sm:my-6 max-h-[88vh] flex flex-col"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Modal Top Bar */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3 ds-bar border-b-2 shrink-0">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-xs font-extrabold text-[#D96500] truncate">
-              Detalhes do Jogo
-            </span>
-            <span aria-hidden="true" className="text-[var(--ds-text-muted)] shrink-0">·</span>
-            <span className="text-xs text-[var(--ds-text-muted)] font-mono tabular-nums shrink-0">{game.releaseYear}</span>
+      {/* Fixed Top Bar */}
+      <header className="ds-bar border-b-2 shrink-0 z-20">
+        <div className="max-w-4xl mx-auto px-3 sm:px-6 h-14 md:h-16 flex items-center justify-between gap-2.5 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onClick={closeGameModal}
+              className="ds-btn-secondary min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 flex items-center justify-center gap-1.5 text-xs shrink-0 cursor-pointer"
+              aria-label="Voltar para a lista de jogos"
+              title="Voltar"
+            >
+              <ArrowLeft className="w-4 h-4 shrink-0" />
+              <span className="hidden sm:inline whitespace-nowrap">Voltar</span>
+            </button>
+
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--ds-accent)]">
+                <span className="truncate">Detalhes do Jogo</span>
+                <span aria-hidden="true" className="text-[var(--ds-text-muted)] shrink-0">·</span>
+                <span className="font-mono tabular-nums text-[var(--ds-text-muted)] shrink-0">
+                  {game.releaseYear}
+                </span>
+              </div>
+              <h2 className="text-sm sm:text-base font-extrabold text-[var(--ds-text)] truncate leading-tight">
+                {game.title}
+              </h2>
+            </div>
           </div>
+
           <button
             type="button"
-            onClick={closeGameModal}
-            className="ds-btn-secondary min-h-[40px] min-w-[40px] flex items-center justify-center cursor-pointer shrink-0"
-            aria-label="Fechar detalhes do jogo"
+            onClick={() => toggleFavoriteGame(game.id)}
+            className={`min-h-[44px] min-w-[44px] px-2.5 sm:px-3 flex items-center justify-center gap-1.5 text-xs shrink-0 cursor-pointer transition-all ${
+              status?.isFavorite
+                ? 'ds-icon-box bg-[#C93B62] border-2 border-[#F49BB3] text-white font-bold shadow-sm'
+                : 'ds-btn-secondary'
+            }`}
+            title={status?.isFavorite ? 'Remover dos favoritos' : 'Favoritar jogo'}
+            aria-label={status?.isFavorite ? 'Remover dos favoritos' : 'Favoritar jogo'}
           >
-            <X className="w-4 h-4" />
+            <Heart
+              className={`w-4 h-4 shrink-0 ${
+                status?.isFavorite ? 'fill-white text-white' : 'text-[#C93B62]'
+              }`}
+            />
+            <span className="hidden sm:inline whitespace-nowrap">
+              {status?.isFavorite ? 'Favorito' : 'Favoritar'}
+            </span>
           </button>
         </div>
+      </header>
 
-        {/* Scrollable Content */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-5 min-w-0">
-          {/* Hero Cover & Info */}
-          <div className="flex flex-col md:flex-row gap-5 sm:gap-6 min-w-0">
-            <div className="w-36 sm:w-44 shrink-0 mx-auto md:mx-0">
-              <div className="aspect-[3/4] rounded-[14px] overflow-hidden border-2 border-[var(--ds-card-border)] bg-[var(--ds-surface-soft)] relative shadow-sm">
-                {!imgError ? (
-                  <img
-                    src={game.coverUrl}
-                    alt={game.title}
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgError(true)}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[var(--ds-surface-soft)] text-[var(--ds-text-muted)]">
-                    <Gamepad2 className="w-10 h-10 text-[#D96500]/70 mb-2" />
-                    <span className="text-xs font-bold text-[var(--ds-text)]">{game.title}</span>
-                  </div>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => toggleFavoriteGame(game.id)}
-                  className={`absolute top-2 right-2 min-h-[42px] min-w-[42px] flex items-center justify-center ds-icon-box border-2 transition-all shadow-sm cursor-pointer ${
-                    status?.isFavorite
-                      ? 'bg-[#C93B62] border-[#F49BB3] text-white'
-                      : 'bg-[var(--ds-input-bg)]/90 border-[var(--ds-card-border)] text-[var(--ds-text-muted)] hover:text-[#C93B62]'
-                  }`}
-                  title={status?.isFavorite ? 'Remover dos favoritos' : 'Favoritar jogo'}
-                  aria-label="Favoritar jogo"
-                >
-                  <Heart className={`w-4 h-4 ${status?.isFavorite ? 'fill-white' : ''}`} />
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setIsUpdateCoverOpen(true)}
-                className="ds-btn-secondary min-h-[44px] w-full mt-2.5 py-2 px-3 text-xs flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <ImageIcon className="w-4 h-4 text-[#1D78B8] shrink-0" />
-                <span>Atualizar Imagem</span>
-              </button>
-            </div>
-
-            <div className="flex-1 min-w-0 flex flex-col justify-between gap-4">
-              <div className="min-w-0">
-                <h2 className="text-xl sm:text-3xl font-extrabold text-[var(--ds-text)] tracking-tight break-words leading-tight">
-                  {game.title}
-                </h2>
-
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ds-text-muted)] mt-2">
-                  <span className="font-bold text-[var(--ds-text)]">{game.developer}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums">{game.releaseYear}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{game.genres.join(', ')}</span>
-                </div>
-
-                <div className="mt-2 text-[11px] font-mono text-[var(--ds-text-muted)] break-words">
-                  Plataformas: {game.platforms.join(' · ')}
-                </div>
-
-                {game.summary && (
-                  <p className="text-sm text-[var(--ds-text)] mt-3.5 leading-relaxed line-clamp-4">
-                    {game.summary}
-                  </p>
-                )}
-
-                {/* Dedicated Button to "Estória do Jogo" */}
-                <div className="mt-4">
-                  <button
-                    type="button"
-                    onClick={() => openGameStory(game.id)}
-                    className={`min-h-[48px] w-full sm:w-auto px-4 py-2.5 flex items-center justify-between sm:justify-start gap-3 text-left cursor-pointer ${
-                      story ? 'ds-btn-primary' : 'ds-btn-secondary'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <BookOpen
-                        className={`w-4 h-4 shrink-0 ${
-                          story ? 'text-white' : 'text-[#7C44B8]'
-                        }`}
-                      />
-                      <div className="min-w-0">
-                        <span className="text-xs sm:text-sm font-extrabold block leading-tight">
-                          Estória do Jogo
-                        </span>
-                        <span
-                          className={`text-[11px] font-mono tabular-nums block ${
-                            story ? 'text-white/90' : 'text-[var(--ds-text-muted)]'
-                          }`}
-                        >
-                          {story
-                            ? `${story.sections.length} ${
-                                story.sections.length === 1 ? 'capítulo' : 'capítulos'
-                              } disponíveis`
-                            : 'Adicionar resumo e capítulos'}
-                        </span>
-                      </div>
-                    </div>
-                    <ChevronRight
-                      className={`w-4 h-4 shrink-0 ${
-                        story ? 'text-white' : 'text-[var(--ds-text-muted)]'
-                      }`}
+      {/* Scrollable Full-Screen Body */}
+      <div className="flex-1 overflow-y-auto min-w-0">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5 min-w-0">
+          {/* Card 1: Hero Cover & Info */}
+          <section className="ds-card p-4 sm:p-6 min-w-0">
+            <div className="flex flex-col md:flex-row gap-5 sm:gap-6 min-w-0">
+              <div className="w-36 sm:w-44 shrink-0 mx-auto md:mx-0">
+                <div className="aspect-[3/4] rounded-[14px] overflow-hidden border-2 border-[var(--ds-card-border)] bg-[var(--ds-surface-soft)] relative shadow-sm">
+                  {!imgError ? (
+                    <img
+                      src={game.coverUrl}
+                      alt={game.title}
+                      referrerPolicy="no-referrer"
+                      onError={() => setImgError(true)}
+                      className="w-full h-full object-cover"
                     />
-                  </button>
-                </div>
-              </div>
-
-              <div className="pt-3.5 ds-divider-top flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-[var(--ds-text-muted)]">Status atual:</span>
-                  {status ? (
-                    <StatusBadge status={status.status} />
                   ) : (
-                    <span className="text-xs text-[var(--ds-text-muted)] italic">Não registrado</span>
+                    <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[var(--ds-surface-soft)] text-[var(--ds-text-muted)]">
+                      <Gamepad2 className="w-10 h-10 text-[var(--ds-accent)]/70 mb-2" />
+                      <span className="text-xs font-bold text-[var(--ds-text)]">{game.title}</span>
+                    </div>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-[var(--ds-text-muted)]">Sua nota:</span>
-                  <StarRating
-                    rating={rating}
-                    interactive={true}
-                    onChange={(newRating) => {
-                      setRating(newRating);
-                      updateGameStatus(
-                        game.id,
-                        selectedStatus,
-                        newRating,
-                        review,
-                        hours === '' ? 0 : Number(hours),
-                        status?.isFavorite
-                      );
-                    }}
-                    showNumeric={true}
-                  />
+                <button
+                  type="button"
+                  onClick={() => setIsUpdateCoverOpen(true)}
+                  className="ds-btn-secondary min-h-[44px] w-full mt-2.5 py-2 px-3 text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <ImageIcon className="w-4 h-4 text-[#1D78B8] shrink-0" />
+                  <span>Atualizar Imagem</span>
+                </button>
+              </div>
+
+              <div className="flex-1 min-w-0 flex flex-col justify-between gap-4">
+                <div className="min-w-0">
+                  <h1 className="text-xl sm:text-3xl font-extrabold text-[var(--ds-text)] tracking-tight break-words leading-tight">
+                    {game.title}
+                  </h1>
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ds-text-muted)] mt-2">
+                    <span className="font-bold text-[var(--ds-text)]">{game.developer}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">{game.releaseYear}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{game.genres.join(', ')}</span>
+                  </div>
+
+                  <div className="mt-2 text-[11px] font-mono text-[var(--ds-text-muted)] break-words">
+                    Plataformas: {game.platforms.join(' · ')}
+                  </div>
+
+                  {game.summary && (
+                    <p className="text-sm text-[var(--ds-text)] mt-3.5 leading-relaxed">
+                      {game.summary}
+                    </p>
+                  )}
+
+                  {/* Dedicated Button to "Estória do Jogo" */}
+                  <div className="mt-4">
+                    <button
+                      type="button"
+                      onClick={() => openGameStory(game.id)}
+                      className={`min-h-[48px] w-full sm:w-auto px-4 py-2.5 flex items-center justify-between sm:justify-start gap-3 text-left cursor-pointer ${
+                        story ? 'ds-btn-primary' : 'ds-btn-secondary'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <BookOpen
+                          className={`w-4 h-4 shrink-0 ${
+                            story ? 'text-white' : 'text-[#7C44B8]'
+                          }`}
+                        />
+                        <div className="min-w-0">
+                          <span className="text-xs sm:text-sm font-extrabold block leading-tight">
+                            Estória do Jogo
+                          </span>
+                          <span
+                            className={`text-[11px] font-mono tabular-nums block ${
+                              story ? 'text-white/90' : 'text-[var(--ds-text-muted)]'
+                            }`}
+                          >
+                            {story
+                              ? `${story.sections.length} ${
+                                  story.sections.length === 1 ? 'capítulo' : 'capítulos'
+                                } disponíveis`
+                              : 'Adicionar resumo e capítulos'}
+                          </span>
+                        </div>
+                      </div>
+                      <ChevronRight
+                        className={`w-4 h-4 shrink-0 ${
+                          story ? 'text-white' : 'text-[var(--ds-text-muted)]'
+                        }`}
+                      />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="pt-3.5 ds-divider-top flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-medium text-[var(--ds-text-muted)]">Status atual:</span>
+                    {status ? (
+                      <StatusBadge status={status.status} />
+                    ) : (
+                      <span className="text-xs text-[var(--ds-text-muted)] italic">Não registrado</span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-medium text-[var(--ds-text-muted)]">Sua nota:</span>
+                    <StarRating
+                      rating={rating}
+                      interactive={true}
+                      onChange={(newRating) => {
+                        setRating(newRating);
+                        updateGameStatus(
+                          game.id,
+                          selectedStatus,
+                          newRating,
+                          review,
+                          hours === '' ? 0 : Number(hours),
+                          status?.isFavorite
+                        );
+                      }}
+                      showNumeric={true}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Interactive Tracker Form */}
-          <div className="ds-inset p-4 sm:p-5 space-y-4 min-w-0">
+          {/* Card 2: Interactive Tracker Form */}
+          <section className="ds-card p-4 sm:p-6 space-y-4 min-w-0">
             <h3 className="text-sm font-extrabold text-[var(--ds-text)] flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-[#1D78B8] shrink-0" />
+              <SlidersHorizontal className="w-4 h-4 text-[var(--ds-accent)] shrink-0" />
               <span>Registrar Status & Progresso</span>
             </h3>
 
@@ -288,7 +320,11 @@ export const GameDetailModal: React.FC = () => {
                         isSelected ? 'ds-chip-active' : 'ds-chip'
                       }`}
                     >
-                      <Icon className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-[#D96500]' : cfg.color}`} />
+                      <Icon
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          isSelected ? 'text-[var(--ds-accent)]' : cfg.color
+                        }`}
+                      />
                       <span className="truncate">{cfg.label}</span>
                     </button>
                   );
@@ -343,7 +379,9 @@ export const GameDetailModal: React.FC = () => {
                     showNumeric={true}
                     size="md"
                   />
-                  <span className="text-[11px] text-[var(--ds-text-muted)] hidden sm:inline">Toque para avaliar</span>
+                  <span className="text-[11px] text-[var(--ds-text-muted)] hidden sm:inline">
+                    Toque para avaliar
+                  </span>
                 </div>
               </div>
             </div>
@@ -353,30 +391,19 @@ export const GameDetailModal: React.FC = () => {
                 Sua Resenha / Comentário:
               </label>
               <textarea
-                rows={3}
+                rows={4}
                 placeholder="O que achou da jogabilidade, narrativa, gráficos e ritmo?"
                 value={review}
                 onChange={(e) => setReview(e.target.value)}
                 className="ds-input w-full p-3 text-xs leading-relaxed resize-none"
               />
             </div>
+          </section>
 
-            <div className="flex items-center justify-end pt-1">
-              <button
-                type="button"
-                onClick={handleSaveStatus}
-                className="ds-btn-primary min-h-[44px] w-full sm:w-auto px-5 py-2 text-xs cursor-pointer flex items-center justify-center gap-1.5"
-              >
-                <Check className="w-4 h-4 shrink-0" />
-                <span>Salvar Status Principal</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Add to List section */}
-          <div className="ds-inset p-4 sm:p-5 space-y-3 min-w-0">
+          {/* Card 3: Add to List section */}
+          <section className="ds-card p-4 sm:p-6 space-y-3 min-w-0">
             <h3 className="text-sm font-extrabold text-[var(--ds-text)] flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#7C44B8] shrink-0" />
+              <Layers className="w-4 h-4 text-[var(--ds-accent)] shrink-0" />
               <span>Adicionar a uma Lista</span>
             </h3>
 
@@ -402,7 +429,7 @@ export const GameDetailModal: React.FC = () => {
                 onClick={handleAddToList}
                 className="ds-btn-secondary min-h-[44px] w-full px-4 py-2 text-xs cursor-pointer flex items-center justify-center gap-1.5"
               >
-                <Plus className="w-4 h-4 text-[#7C44B8] shrink-0" />
+                <Plus className="w-4 h-4 text-[var(--ds-accent)] shrink-0" />
                 <span>Adicionar à Lista</span>
               </button>
             </div>
@@ -416,9 +443,23 @@ export const GameDetailModal: React.FC = () => {
                 className="ds-input min-h-[44px] w-full px-3 py-2 text-xs"
               />
             )}
-          </div>
+          </section>
         </div>
       </div>
+
+      {/* Fixed Bottom Action Bar */}
+      <footer className="ds-bar border-t-2 shrink-0 z-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onClick={handleSaveStatus}
+            className="ds-btn-primary min-h-[46px] w-full sm:w-auto px-6 py-2.5 text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-2"
+          >
+            <Check className="w-4 h-4 shrink-0" />
+            <span>Salvar Alterações</span>
+          </button>
+        </div>
+      </footer>
 
       <UpdateCoverModal
         gameId={isUpdateCoverOpen ? game.id : null}
