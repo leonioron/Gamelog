@@ -20,6 +20,7 @@ public class MainActivity extends BridgeActivity {
 
         SharedPreferences prefs = getSharedPreferences(SystemThemePlugin.PREFS_NAME, Context.MODE_PRIVATE);
         String savedHex = prefs.getString(SystemThemePlugin.KEY_BAR_COLOR, SystemThemePlugin.DEFAULT_BAR_COLOR);
+        boolean isDark = prefs.getBoolean(SystemThemePlugin.KEY_BAR_IS_DARK, SystemThemePlugin.DEFAULT_BAR_IS_DARK);
         int barColor;
         try {
             barColor = Color.parseColor(savedHex);
@@ -27,13 +28,13 @@ public class MainActivity extends BridgeActivity {
             barColor = Color.parseColor(SystemThemePlugin.DEFAULT_BAR_COLOR);
         }
 
-        // Dark readable icons over light theme system bars
+        // Adapt system bar icon contrast automatically for light and dark themes
         View decorView = getWindow().getDecorView();
         decorView.setBackgroundColor(barColor);
         WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), decorView);
         if (controller != null) {
-            controller.setAppearanceLightStatusBars(true);
-            controller.setAppearanceLightNavigationBars(true);
+            controller.setAppearanceLightStatusBars(!isDark);
+            controller.setAppearanceLightNavigationBars(!isDark);
         }
 
         // Apply exact system bar, display cutout, and keyboard insets to the root content view

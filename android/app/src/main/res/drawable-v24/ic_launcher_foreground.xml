@@ -8,16 +8,16 @@
         android:translateY="4.08"
         android:scaleX="0.195"
         android:scaleY="0.195">
-        <!-- Inner pearl cream card with warm orange border -->
+        <!-- Inner matte dark card with vibrant neon green border -->
         <path
-            android:fillColor="#FAF8F0"
-            android:strokeColor="#D96500"
-            android:strokeWidth="14"
+            android:fillColor="#141E18"
+            android:strokeColor="#22C55E"
+            android:strokeWidth="16"
             android:pathData="M168,108h176a60,60 0 0,1 60,60v176a60,60 0 0,1 -60,60h-176a60,60 0 0,1 -60,-60v-176a60,60 0 0,1 60,-60z" />
         <!-- Gamepad silhouette -->
         <path
-            android:fillColor="#FFF5E6"
-            android:strokeColor="#4A4634"
+            android:fillColor="#0B1610"
+            android:strokeColor="#86EFAC"
             android:strokeWidth="18"
             android:strokeLineCap="round"
             android:strokeLineJoin="round"
@@ -25,16 +25,16 @@
         <!-- D-pad -->
         <path
             android:fillColor="#00000000"
-            android:strokeColor="#D96500"
+            android:strokeColor="#22C55E"
             android:strokeWidth="16"
             android:strokeLineCap="round"
             android:pathData="M214,222v36 M196,240h36" />
         <!-- Action buttons -->
         <path
-            android:fillColor="#16805A"
+            android:fillColor="#4ADE80"
             android:pathData="M304,220a11,11 0 1,0 0,22a11,11 0 1,0 0,-22z" />
         <path
-            android:fillColor="#C93B62"
+            android:fillColor="#22C55E"
             android:pathData="M280,242a11,11 0 1,0 0,22a11,11 0 1,0 0,-22z" />
     </group>
 </vector>

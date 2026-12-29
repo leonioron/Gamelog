@@ -12,7 +12,6 @@ import {
 interface ThemeOption {
   id: AppTheme;
   name: string;
-  description: string;
   canvasBg: string;
   dotColor: string;
   cardBg: string;
@@ -25,9 +24,20 @@ interface ThemeOption {
 
 const THEME_OPTIONS: ThemeOption[] = [
   {
+    id: 'neon',
+    name: 'Preto Neon',
+    canvasBg: '#0B0F0D',
+    dotColor: 'rgba(34, 197, 94, 0.35)',
+    cardBg: 'linear-gradient(180deg, #16201A 0%, #121A15 65%, #0E1511 100%)',
+    cardBorder: '#243A2C',
+    primaryBg: 'linear-gradient(180deg, #4ADE80 0%, #16A34A 100%)',
+    chipBg: '#0C2316',
+    chipBorder: '#22C55E',
+    swatches: ['#0B0F0D', '#16201A', '#22C55E', '#86EFAC'],
+  },
+  {
     id: 'cream',
     name: 'Creme Retrô',
-    description: 'Pastel creme clássico com cartões perolados e laranja vibrante.',
     canvasBg: '#EFE7A3',
     dotColor: 'rgba(148, 138, 76, 0.35)',
     cardBg: 'linear-gradient(180deg, #FFFFFF 0%, #FAF8F0 65%, #EAE6D7 100%)',
@@ -40,7 +50,6 @@ const THEME_OPTIONS: ThemeOption[] = [
   {
     id: 'blue',
     name: 'Azul Celeste',
-    description: 'Focado em tons de azul céu, superfícies gelo e botão cobalto.',
     canvasBg: '#D5E9FF',
     dotColor: 'rgba(43, 108, 176, 0.3)',
     cardBg: 'linear-gradient(180deg, #FFFFFF 0%, #F3F8FF 65%, #DCEBFA 100%)',
@@ -53,7 +62,6 @@ const THEME_OPTIONS: ThemeOption[] = [
   {
     id: 'colorful',
     name: 'Arco-Íris Pop',
-    description: 'Visual vibrante e alegre com pastel multicolorido e rosa coral.',
     canvasBg:
       'linear-gradient(135deg, #E2F4FF 0%, #F5E8FF 38%, #FFE8F3 72%, #FFF3D6 100%)',
     dotColor: 'rgba(147, 84, 198, 0.28)',
@@ -62,7 +70,7 @@ const THEME_OPTIONS: ThemeOption[] = [
     primaryBg: 'linear-gradient(180deg, #FF6495 0%, #C92664 100%)',
     chipBg: '#FFD6E8',
     chipBorder: '#E03A7A',
-    swatches: ['#38BDF8', '#34D399', '#F59E0B', '#EC4899', '#8B5CF6'],
+    swatches: ['#38BDF8', '#34D399', '#F59E0B', '#EC4899'],
   },
 ];
 
@@ -96,9 +104,9 @@ export const ViewSettings: React.FC = () => {
       </div>
 
       {/* Section 1: Color Themes */}
-      <section className="ds-card p-4 sm:p-6 space-y-4 min-w-0">
+      <section className="ds-card p-4 sm:p-5 space-y-3.5 min-w-0">
         <div className="flex items-center gap-2.5 pb-3 ds-divider">
-          <span className="ds-icon-box p-2 bg-[#FFF1DC] text-[#D96500] shrink-0">
+          <span className="ds-icon-box p-2 bg-[var(--ds-tint-orange)] text-[var(--ds-orange)] shrink-0">
             <Palette className="w-4 h-4" />
           </span>
           <div className="min-w-0">
@@ -111,7 +119,7 @@ export const ViewSettings: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {THEME_OPTIONS.map((opt) => {
             const isActive = theme === opt.id;
             return (
@@ -119,15 +127,15 @@ export const ViewSettings: React.FC = () => {
                 key={opt.id}
                 type="button"
                 onClick={() => setTheme(opt.id)}
-                className={`text-left p-3.5 rounded-[16px] border-2 transition-all cursor-pointer flex flex-col justify-between gap-3 ${
+                className={`text-left p-2.5 rounded-[14px] border-2 transition-all cursor-pointer flex flex-col justify-between gap-2 min-w-0 ${
                   isActive
                     ? 'ds-chip-active shadow-md'
                     : 'ds-chip hover:border-[var(--ds-accent)]'
                 }`}
               >
-                {/* Mini Theme Preview Window */}
+                {/* Compact Mini Theme Preview */}
                 <div
-                  className="w-full h-24 rounded-[12px] p-2.5 border flex flex-col justify-between relative overflow-hidden"
+                  className="w-full h-14 rounded-[10px] p-1.5 border flex flex-col justify-between relative overflow-hidden"
                   style={{
                     background: opt.canvasBg,
                     borderColor: opt.cardBorder,
@@ -136,69 +144,62 @@ export const ViewSettings: React.FC = () => {
                   <div
                     className="absolute inset-0 pointer-events-none"
                     style={{
-                      backgroundImage: `radial-gradient(${opt.dotColor} 1.25px, transparent 1.25px)`,
-                      backgroundSize: '10px 10px',
+                      backgroundImage: `radial-gradient(${opt.dotColor} 1.15px, transparent 1.15px)`,
+                      backgroundSize: '8px 8px',
                     }}
                   />
-                  {/* Mini pearl card */}
                   <div
-                    className="relative z-10 rounded-[8px] p-2 border flex items-center justify-between gap-2 shadow-xs"
+                    className="relative z-10 rounded-[6px] px-1.5 py-1 border flex items-center justify-between gap-1.5"
                     style={{
                       background: opt.cardBg,
                       borderColor: opt.cardBorder,
                     }}
                   >
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1">
                       <span
-                        className="w-5 h-2 rounded-full"
+                        className="w-4 h-1.5 rounded-full"
                         style={{ backgroundColor: opt.chipBorder }}
                       />
                       <span
-                        className="w-8 h-2 rounded-full opacity-40"
+                        className="w-6 h-1.5 rounded-full opacity-45"
                         style={{ backgroundColor: opt.cardBorder }}
                       />
                     </div>
                     <span
-                      className="w-5 h-3 rounded-[5px] border"
+                      className="w-3.5 h-2 rounded-[4px] border"
                       style={{
                         backgroundColor: opt.chipBg,
                         borderColor: opt.chipBorder,
                       }}
                     />
                   </div>
-                  {/* Mini primary glossy button */}
-                  <div className="relative z-10 flex items-center justify-between gap-2">
+                  <div className="relative z-10 flex items-center justify-between gap-1.5">
                     <div className="flex items-center gap-1">
                       {opt.swatches.map((hex) => (
                         <span
                           key={hex}
-                          className="w-3.5 h-3.5 rounded-full border border-white/80 shadow-xs"
+                          className="w-2.5 h-2.5 rounded-full border border-white/60"
                           style={{ backgroundColor: hex }}
                         />
                       ))}
                     </div>
                     <span
-                      className="h-4 w-11 rounded-[6px] shadow-xs"
+                      className="h-3 w-8 rounded-[5px]"
                       style={{ background: opt.primaryBg }}
                     />
                   </div>
                 </div>
 
-                {/* Label & Description */}
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-extrabold text-[var(--ds-text)]">
-                      {opt.name}
+                {/* Theme Name & Active Check */}
+                <div className="flex items-center justify-between gap-1.5 min-w-0">
+                  <span className="text-xs font-extrabold text-[var(--ds-text)] truncate">
+                    {opt.name}
+                  </span>
+                  {isActive && (
+                    <span className="w-5 h-5 rounded-full bg-[var(--ds-accent)] text-[var(--ds-primary-text)] flex items-center justify-center shrink-0">
+                      <Check className="w-3 h-3 stroke-[3]" />
                     </span>
-                    {isActive && (
-                      <span className="w-6 h-6 rounded-full bg-[var(--ds-accent)] text-white flex items-center justify-center shrink-0">
-                        <Check className="w-3.5 h-3.5 stroke-[3]" />
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-[var(--ds-text-muted)] leading-relaxed font-medium">
-                    {opt.description}
-                  </p>
+                  )}
                 </div>
               </button>
             );
@@ -209,7 +210,7 @@ export const ViewSettings: React.FC = () => {
       {/* Section 2: Backup & Portability */}
       <section className="ds-card p-4 sm:p-6 space-y-4 min-w-0">
         <div className="flex items-center gap-2.5 pb-3 ds-divider">
-          <span className="ds-icon-box p-2 bg-[#E3F1FC] text-[#1D78B8] shrink-0">
+          <span className="ds-icon-box p-2 bg-[var(--ds-tint-blue)] text-[var(--ds-blue)] shrink-0">
             <Database className="w-4 h-4" />
           </span>
           <div className="min-w-0">

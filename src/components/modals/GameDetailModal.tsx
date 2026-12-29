@@ -231,7 +231,7 @@ export const GameDetailModal: React.FC = () => {
                       <div className="flex items-center gap-2.5 min-w-0">
                         <BookOpen
                           className={`w-4 h-4 shrink-0 ${
-                            story ? 'text-white' : 'text-[#7C44B8]'
+                            story ? 'text-[var(--ds-primary-text)]' : 'text-[var(--ds-purple)]'
                           }`}
                         />
                         <div className="min-w-0">
@@ -240,7 +240,7 @@ export const GameDetailModal: React.FC = () => {
                           </span>
                           <span
                             className={`text-[11px] font-mono tabular-nums block ${
-                              story ? 'text-white/90' : 'text-[var(--ds-text-muted)]'
+                              story ? 'text-[var(--ds-primary-text)] opacity-85' : 'text-[var(--ds-text-muted)]'
                             }`}
                           >
                             {story
@@ -253,7 +253,7 @@ export const GameDetailModal: React.FC = () => {
                       </div>
                       <ChevronRight
                         className={`w-4 h-4 shrink-0 ${
-                          story ? 'text-white' : 'text-[var(--ds-text-muted)]'
+                          story ? 'text-[var(--ds-primary-text)]' : 'text-[var(--ds-text-muted)]'
                         }`}
                       />
                     </button>

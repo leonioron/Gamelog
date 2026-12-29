@@ -109,21 +109,33 @@ const THEME_META_COLOR: Record<AppTheme, string> = {
   cream: '#EFE7A3',
   blue: '#D5E9FF',
   colorful: '#F5E8FF',
+  neon: '#0B0F0D',
+};
+
+const THEME_IS_DARK: Record<AppTheme, boolean> = {
+  cream: false,
+  blue: false,
+  colorful: false,
+  neon: true,
 };
 
 const THEME_LABELS: Record<AppTheme, string> = {
   cream: 'Creme Retrô',
   blue: 'Azul Celeste',
   colorful: 'Arco-Íris Pop',
+  neon: 'Preto Neon',
 };
 
 function sanitizeTheme(value: unknown): AppTheme {
-  return value === 'blue' || value === 'colorful' || value === 'cream' ? value : 'cream';
+  return value === 'blue' || value === 'colorful' || value === 'neon' || value === 'cream'
+    ? value
+    : 'neon';
 }
 
 function applyThemeToDocument(theme: AppTheme) {
   const barColor = THEME_META_COLOR[theme];
-  syncNativeSystemBarColor(barColor);
+  const isDark = THEME_IS_DARK[theme];
+  syncNativeSystemBarColor(barColor, isDark);
   if (typeof document === 'undefined') return;
   document.documentElement.dataset.theme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -268,7 +280,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     );
   });
   const [theme, setThemeState] = useState<AppTheme>(() => {
-    const initial = sanitizeTheme(storageService.getSync<AppTheme>(STORAGE_KEYS.THEME, 'cream'));
+    const initial = sanitizeTheme(storageService.getSync<AppTheme>(STORAGE_KEYS.THEME, 'neon'));
     applyThemeToDocument(initial);
     return initial;
   });
@@ -324,7 +336,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           storageService.load(STORAGE_KEYS.STATUSES, INITIAL_USER_STATUSES),
           storageService.load(STORAGE_KEYS.PROFILE, INITIAL_USER_PROFILE),
           storageService.load(STORAGE_KEYS.STORIES, INITIAL_GAME_STORIES),
-          storageService.load<AppTheme>(STORAGE_KEYS.THEME, 'cream'),
+          storageService.load<AppTheme>(STORAGE_KEYS.THEME, 'neon'),
         ]);
 
         const seededGames = ensureDefaultGamesSeeded(idbGames);

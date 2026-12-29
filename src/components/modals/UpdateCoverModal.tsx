@@ -44,7 +44,7 @@ export const UpdateCoverModal: React.FC<UpdateCoverModalProps> = ({ gameId, onCl
       >
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 ds-bar border-b-2 border-[var(--ds-bar-border)]">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="ds-icon-box w-8 h-8 bg-[#E3F1FC] text-[#1D78B8] border border-[#9CC5E6]">
+            <span className="ds-icon-box w-8 h-8 bg-[var(--ds-tint-blue)] text-[var(--ds-blue)] border border-[var(--ds-blue)]/30 flex items-center justify-center">
               <RefreshCw className="w-4 h-4 shrink-0" />
             </span>
             <h2 className="text-sm font-extrabold text-[var(--ds-text)] truncate">

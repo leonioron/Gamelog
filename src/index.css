@@ -2,14 +2,127 @@
 
 @layer base {
   /* =========================================================================
-     THEME 1: CREME RETRÔ (Padrão 3DS Pastel Cream)
+     THEME 1 (DEFAULT): PRETO NEON (Preto Fosco com Verde Neon Vibrante)
      ========================================================================= */
   :root,
-  [data-theme='cream'] {
+  [data-theme='neon'] {
     --font-sans: 'M PLUS Rounded 1c', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-display: 'M PLUS Rounded 1c', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+    /* Safe-area insets (automatically 0px on desktop and consumed natively on Android) */
+    --app-safe-top: env(safe-area-inset-top, 0px);
+    --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+
+    color-scheme: dark;
+
+    /* Canvas & Dots */
+    --ds-canvas: #0B0F0D;
+    --ds-canvas-bg: radial-gradient(rgba(34, 197, 94, 0.2) 1.25px, transparent 1.25px);
+    --ds-canvas-size: 16px 16px;
+
+    /* Bars */
+    --ds-bar-bg: rgba(12, 18, 15, 0.96);
+    --ds-bar-border: #1E3326;
+
+    /* Typography */
+    --ds-text: #EAF8EE;
+    --ds-text-muted: #8FAF9B;
+    --ds-placeholder: #5C7A68;
+
+    /* Surfaces & Cards */
+    --ds-card-bg: linear-gradient(180deg, #16201A 0%, #121A15 60%, #0E1511 100%);
+    --ds-card-border: #243A2C;
+    --ds-card-ledge: #060907;
+    --ds-card-shadow: rgba(0, 0, 0, 0.45);
+    --ds-card-highlight: rgba(74, 222, 128, 0.14);
+    --ds-surface-soft: #131D17;
+    --ds-hover-tint: rgba(34, 197, 94, 0.14);
+
+    /* Recessed / Inset */
+    --ds-inset-bg: linear-gradient(180deg, #090D0B 0%, #0E1411 100%);
+    --ds-inset-border: #1E3326;
+    --ds-inset-shadow: rgba(0, 0, 0, 0.45);
+
+    /* Primary Button (Glossy Neon Green) */
+    --ds-primary-bg: linear-gradient(180deg, #4ADE80 0%, #22C55E 58%, #16A34A 100%);
+    --ds-primary-border: #16A34A;
+    --ds-primary-top: #BBF7D0;
+    --ds-primary-base: #0E6B33;
+    --ds-primary-shadow: rgba(34, 197, 94, 0.28);
+    --ds-primary-text: #04150A;
+
+    /* Secondary Cushion Button */
+    --ds-secondary-bg: linear-gradient(180deg, #1B2720 0%, #151F19 58%, #101813 100%);
+    --ds-secondary-border: #284232;
+    --ds-secondary-border-hover: #22C55E;
+    --ds-secondary-base: #060907;
+
+    /* Chips & Selectors */
+    --ds-chip-bg: linear-gradient(180deg, #17221B 0%, #111914 100%);
+    --ds-chip-border: #243A2C;
+    --ds-chip-border-hover: #22C55E;
+    --ds-chip-active-bg: linear-gradient(180deg, #133120 0%, #0C2316 100%);
+    --ds-chip-active-border: #22C55E;
+    --ds-chip-active-text: #86EFAC;
+    --ds-chip-highlight: rgba(74, 222, 128, 0.16);
+
+    /* Inputs */
+    --ds-input-bg: #0D1410;
+    --ds-input-border: #243A2C;
+    --ds-focus-ring: rgba(34, 197, 94, 0.24);
+
+    /* Accents & Dividers */
+    --ds-accent: #22C55E;
+    --ds-accent-dark: #86EFAC;
+    --ds-accent-soft: rgba(34, 197, 94, 0.14);
+    --ds-accent-border: rgba(34, 197, 94, 0.38);
+    --ds-selection-bg: #22C55E;
+    --ds-divider: #22382A;
+    --ds-backdrop: rgba(3, 6, 4, 0.76);
+
+    /* Scrollbar */
+    --ds-scroll-track: #0B0F0D;
+    --ds-scroll-thumb: #243A2C;
+    --ds-scroll-thumb-hover: #22C55E;
+
+    /* Semantic Category Accents (Dark Mode Legible) */
+    --ds-blue: #38BDF8;
+    --ds-mint: #4ADE80;
+    --ds-coral: #FB7185;
+    --ds-orange: #FBBF24;
+    --ds-purple: #C084FC;
+    --ds-tint-blue: rgba(56, 189, 248, 0.16);
+    --ds-tint-mint: rgba(74, 222, 128, 0.16);
+    --ds-tint-coral: rgba(251, 113, 133, 0.16);
+    --ds-tint-orange: rgba(251, 191, 36, 0.16);
+    --ds-tint-purple: rgba(192, 132, 252, 0.16);
+  }
+
+  /* Shared light-theme highlights, primary button ink & semantic accents */
+  [data-theme='cream'],
+  [data-theme='blue'],
+  [data-theme='colorful'] {
+    color-scheme: light;
+    --ds-card-highlight: rgba(255, 255, 255, 0.95);
+    --ds-chip-highlight: rgba(255, 255, 255, 0.8);
+    --ds-primary-text: #FFFFFF;
+    --ds-blue: #1D78B8;
+    --ds-mint: #16805A;
+    --ds-coral: #C93B62;
+    --ds-orange: #D96500;
+    --ds-purple: #7C44B8;
+    --ds-tint-blue: #E6F3FC;
+    --ds-tint-mint: #E4F6EE;
+    --ds-tint-coral: #FDEAF0;
+    --ds-tint-orange: #FFF1DC;
+    --ds-tint-purple: #F1E8FC;
+  }
+
+  /* =========================================================================
+     THEME 2: CREME RETRÔ (3DS Pastel Cream)
+     ========================================================================= */
+  [data-theme='cream'] {
     /* Canvas & Dots */
     --ds-canvas: #EFE7A3;
     --ds-canvas-bg: radial-gradient(rgba(148, 138, 76, 0.24) 1.25px, transparent 1.25px);
@@ -76,21 +189,10 @@
     --ds-scroll-track: #E2DA9B;
     --ds-scroll-thumb: #B3AB82;
     --ds-scroll-thumb-hover: #8F886C;
-
-    /* Semantic Category Accents */
-    --ds-blue: #1D78B8;
-    --ds-mint: #16805A;
-    --ds-coral: #C93B62;
-    --ds-orange: #D96500;
-    --ds-purple: #7C44B8;
-
-    /* Safe-area insets (automatically 0px on desktop and consumed natively on Android) */
-    --app-safe-top: env(safe-area-inset-top, 0px);
-    --app-safe-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   /* =========================================================================
-     THEME 2: AZUL CELESTE (Focado no Azul)
+     THEME 3: AZUL CELESTE (Focado no Azul)
      ========================================================================= */
   [data-theme='blue'] {
     --ds-canvas: #D5E9FF;
@@ -157,7 +259,7 @@
   }
 
   /* =========================================================================
-     THEME 3: ARCO-ÍRIS POP (Mais Colorido & Vibrante)
+     THEME 4: ARCO-ÍRIS POP (Mais Colorido & Vibrante)
      ========================================================================= */
   [data-theme='colorful'] {
     --ds-canvas: #F5E8FF;
@@ -273,7 +375,7 @@
   box-shadow:
     0 3px 0 var(--ds-card-ledge),
     0 6px 14px var(--ds-card-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    inset 0 1px 0 var(--ds-card-highlight);
   color: var(--ds-text);
 }
 
@@ -284,7 +386,7 @@
   box-shadow:
     0 3px 0 var(--ds-card-ledge),
     0 6px 14px var(--ds-card-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    inset 0 1px 0 var(--ds-card-highlight);
   color: var(--ds-text);
   transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, box-shadow 140ms ease;
 }
@@ -298,7 +400,7 @@
   box-shadow:
     0 2px 0 var(--ds-card-ledge),
     0 3px 8px var(--ds-card-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    inset 0 1px 0 var(--ds-card-highlight);
 }
 
 /* Recessed / inset container (12px radius) */
@@ -325,7 +427,7 @@
   border-top-color: var(--ds-primary-top);
   border-bottom: 4px solid var(--ds-primary-base);
   border-radius: 14px;
-  color: #FFFFFF;
+  color: var(--ds-primary-text);
   font-weight: 700;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
@@ -356,7 +458,7 @@
   color: var(--ds-text);
   font-weight: 700;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 var(--ds-card-highlight),
     0 2px 4px var(--ds-card-shadow);
   transition: transform 90ms ease, border-bottom-width 90ms ease, border-color 120ms ease, filter 120ms ease;
 }
@@ -412,7 +514,7 @@
   border-radius: 12px;
   color: var(--ds-chip-active-text);
   font-weight: 700;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 0 var(--ds-chip-highlight);
 }
 
 .ds-chip {

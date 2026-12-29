@@ -37,10 +37,10 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
           <div
             className={`ds-icon-box p-3 border shrink-0 ${
               variant === 'danger'
-                ? 'bg-[#FCE8EE] text-[#C93B62] border-[#C93B62]/30'
+                ? 'bg-[var(--ds-tint-coral)] text-[var(--ds-coral)] border-[var(--ds-coral)]/30'
                 : variant === 'info'
-                ? 'bg-[#E6F3FC] text-[#1D78B8] border-[#1D78B8]/30'
-                : 'bg-[#FFF1DC] text-[#D96500] border-[var(--ds-accent)]/30'
+                ? 'bg-[var(--ds-tint-blue)] text-[var(--ds-blue)] border-[var(--ds-blue)]/30'
+                : 'bg-[var(--ds-tint-orange)] text-[var(--ds-orange)] border-[var(--ds-accent)]/30'
             }`}
           >
             {variant === 'danger' ? (

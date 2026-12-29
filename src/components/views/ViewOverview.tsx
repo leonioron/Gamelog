@@ -38,7 +38,7 @@ export const ViewOverview: React.FC = () => {
         >
           <div className="flex items-center justify-between text-xs font-bold text-[var(--ds-text-muted)]">
             <span>Jogando</span>
-            <span className="ds-icon-box p-1.5 bg-[#E6F3FC] text-[#1D78B8]">
+            <span className="ds-icon-box p-1.5 bg-[var(--ds-tint-blue)] text-[var(--ds-blue)]">
               <Play className="w-4 h-4" />
             </span>
           </div>
@@ -54,7 +54,7 @@ export const ViewOverview: React.FC = () => {
         >
           <div className="flex items-center justify-between text-xs font-bold text-[var(--ds-text-muted)]">
             <span>Zerados</span>
-            <span className="ds-icon-box p-1.5 bg-[#E4F6EE] text-[#16805A]">
+            <span className="ds-icon-box p-1.5 bg-[var(--ds-tint-mint)] text-[var(--ds-mint)]">
               <CheckCircle2 className="w-4 h-4" />
             </span>
           </div>
@@ -70,7 +70,7 @@ export const ViewOverview: React.FC = () => {
         >
           <div className="flex items-center justify-between text-xs font-bold text-[var(--ds-text-muted)]">
             <span>Backlog</span>
-            <span className="ds-icon-box p-1.5 bg-[#FFF1DC] text-[#D96500]">
+            <span className="ds-icon-box p-1.5 bg-[var(--ds-tint-orange)] text-[var(--ds-orange)]">
               <Bookmark className="w-4 h-4" />
             </span>
           </div>
@@ -86,7 +86,7 @@ export const ViewOverview: React.FC = () => {
         >
           <div className="flex items-center justify-between text-xs font-bold text-[var(--ds-text-muted)]">
             <span>Favoritos</span>
-            <span className="ds-icon-box p-1.5 bg-[#FDEAF0] text-[#C93B62]">
+            <span className="ds-icon-box p-1.5 bg-[var(--ds-tint-coral)] text-[var(--ds-coral)]">
               <Heart className="w-4 h-4" />
             </span>
           </div>
@@ -149,7 +149,7 @@ export const ViewOverview: React.FC = () => {
                         {formatLocalDateDisplay(list.updatedAt)}
                       </span>
                     </div>
-                    <span className="tabular-nums font-mono text-xs font-bold text-[#7C44B8] shrink-0">
+                    <span className="tabular-nums font-mono text-xs font-bold text-[var(--ds-purple)] shrink-0">
                       {list.items.length} {list.items.length === 1 ? 'jogo' : 'jogos'}
                     </span>
                   </div>

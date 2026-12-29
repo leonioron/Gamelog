@@ -16,7 +16,9 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 public class SystemThemePlugin extends Plugin {
     public static final String PREFS_NAME = "gamelog_native_prefs";
     public static final String KEY_BAR_COLOR = "system_bar_color";
-    public static final String DEFAULT_BAR_COLOR = "#EFE7A3";
+    public static final String KEY_BAR_IS_DARK = "system_bar_is_dark";
+    public static final String DEFAULT_BAR_COLOR = "#0B0F0D";
+    public static final boolean DEFAULT_BAR_IS_DARK = true;
 
     @PluginMethod
     public void setBarColor(PluginCall call) {
@@ -27,6 +29,7 @@ public class SystemThemePlugin extends Plugin {
         }
 
         final String sanitizedHex = colorHex.trim();
+        final boolean isDark = Boolean.TRUE.equals(call.getBoolean("isDark", DEFAULT_BAR_IS_DARK));
         final int parsedColor;
         try {
             parsedColor = Color.parseColor(sanitizedHex);
@@ -42,7 +45,11 @@ public class SystemThemePlugin extends Plugin {
         }
 
         SharedPreferences prefs = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        prefs.edit().putString(KEY_BAR_COLOR, sanitizedHex).apply();
+        prefs
+            .edit()
+            .putString(KEY_BAR_COLOR, sanitizedHex)
+            .putBoolean(KEY_BAR_IS_DARK, isDark)
+            .apply();
 
         activity.runOnUiThread(() -> {
             View contentView = activity.findViewById(android.R.id.content);
@@ -55,8 +62,8 @@ public class SystemThemePlugin extends Plugin {
                 WindowInsetsControllerCompat controller =
                     WindowCompat.getInsetsController(activity.getWindow(), decorView);
                 if (controller != null) {
-                    controller.setAppearanceLightStatusBars(true);
-                    controller.setAppearanceLightNavigationBars(true);
+                    controller.setAppearanceLightStatusBars(!isDark);
+                    controller.setAppearanceLightNavigationBars(!isDark);
                 }
             }
             call.resolve();

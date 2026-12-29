@@ -50,7 +50,7 @@ export interface UserProfile {
   favoriteGameIds: string[];
 }
 
-export type AppTheme = 'cream' | 'blue' | 'colorful';
+export type AppTheme = 'cream' | 'blue' | 'colorful' | 'neon';
 
 export type GamesStatusFilter = 'all' | GameStatus | 'favorites';
 

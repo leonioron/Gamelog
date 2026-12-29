@@ -1,10 +1,12 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
 import { ActiveView } from '../types';
+import { AppBrandIcon } from './AppBrandIcon';
 import packageJson from '../../package.json';
 
 export const Navbar: React.FC = () => {
   const {
+    theme,
     activeView,
     setActiveView,
     setSelectedListId,
@@ -33,9 +35,8 @@ export const Navbar: React.FC = () => {
           onClick={() => handleNavClick('overview')}
           className="min-h-[44px] flex items-center gap-2.5 group cursor-pointer focus:outline-none whitespace-nowrap shrink-0 pr-2"
         >
-          <img
-            src="/assets/app-icon.svg"
-            alt="Gamelog"
+          <AppBrandIcon
+            theme={theme}
             className="w-8 h-8 ds-icon-box border border-[var(--ds-card-border)] shadow-sm shrink-0"
           />
           <span className="text-lg md:text-xl font-display font-extrabold tracking-tight text-[var(--ds-text)] group-hover:text-[var(--ds-accent)] transition-colors">
