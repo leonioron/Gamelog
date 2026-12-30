@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useStore } from '../../context/StoreContext';
 import { GameCard } from '../GameCard';
+import { ListCoverStrip } from '../ListCoverStrip';
 import { StarRating } from '../StarRating';
 import { StatusBadge } from '../StatusBadge';
 import { ConfirmModal } from '../modals/ConfirmModal';
@@ -45,6 +46,7 @@ export const ViewLists: React.FC = () => {
   } = useStore();
 
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [isEditMode, setIsEditMode] = useState(false);
 
   const [isSelectingGames, setIsSelectingGames] = useState(false);
   const [selectedGameIds, setSelectedGameIds] = useState<string[]>([]);
@@ -67,6 +69,7 @@ export const ViewLists: React.FC = () => {
 
   useEffect(() => {
     setVisibleGamesCount(BATCH_SIZE);
+    setIsEditMode(false);
     setIsSelectingGames(false);
     setSelectedGameIds([]);
   }, [selectedList?.id]);
@@ -167,6 +170,7 @@ export const ViewLists: React.FC = () => {
                 type="button"
                 onClick={() => {
                   setSelectedListId(null);
+                  setIsEditMode(false);
                   setIsSelectingGames(false);
                 }}
                 className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ds-accent)] hover:text-[var(--ds-accent-dark)] mb-1.5 cursor-pointer"
@@ -200,7 +204,7 @@ export const ViewLists: React.FC = () => {
                 </div>
               </div>
 
-              {/* Compact Icon-Only Action Toolbar */}
+              {/* Action Toolbar: Reading Mode vs Edit Mode */}
               <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
                 <div className="ds-inset flex items-center gap-1 p-1">
                   <button
@@ -227,57 +231,89 @@ export const ViewLists: React.FC = () => {
                   </button>
                 </div>
 
-                {selectedList.items.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsSelectingGames(!isSelectingGames);
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isEditMode) {
+                      setIsEditMode(false);
+                      setIsSelectingGames(false);
                       setSelectedGameIds([]);
-                    }}
-                    className={`min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer ${
-                      isSelectingGames ? 'ds-chip-active' : 'ds-btn-secondary'
-                    }`}
-                    title={isSelectingGames ? 'Cancelar seleção' : 'Selecionar jogos'}
-                    aria-label={isSelectingGames ? 'Cancelar seleção' : 'Selecionar jogos'}
-                  >
-                    <CheckSquare className="w-4 h-4 shrink-0" />
-                  </button>
+                    } else {
+                      setIsEditMode(true);
+                    }
+                  }}
+                  className={`min-h-[44px] px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-all ${
+                    isEditMode ? 'ds-chip-active' : 'ds-btn-secondary'
+                  }`}
+                >
+                  {isEditMode ? (
+                    <>
+                      <Check className="w-4 h-4 shrink-0" />
+                      <span>Concluir edição</span>
+                    </>
+                  ) : (
+                    <>
+                      <Edit2 className="w-3.5 h-3.5 text-[var(--ds-accent)] shrink-0" />
+                      <span>Habilitar modo edição</span>
+                    </>
+                  )}
+                </button>
+
+                {isEditMode && (
+                  <>
+                    {selectedList.items.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsSelectingGames(!isSelectingGames);
+                          setSelectedGameIds([]);
+                        }}
+                        className={`min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer ${
+                          isSelectingGames ? 'ds-chip-active' : 'ds-btn-secondary'
+                        }`}
+                        title={isSelectingGames ? 'Cancelar seleção' : 'Selecionar jogos'}
+                        aria-label={isSelectingGames ? 'Cancelar seleção' : 'Selecionar jogos'}
+                      >
+                        <CheckSquare className="w-4 h-4 shrink-0" />
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => openListModal(selectedList)}
+                      className="ds-btn-secondary min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+                      title="Editar detalhes da lista"
+                      aria-label="Editar lista"
+                    >
+                      <Edit2 className="w-4 h-4 text-[var(--ds-blue)]" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleDeleteCurrentList}
+                      className="ds-btn-secondary min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+                      title="Excluir esta lista"
+                      aria-label="Excluir lista"
+                    >
+                      <Trash2 className="w-4 h-4 text-[var(--ds-coral)]" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => openAddGameToListModal(selectedList.id)}
+                      className="ds-btn-primary min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+                      title="Adicionar jogo à lista"
+                      aria-label="Adicionar jogo"
+                    >
+                      <Plus className="w-4 h-4 shrink-0" />
+                    </button>
+                  </>
                 )}
-
-                <button
-                  type="button"
-                  onClick={() => openListModal(selectedList)}
-                  className="ds-btn-secondary min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
-                  title="Editar detalhes da lista"
-                  aria-label="Editar lista"
-                >
-                  <Edit2 className="w-4 h-4 text-[#1D78B8]" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleDeleteCurrentList}
-                  className="ds-btn-secondary min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
-                  title="Excluir esta lista"
-                  aria-label="Excluir lista"
-                >
-                  <Trash2 className="w-4 h-4 text-[#C93B62]" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => openAddGameToListModal(selectedList.id)}
-                  className="ds-btn-primary min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
-                  title="Adicionar jogo à lista"
-                  aria-label="Adicionar jogo"
-                >
-                  <Plus className="w-4 h-4 shrink-0" />
-                </button>
               </div>
             </div>
 
             {/* Multi-select Bar */}
-            {isSelectingGames && selectedList.items.length > 0 && (
+            {isEditMode && isSelectingGames && selectedList.items.length > 0 && (
               <div className="ds-chip-active flex flex-wrap items-center justify-between gap-3 p-3.5 text-xs">
                 <div className="flex items-center gap-3">
                   <button
@@ -366,12 +402,12 @@ export const ViewLists: React.FC = () => {
                           rankIndex={selectedList.isRanked ? idx + 1 : undefined}
                           listNotes={item.notes}
                           variant="list"
-                          isSelectionMode={isSelectingGames}
+                          isSelectionMode={isEditMode && isSelectingGames}
                           isSelected={isSelected}
                           onToggleSelect={() => toggleGameSelection(item.gameId)}
                         />
 
-                        {!isSelectingGames && (
+                        {isEditMode && !isSelectingGames && (
                           <div className="absolute top-1.5 right-1.5 opacity-100 md:opacity-0 md:group-hover/item:opacity-100 transition-opacity flex flex-col gap-1 z-20">
                             {selectedList.isRanked && idx > 0 && (
                               <button
@@ -383,7 +419,7 @@ export const ViewLists: React.FC = () => {
                                 className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
                                 title="Subir no ranking"
                               >
-                                <ChevronUp className="w-4 h-4 text-[#1D78B8]" />
+                                <ChevronUp className="w-4 h-4 text-[var(--ds-blue)]" />
                               </button>
                             )}
                             {selectedList.isRanked && idx < selectedList.items.length - 1 && (
@@ -396,7 +432,7 @@ export const ViewLists: React.FC = () => {
                                 className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
                                 title="Descer no ranking"
                               >
-                                <ChevronDown className="w-4 h-4 text-[#1D78B8]" />
+                                <ChevronDown className="w-4 h-4 text-[var(--ds-blue)]" />
                               </button>
                             )}
                             <button
@@ -440,13 +476,13 @@ export const ViewLists: React.FC = () => {
                     <table className="w-full text-left text-xs">
                     <thead>
                       <tr className="ds-divider bg-[var(--ds-surface-soft)]/70 text-[var(--ds-text-muted)] font-mono text-[11px]">
-                        {isSelectingGames && (
+                        {isEditMode && isSelectingGames && (
                           <th className="py-3 px-3 w-10 text-center">
                             <input
                               type="checkbox"
                               checked={selectedGameIds.length === selectedList.items.length && selectedList.items.length > 0}
                               onChange={toggleSelectAllGames}
-                              className="w-4 h-4 accent-[#D96500] cursor-pointer"
+                              className="w-4 h-4 accent-[var(--ds-accent)] cursor-pointer"
                             />
                           </th>
                         )}
@@ -455,7 +491,9 @@ export const ViewLists: React.FC = () => {
                         <th className="py-3 px-4 font-sans font-bold">Jogo & Estúdio</th>
                         <th className="py-3 px-4 font-sans font-bold">Status & Avaliação</th>
                         <th className="py-3 px-4 font-sans font-bold">Anotação</th>
-                        <th className="py-3 px-3 text-right font-sans font-bold">Ações</th>
+                        {isEditMode && (
+                          <th className="py-3 px-3 text-right font-sans font-bold">Ações</th>
+                        )}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--ds-inset-border)]/60 bg-[var(--ds-surface-soft)]">
@@ -469,7 +507,7 @@ export const ViewLists: React.FC = () => {
                           <tr
                             key={item.gameId}
                             onClick={() => {
-                              if (isSelectingGames) {
+                              if (isEditMode && isSelectingGames) {
                                 toggleGameSelection(game.id);
                               } else {
                                 openGameModal(game.id);
@@ -479,20 +517,20 @@ export const ViewLists: React.FC = () => {
                               isSelected ? 'bg-[var(--ds-accent-soft)]' : 'hover:bg-[var(--ds-input-bg)]'
                             }`}
                           >
-                            {isSelectingGames && (
+                            {isEditMode && isSelectingGames && (
                               <td className="py-2.5 px-3 text-center" onClick={(e) => e.stopPropagation()}>
                                 <input
                                   type="checkbox"
                                   checked={isSelected}
                                   onChange={() => toggleGameSelection(game.id)}
-                                  className="w-4 h-4 accent-[#D96500] cursor-pointer"
+                                  className="w-4 h-4 accent-[var(--ds-accent)] cursor-pointer"
                                 />
                               </td>
                             )}
 
                             <td className="py-2.5 px-3 text-center font-mono tabular-nums font-bold text-[var(--ds-text-muted)]">
                               {selectedList.isRanked ? (
-                                <span className="text-[#D96500]">#{idx + 1}</span>
+                                <span className="text-[var(--ds-orange)]">#{idx + 1}</span>
                               ) : (
                                 <span>{idx + 1}</span>
                               )}
@@ -543,45 +581,47 @@ export const ViewLists: React.FC = () => {
                               )}
                             </td>
 
-                            <td className="py-2.5 px-3 text-right">
-                              <div className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
-                                {selectedList.isRanked && idx > 0 && (
+                            {isEditMode && (
+                              <td className="py-2.5 px-3 text-right">
+                                <div className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
+                                  {selectedList.isRanked && idx > 0 && (
+                                    <button
+                                      type="button"
+                                      onClick={() => reorderListGames(selectedList.id, idx, idx - 1)}
+                                      className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
+                                    >
+                                      <ChevronUp className="w-4 h-4 text-[var(--ds-blue)]" />
+                                    </button>
+                                  )}
+                                  {selectedList.isRanked && idx < selectedList.items.length - 1 && (
+                                    <button
+                                      type="button"
+                                      onClick={() => reorderListGames(selectedList.id, idx, idx + 1)}
+                                      className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
+                                    >
+                                      <ChevronDown className="w-4 h-4 text-[var(--ds-blue)]" />
+                                    </button>
+                                  )}
                                   <button
                                     type="button"
-                                    onClick={() => reorderListGames(selectedList.id, idx, idx - 1)}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      e.preventDefault();
+                                      setConfirmState({
+                                        isOpen: true,
+                                        title: 'Remover Jogo da Lista',
+                                        message: `Deseja remover "${game.title}" desta lista? O jogo continuará no seu catálogo.`,
+                                        confirmLabel: 'Remover',
+                                        onConfirm: () => removeGameFromList(selectedList.id, game.id),
+                                      });
+                                    }}
                                     className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
                                   >
-                                    <ChevronUp className="w-4 h-4 text-[#1D78B8]" />
+                                    <Trash2 className="w-4 h-4 text-[var(--ds-coral)]" />
                                   </button>
-                                )}
-                                {selectedList.isRanked && idx < selectedList.items.length - 1 && (
-                                  <button
-                                    type="button"
-                                    onClick={() => reorderListGames(selectedList.id, idx, idx + 1)}
-                                    className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
-                                  >
-                                    <ChevronDown className="w-4 h-4 text-[#1D78B8]" />
-                                  </button>
-                                )}
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    e.preventDefault();
-                                    setConfirmState({
-                                      isOpen: true,
-                                      title: 'Remover Jogo da Lista',
-                                      message: `Deseja remover "${game.title}" desta lista? O jogo continuará no seu catálogo.`,
-                                      confirmLabel: 'Remover',
-                                      onConfirm: () => removeGameFromList(selectedList.id, game.id),
-                                    });
-                                  }}
-                                  className="ds-btn-secondary min-h-[34px] min-w-[34px] flex items-center justify-center cursor-pointer"
-                                >
-                                  <Trash2 className="w-4 h-4 text-[#C93B62]" />
-                                </button>
-                              </div>
-                            </td>
+                                </div>
+                              </td>
+                            )}
                           </tr>
                         );
                       })}
@@ -769,7 +809,7 @@ export const ViewLists: React.FC = () => {
                           </div>
 
                           <div className="flex items-center gap-1.5 shrink-0">
-                            <span className="font-mono tabular-nums text-xs font-bold text-[#7C44B8] bg-[var(--ds-surface-soft)] px-2.5 py-1 rounded-[10px] border border-[var(--ds-card-border)]">
+                            <span className="font-mono tabular-nums text-xs font-bold text-[var(--ds-purple)] bg-[var(--ds-surface-soft)] px-2.5 py-1 rounded-[10px] border border-[var(--ds-card-border)]">
                               {list.items.length} {list.items.length === 1 ? 'jogo' : 'jogos'}
                             </span>
 
@@ -785,7 +825,7 @@ export const ViewLists: React.FC = () => {
                                   title="Editar detalhes da lista"
                                   aria-label="Editar lista"
                                 >
-                                  <Edit2 className="w-3.5 h-3.5 text-[#1D78B8]" />
+                                  <Edit2 className="w-3.5 h-3.5 text-[var(--ds-blue)]" />
                                 </button>
                                 <button
                                   type="button"
@@ -802,12 +842,14 @@ export const ViewLists: React.FC = () => {
                                   title="Excluir lista"
                                   aria-label="Excluir lista"
                                 >
-                                  <Trash2 className="w-3.5 h-3.5 text-[#C93B62]" />
+                                  <Trash2 className="w-3.5 h-3.5 text-[var(--ds-coral)]" />
                                 </button>
                               </div>
                             )}
                           </div>
                         </div>
+
+                        <ListCoverStrip items={list.items} getGameById={getGameById} />
                       </div>
                     );
                   })}

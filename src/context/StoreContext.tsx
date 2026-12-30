@@ -924,8 +924,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     // Process Lists & Games
     const newLists: GameList[] = [];
     const newGamesToRegister: Game[] = [];
-    const gameTitleMap = new Map<string, string>();
-    games.forEach((g) => gameTitleMap.set(g.title.toLowerCase(), g.id));
+    const coverUpgrades = new Map<string, string>();
+    const gameTitleMap = new Map<string, Game>();
+    games.forEach((g) => gameTitleMap.set(g.title.toLowerCase(), g));
 
     if (data.lists && Array.isArray(data.lists)) {
       for (const l of data.lists) {
@@ -935,13 +936,20 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           for (let idx = 0; idx < l.games.length; idx++) {
             const gItem = l.games[idx];
             const gameKey = gItem.title.trim().toLowerCase();
-            let matchedGameId = gameTitleMap.get(gameKey);
+            const matchedGame = gameTitleMap.get(gameKey);
+            const incomingCover =
+              typeof gItem.coverUrl === 'string' &&
+              gItem.coverUrl.trim() !== '' &&
+              gItem.coverUrl.trim() !== '/assets/default-cover.svg'
+                ? gItem.coverUrl.trim()
+                : undefined;
+            let matchedGameId = matchedGame?.id;
 
             if (!matchedGameId) {
               const newGame: Game = {
                 id: `game-imported-${Date.now()}-${idx}-${Math.random().toString(36).substring(2, 6)}`,
                 title: gItem.title.trim(),
-                coverUrl: gItem.coverUrl?.trim() || '/assets/default-cover.svg',
+                coverUrl: incomingCover || '/assets/default-cover.svg',
                 releaseYear: gItem.releaseYear || new Date().getFullYear(),
                 developer: gItem.developer || 'Estúdio',
                 genres: ['Importado'],
@@ -949,7 +957,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               };
               newGamesToRegister.push(newGame);
               matchedGameId = newGame.id;
-              gameTitleMap.set(gameKey, matchedGameId);
+              gameTitleMap.set(gameKey, newGame);
+            } else if (
+              incomingCover &&
+              (!matchedGame?.coverUrl || matchedGame.coverUrl === '/assets/default-cover.svg')
+            ) {
+              coverUpgrades.set(matchedGameId, incomingCover);
             }
 
             listItems.push({
@@ -977,8 +990,17 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     }
 
-    if (newGamesToRegister.length > 0) {
-      setGames((prev) => [...newGamesToRegister, ...prev]);
+    if (newGamesToRegister.length > 0 || coverUpgrades.size > 0) {
+      setGames((prev) => {
+        const updatedPrev =
+          coverUpgrades.size > 0
+            ? prev.map((g) => {
+                const upgraded = coverUpgrades.get(g.id);
+                return upgraded ? { ...g, coverUrl: upgraded } : g;
+              })
+            : prev;
+        return [...newGamesToRegister, ...updatedPrev];
+      });
     }
     if (newLists.length > 0) {
       setLists((prev) => [...newLists, ...prev]);

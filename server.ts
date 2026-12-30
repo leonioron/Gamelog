@@ -125,6 +125,96 @@ async function startServer() {
     }
   });
 
+  // API endpoint: Search Steam Store for official vertical game cover (no CORS on Web)
+  app.get('/api/steam/search', async (req, res) => {
+    const rawQuery = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+    if (!rawQuery || rawQuery.length > 140) {
+      return res.status(400).json({ success: false, message: 'Consulta inválida' });
+    }
+
+    const searchSteamTerm = async (term: string) => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000);
+      try {
+        const url = `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(term)}&l=english&cc=US`;
+        const response = await fetch(url, {
+          signal: controller.signal,
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) return [];
+        const data = (await response.json()) as {
+          items?: Array<{ id: number; name: string; tiny_image?: string; type?: string }>;
+        };
+        return Array.isArray(data.items) ? data.items : [];
+      } finally {
+        clearTimeout(timeout);
+      }
+    };
+
+    try {
+      const cleanedNoRemake = rawQuery.replace(/\b(remake|intergrade|director'?s cut|definitive edition|goty|edition)\b/gi, '').replace(/\s+/g, ' ').trim();
+      const candidateTerms = Array.from(
+        new Set([rawQuery, cleanedNoRemake].filter((t) => t.length >= 2))
+      );
+
+      let bestItem: { id: number; name: string; tiny_image?: string } | null = null;
+      const normalizedTarget = rawQuery.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+      for (const term of candidateTerms) {
+        const items = await searchSteamTerm(term);
+        if (items.length === 0) continue;
+
+        const filtered = items.filter(
+          (item) =>
+            item.id &&
+            !/soundtrack|ost\b|artbook|demo\b|dlc\b|pack\b|upgrade\b/i.test(item.name || '')
+        );
+        const pool = filtered.length > 0 ? filtered : items;
+
+        const exact = pool.find(
+          (item) => item.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() === normalizedTarget
+        );
+        bestItem = exact || pool[0];
+        if (bestItem) break;
+      }
+
+      if (!bestItem) {
+        return res.json({ success: true, coverUrl: null });
+      }
+
+      const verticalCover = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${bestItem.id}/library_600x900_2x.jpg`;
+      const headerCover = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${bestItem.id}/header.jpg`;
+
+      let resolvedCover = verticalCover;
+      try {
+        const headController = new AbortController();
+        const headTimeout = setTimeout(() => headController.abort(), 3500);
+        try {
+          const headRes = await fetch(verticalCover, {
+            method: 'HEAD',
+            signal: headController.signal,
+          });
+          if (!headRes.ok) {
+            resolvedCover = headerCover;
+          }
+        } finally {
+          clearTimeout(headTimeout);
+        }
+      } catch {
+        resolvedCover = verticalCover;
+      }
+
+      return res.json({
+        success: true,
+        appId: bestItem.id,
+        matchedTitle: bestItem.name,
+        coverUrl: resolvedCover,
+      });
+    } catch {
+      return res.json({ success: false, coverUrl: null });
+    }
+  });
+
   // Vite development middlewares or static files in production
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {

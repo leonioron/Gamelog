@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStore } from '../../context/StoreContext';
 import { formatLocalDateDisplay } from '../../utils/date';
+import { ListCoverStrip } from '../ListCoverStrip';
 import {
   Play,
   Heart,
@@ -14,6 +15,7 @@ export const ViewOverview: React.FC = () => {
   const {
     userStatuses,
     lists,
+    getGameById,
     setActiveView,
     setSelectedListId,
     openGamesWithFilter,
@@ -156,6 +158,8 @@ export const ViewOverview: React.FC = () => {
                   <h3 className="text-sm sm:text-base font-extrabold text-[var(--ds-text)] group-hover:text-[var(--ds-accent)] transition-colors truncate">
                     {list.title}
                   </h3>
+
+                  <ListCoverStrip items={list.items} getGameById={getGameById} />
                 </div>
               </div>
             ))}
