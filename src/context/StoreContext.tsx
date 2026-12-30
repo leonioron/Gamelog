@@ -31,9 +31,23 @@ import { syncNativeSystemBarColor } from '../services/nativeTheme';
 import { getLocalDateString, getLocalTimestampFilename, getLocalTimestampISO } from '../utils/date';
 import { generateGamesCsv, parseAndValidateBackupJson } from '../utils/format';
 
+const LEGACY_FF7_REBIRTH_COVER =
+  'https://images.igdb.com/igdb/image/upload/t_cover_big/co6ecc.webp';
+const STEAM_FF7_REBIRTH_COVER =
+  'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2909400/library_600x900_2x.jpg';
+
 function ensureDefaultGamesSeeded(list: Game[]): Game[] {
-  const existingIds = new Set(list.map((g) => g.id));
-  const existingTitles = new Set(list.map((g) => g.title.trim().toLowerCase()));
+  let hasCoverMigration = false;
+  const migratedList = list.map((g) => {
+    if (g.coverUrl === LEGACY_FF7_REBIRTH_COVER) {
+      hasCoverMigration = true;
+      return { ...g, coverUrl: STEAM_FF7_REBIRTH_COVER };
+    }
+    return g;
+  });
+
+  const existingIds = new Set(migratedList.map((g) => g.id));
+  const existingTitles = new Set(migratedList.map((g) => g.title.trim().toLowerCase()));
   const missingGames: Game[] = [];
 
   for (const entry of SEEDED_STORY_ENTRIES) {
@@ -50,7 +64,10 @@ function ensureDefaultGamesSeeded(list: Game[]): Game[] {
     }
   }
 
-  return missingGames.length > 0 ? [...missingGames, ...list] : list;
+  if (missingGames.length > 0) {
+    return [...missingGames, ...migratedList];
+  }
+  return hasCoverMigration ? migratedList : list;
 }
 
 function ensureDefaultStoriesSeeded(

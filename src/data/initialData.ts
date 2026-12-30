@@ -34,7 +34,7 @@ export const INITIAL_GAMES: Game[] = [
   {
     id: 'ffvii-rebirth',
     title: 'Final Fantasy VII Rebirth',
-    coverUrl: 'https://images.igdb.com/igdb/image/upload/t_cover_big/co6ecc.webp',
+    coverUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2909400/library_600x900_2x.jpg',
     releaseYear: 2024,
     genres: ['JRPG', 'Action RPG', 'Fantasy'],
     platforms: ['PlayStation 5', 'PC'],

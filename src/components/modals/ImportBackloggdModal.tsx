@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import { useStore } from '../../context/StoreContext';
-import { parseBackloggdHtml, parseBackloggdText, ParsedBackloggdData } from '../../utils/backloggdParser';
 import {
-  Globe,
+  parseBackloggdHtml,
+  parseBackloggdText,
+  ParsedBackloggdData,
+} from '../../utils/backloggdParser';
+import {
+  FileDown,
   Code,
   FileText,
   X,
-  ArrowRight,
   Check,
   AlertCircle,
-  Loader2,
-  ShieldAlert,
 } from 'lucide-react';
 
 export const ImportBackloggdModal: React.FC = () => {
@@ -20,11 +21,8 @@ export const ImportBackloggdModal: React.FC = () => {
     importParsedBackloggdData,
   } = useStore();
 
-  const [activeTab, setActiveTab] = useState<'url' | 'html' | 'text'>('url');
-  const [url, setUrl] = useState('https://www.backloggd.com/u/Leonio_Ranulfo/lists/');
-  const [isLoadingUrl, setIsLoadingUrl] = useState(false);
+  const [activeTab, setActiveTab] = useState<'html' | 'text'>('html');
   const [inlineError, setInlineError] = useState<string | null>(null);
-  const [isBotBlocked, setIsBotBlocked] = useState(false);
 
   const [rawHtml, setRawHtml] = useState('');
   const [rawText, setRawText] = useState(`Lista: Saga Resident Evil
@@ -45,71 +43,6 @@ Lista: Prioridades para Zerar
   } | null>(null);
 
   if (!isImportBackloggdModalOpen) return null;
-
-  const handleFetchUrl = async () => {
-    if (!url.trim()) return;
-    setIsLoadingUrl(true);
-    setInlineError(null);
-    setIsBotBlocked(false);
-    setPreviewData(null);
-
-    const targetUrl = url.trim();
-    const proxies = [
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
-      `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
-    ];
-
-    let htmlResult: string | null = null;
-    let gotBotChallenge = false;
-
-    for (const proxyUrl of proxies) {
-      try {
-        const res = await fetch(proxyUrl, {
-          headers: {
-            Accept: 'text/html,application/xhtml+xml',
-          },
-        });
-
-        if (res.ok) {
-          const text = await res.text();
-          if (
-            text.includes("Making sure you're not a bot!") ||
-            text.includes('anubis_challenge') ||
-            text.includes('challenge-running')
-          ) {
-            gotBotChallenge = true;
-          } else if (text.includes('backloggd') || text.includes('<html') || text.includes('card')) {
-            htmlResult = text;
-            break;
-          }
-        }
-      } catch {
-        // Tenta próximo proxy
-      }
-    }
-
-    setIsLoadingUrl(false);
-
-    if (htmlResult) {
-      const parsed = parseBackloggdHtml(htmlResult);
-      if (parsed.lists.length === 0) {
-        setInlineError(
-          'A página foi carregada, mas não foi possível identificar listas públicas estruturadas. Experimente a aba "Colar HTML".'
-        );
-      } else {
-        setPreviewData(parsed);
-      }
-    } else if (gotBotChallenge) {
-      setIsBotBlocked(true);
-      setInlineError(
-        'O Backloggd ativou a proteção anti-bot Cloudflare bloqueando requisições diretas.'
-      );
-    } else {
-      setInlineError(
-        'Não foi possível acessar a URL diretamente por CORS/rede ou modo offline. Use a aba "Colar HTML" ou "Texto Rápido".'
-      );
-    }
-  };
 
   const handleProcessHtml = () => {
     setInlineError(null);
@@ -147,11 +80,10 @@ Lista: Prioridades para Zerar
     }, 1800);
   };
 
-  const switchTab = (tab: 'url' | 'html' | 'text') => {
+  const switchTab = (tab: 'html' | 'text') => {
     setActiveTab(tab);
     setPreviewData(null);
     setInlineError(null);
-    setIsBotBlocked(false);
   };
 
   return (
@@ -166,8 +98,8 @@ Lista: Prioridades para Zerar
         {/* Top Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 ds-bar border-b-2 border-[var(--ds-bar-border)] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="ds-icon-box w-9 h-9 bg-[#FFF0DB] text-[#D96500] border border-[#E7AE70] font-extrabold text-sm shrink-0">
-              B
+            <div className="ds-section-icon w-9 h-9 flex items-center justify-center shrink-0">
+              <FileDown className="w-4 h-4" />
             </div>
             <div className="min-w-0">
               <h2 className="text-sm sm:text-base font-extrabold text-[var(--ds-text)] truncate">
@@ -191,17 +123,6 @@ Lista: Prioridades para Zerar
 
         {/* Navigation Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto scrollbar-none bg-[var(--ds-surface-soft)] border-b-2 border-[var(--ds-inset-border)] px-3 sm:px-6 py-2.5 text-xs shrink-0">
-          <button
-            type="button"
-            onClick={() => switchTab('url')}
-            className={`min-h-[40px] px-3.5 py-1.5 font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-              activeTab === 'url' ? 'ds-chip-active' : 'ds-chip'
-            }`}
-          >
-            <Globe className="w-3.5 h-3.5" />
-            <span>Via URL</span>
-          </button>
-
           <button
             type="button"
             onClick={() => switchTab('html')}
@@ -228,78 +149,17 @@ Lista: Prioridades para Zerar
         {/* Tab Body */}
         <div className="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1 min-w-0">
           {inlineError && (
-            <div className="p-3 rounded-[12px] bg-[#FDEBF0] border-2 border-[#E79AAF] text-[#C93B62] text-xs font-bold flex items-start gap-2">
+            <div className="p-3 rounded-[12px] bg-[var(--ds-tint-coral)] border-2 border-[var(--ds-coral)]/40 text-[var(--ds-coral)] text-xs font-bold flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span className="min-w-0 break-words">{inlineError}</span>
             </div>
           )}
 
-          {/* TAB 1: VIA URL */}
-          {activeTab === 'url' && !previewData && (
-            <div className="space-y-4 min-w-0">
-              <div className="min-w-0">
-                <label className="block text-xs text-[var(--ds-text-muted)] mb-1.5 font-bold">
-                  URL do Perfil ou Lista no Backloggd:
-                </label>
-                <div className="flex flex-col sm:flex-row gap-2 min-w-0">
-                  <input
-                    type="url"
-                    placeholder="https://www.backloggd.com/u/usuario/lists/"
-                    value={url}
-                    onChange={(e) => setUrl(e.target.value)}
-                    className="ds-input min-h-[44px] flex-1 min-w-0 w-full px-3.5 py-2.5 text-xs"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleFetchUrl}
-                    disabled={isLoadingUrl || !url.trim()}
-                    className="ds-btn-primary min-h-[44px] px-4 py-2.5 text-xs disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 shrink-0"
-                  >
-                    {isLoadingUrl ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Buscando...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Globe className="w-4 h-4" />
-                        <span>Carregar URL</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              <div className="p-4 ds-inset text-xs text-[var(--ds-text)] space-y-2">
-                <div className="flex items-center gap-2 font-extrabold text-[var(--ds-accent-dark)]">
-                  <ShieldAlert className="w-4 h-4 text-[#D96500] shrink-0" />
-                  <span>Proteção Anti-Bot & Modo Offline</span>
-                </div>
-                <p className="leading-relaxed text-[var(--ds-text-muted)] font-medium">
-                  Caso o Backloggd bloqueie a leitura automática ou você esteja sem internet, use a aba{' '}
-                  <strong className="text-[var(--ds-text)]">"Colar HTML"</strong> ou{' '}
-                  <strong className="text-[var(--ds-text)]">"Texto Rápido"</strong> para importar 100% offline.
-                </p>
-              </div>
-
-              {isBotBlocked && (
-                <button
-                  type="button"
-                  onClick={() => switchTab('html')}
-                  className="ds-btn-primary min-h-[44px] w-full py-2.5 px-3 text-xs cursor-pointer flex items-center justify-center gap-2"
-                >
-                  <span>Ir para aba "Colar HTML"</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-          )}
-
-          {/* TAB 2: VIA HTML */}
+          {/* TAB 1: VIA HTML */}
           {activeTab === 'html' && !previewData && (
             <div className="space-y-4 min-w-0">
               <div className="p-4 ds-inset text-xs space-y-2">
-                <span className="font-extrabold text-[#1D78B8] block">Passo a Passo:</span>
+                <span className="font-extrabold text-[var(--ds-blue)] block">Passo a Passo:</span>
                 <ol className="list-decimal list-inside space-y-1 text-[var(--ds-text)] font-medium">
                   <li>Abra sua página de listas no Backloggd no navegador.</li>
                   <li>Copie o código-fonte HTML da página.</li>
@@ -327,7 +187,7 @@ Lista: Prioridades para Zerar
             </div>
           )}
 
-          {/* TAB 3: VIA TEXT */}
+          {/* TAB 2: VIA TEXT */}
           {activeTab === 'text' && !previewData && (
             <div className="space-y-4 min-w-0">
               <textarea
@@ -352,7 +212,7 @@ Lista: Prioridades para Zerar
           {/* PREVIEW VIEW */}
           {previewData && !importResult && (
             <div className="space-y-4 min-w-0">
-              <div className="flex items-center justify-between gap-2 p-3 rounded-[12px] bg-[#E3F7EF] border-2 border-[#78C7A6] text-xs text-[#16805A]">
+              <div className="flex items-center justify-between gap-2 p-3 rounded-[12px] bg-[var(--ds-tint-mint)] border-2 border-[var(--ds-mint)]/40 text-xs text-[var(--ds-mint)]">
                 <div className="flex items-center gap-2 font-bold min-w-0">
                   <Check className="w-4 h-4 shrink-0" />
                   <span className="truncate">Conteúdo identificado com sucesso!</span>
@@ -360,7 +220,7 @@ Lista: Prioridades para Zerar
                 <button
                   type="button"
                   onClick={() => setPreviewData(null)}
-                  className="min-h-[40px] px-2.5 text-[var(--ds-text)] hover:text-[var(--ds-accent-dark)] font-bold underline shrink-0 cursor-pointer"
+                  className="min-h-[40px] px-2.5 text-[var(--ds-text)] hover:text-[var(--ds-accent)] font-bold underline shrink-0 cursor-pointer"
                 >
                   Voltar
                 </button>
@@ -371,7 +231,7 @@ Lista: Prioridades para Zerar
                   <span className="text-[10px] font-mono font-bold text-[var(--ds-text-muted)] uppercase block">
                     Listas
                   </span>
-                  <span className="text-xl font-extrabold font-mono tabular-nums text-[#7C44B8]">
+                  <span className="text-xl font-extrabold font-mono tabular-nums text-[var(--ds-purple)]">
                     {previewData.lists.length}
                   </span>
                 </div>
@@ -379,7 +239,7 @@ Lista: Prioridades para Zerar
                   <span className="text-[10px] font-mono font-bold text-[var(--ds-text-muted)] uppercase block">
                     Jogos
                   </span>
-                  <span className="text-xl font-extrabold font-mono tabular-nums text-[#16805A]">
+                  <span className="text-xl font-extrabold font-mono tabular-nums text-[var(--ds-mint)]">
                     {previewData.lists.reduce((acc, l) => acc + l.games.length, 0)}
                   </span>
                 </div>
@@ -415,7 +275,7 @@ Lista: Prioridades para Zerar
           {/* SUCCESS RESULT */}
           {importResult && (
             <div className="text-center py-8 space-y-3">
-              <div className="ds-icon-box w-14 h-14 bg-[#E3F7EF] text-[#16805A] border-2 border-[#78C7A6] mx-auto">
+              <div className="ds-icon-box w-14 h-14 bg-[var(--ds-tint-mint)] text-[var(--ds-mint)] border-2 border-[var(--ds-mint)]/40 mx-auto flex items-center justify-center">
                 <Check className="w-7 h-7" />
               </div>
               <h3 className="text-lg font-extrabold text-[var(--ds-text)]">

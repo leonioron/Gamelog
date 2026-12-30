@@ -33,7 +33,7 @@
     /* Surfaces & Cards */
     --ds-card-bg: linear-gradient(180deg, #16201A 0%, #121A15 60%, #0E1511 100%);
     --ds-card-border: #243A2C;
-    --ds-card-ledge: #060907;
+    --ds-card-ledge: #13261B;
     --ds-card-shadow: rgba(0, 0, 0, 0.45);
     --ds-card-highlight: rgba(74, 222, 128, 0.14);
     --ds-surface-soft: #131D17;
@@ -54,9 +54,9 @@
 
     /* Secondary Cushion Button */
     --ds-secondary-bg: linear-gradient(180deg, #1B2720 0%, #151F19 58%, #101813 100%);
-    --ds-secondary-border: #284232;
+    --ds-secondary-border: #2F553D;
     --ds-secondary-border-hover: #22C55E;
-    --ds-secondary-base: #060907;
+    --ds-secondary-base: #1D3B29;
 
     /* Chips & Selectors */
     --ds-chip-bg: linear-gradient(180deg, #17221B 0%, #111914 100%);

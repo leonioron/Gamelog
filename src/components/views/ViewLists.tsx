@@ -16,7 +16,7 @@ import {
   List as ListIcon,
   Award,
   Gamepad2,
-  Globe,
+  FileDown,
   CheckSquare,
   Check,
   ArrowLeft,
@@ -627,7 +627,7 @@ export const ViewLists: React.FC = () => {
                   title="Importar Backloggd"
                   aria-label="Importar Backloggd"
                 >
-                  <Globe className="w-4 h-4 text-[#1D78B8]" />
+                  <FileDown className="w-4 h-4 text-[var(--ds-blue)]" />
                 </button>
 
                 {lists.length > 0 && (
